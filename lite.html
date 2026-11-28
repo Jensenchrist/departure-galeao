@@ -1114,7 +1114,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795907789';
+var APPV='1795908735';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1373,7 +1373,29 @@ var DOMF=[["GRU",["LA","G3","AD","LA","G3","AD","LA","G3"],[1,2,3]],["CGH",["LA"
  ["CNF",["AD","G3","LA"],[1,2]],["SSA",["G3","AD","LA","SC"],[2,3]],["REC",["AD","TR","LA"],[2,3]],["POA",["RG","G3"],[2,3]],["CWB",["AD","G3"],[1,2]],["FOR",["LA","G3","SC"],[2,3]],
  ["FLN",["AD","G3"],[1,2]],["VIX",["AD","LA"],[1,2]],["GYN",["AD"],[1,2]],["CGB",["G3"],[2]],["CGR",["AD"],[1,2]],["BEL",["LA","SC","PB"],[2,3]],["MAO",["VP","SC","PB"],[3,4]],["SLZ",["G3"],[2]],
  ["THE",["G3"],[2]],["NAT",["LA"],[2,3]],["JPA",["G3"],[2]],["MCZ",["AD"],[1,2]],["AJU",["G3"],[2]],["PMW",["AD"],[1]],["PVH",["LA"],[2]],["RBR",["LA"],[2]],["BVB",["G3"],[2]],["MCP",["G3"],[2]]];
-var DOMAP=new Set(DOMF.map(x=>x[0]).concat(['GIG']));
+var DOMN={VCP:[-23.007,-47.134,"Viracopos","Campinas"],RAO:[-21.136,-47.777,"Leite Lopes","Ribeirão Preto"],SJP:[-20.817,-49.406,"Eribelto Manoel Reino","Rio Preto"],UDI:[-18.883,-48.225,"César Bombonato","Uberlândia"],
+ MOC:[-16.706,-43.819,"Mário Ribeiro","Montes Claros"],IZA:[-21.513,-43.173,"Zona da Mata","Juiz de Fora"],IPN:[-19.471,-42.488,"Usiminas","Ipatinga"],UBA:[-19.765,-47.966,"Mário de Almeida Franco","Uberaba"],
+ GVR:[-18.895,-41.982,"Coronel Altino Machado","Gov. Valadares"],LDB:[-23.334,-51.130,"Gov. José Richa","Londrina"],MGF:[-23.479,-52.012,"Sílvio Name Júnior","Maringá"],IGU:[-25.600,-54.487,"Cataratas","Foz do Iguaçu"],
+ CAC:[-25.000,-53.501,"Adalberto Mendes da Silva","Cascavel"],NVT:[-26.880,-48.651,"Ministro Victor Konder","Navegantes"],JOI:[-26.224,-48.797,"Lauro Carneiro de Loyola","Joinville"],XAP:[-27.134,-52.656,"Serafin Enoss Bertaso","Chapecó"],
+ CXJ:[-29.197,-51.188,"Hugo Cantergiani","Caxias do Sul"],PFB:[-28.244,-52.327,"Lauro Kurtz","Passo Fundo"],PET:[-31.718,-52.327,"João Simões Lopes Neto","Pelotas"],BPS:[-16.438,-39.081,"Porto Seguro","Porto Seguro"],
+ IOS:[-14.815,-39.033,"Jorge Amado","Ilhéus"],VDC:[-14.907,-40.915,"Glauber Rocha","V. da Conquista"],JDO:[-7.219,-39.270,"Orlando Bezerra de Menezes","Juazeiro do Norte"],PNZ:[-9.362,-40.569,"Senador Nilo Coelho","Petrolina"],
+ CPV:[-7.270,-35.896,"Presidente João Suassuna","Campina Grande"],IMP:[-5.531,-47.460,"Prefeito Renato Moreira","Imperatriz"],MAB:[-5.369,-49.138,"João Correa da Rocha","Marabá"],STM:[-2.425,-54.786,"Maestro Wilson Fonseca","Santarém"],
+ CKS:[-6.115,-50.001,"Carajás","Parauapebas"],OPS:[-11.885,-55.586,"Presidente João Figueiredo","Sinop"],ROO:[-16.586,-54.725,"Maestro Marinho Franco","Rondonópolis"],DOU:[-22.202,-54.926,"Francisco de Matos Pereira","Dourados"],
+ CMG:[-19.012,-57.673,"Corumbá","Corumbá"],AUX:[-7.228,-48.240,"Araguaína","Araguaína"],CZS:[-7.600,-72.770,"Cruzeiro do Sul","Cruzeiro do Sul"],FEN:[-3.855,-32.423,"Fernando de Noronha","Noronha"],
+ JJD:[-2.907,-40.358,"Comandante Ariston Pessoa","Jericoacoara"],PHB:[-2.894,-41.732,"Prefeito João Silva Filho","Parnaíba"],PPB:[-22.175,-51.425,"Presidente Prudente","Pres. Prudente"],JTC:[-22.157,-49.068,"Moussa Nakhl Tobias","Bauru"],
+ ARU:[-21.141,-50.425,"Dario Guarita","Araçatuba"],MEA:[-22.343,-41.766,"Benedito Lacerda","Macaé"],CAW:[-21.698,-41.302,"Bartolomeu Lisandro","Campos"],CFB:[-22.921,-42.074,"Cabo Frio","Cabo Frio"],
+ SJK:[-23.229,-45.862,"Urbano Ernesto Stumpf","S. José dos Campos"],TXF:[-17.524,-39.668,"Teixeira de Freitas","Teixeira de Freitas"],CLV:[-17.725,-48.607,"Nelson Ribeiro Guimarães","Caldas Novas"],RVD:[-17.835,-50.956,"Rio Verde","Rio Verde"],
+ MII:[-22.196,-49.926,"Frank Miloye Milenkovich","Marília"],LEC:[-12.482,-41.277,"Horácio de Mattos","Lençóis"],BRA:[-12.079,-45.009,"Barreiras","Barreiras"],TBT:[-4.255,-69.936,"Tabatinga","Tabatinga"],
+ TFF:[-3.383,-64.724,"Tefé","Tefé"],PIN:[-2.627,-56.777,"Júlio Belém","Parintins"],ATM:[-3.254,-52.254,"Altamira","Altamira"],UNA:[-15.355,-38.999,"Comandatuba","Una"]};
+for(const k in DOMN)CITY[k]=DOMN[k][3];
+// sorteio das nacionais: completa as capitais com GOL/LATAM/Azul e coloca todos os outros aeroportos nacionais (semente fixa: igual para todo mundo)
+var DOMX=(()=>{const r=rng(20261128),BIG=['G3','LA','AD'],SM=['SC','TR','PB','RG'],out=[],T1=new Set(['GRU','CGH','BSB','CNF','SSA','REC','POA','CWB','FOR']);
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  for(const [ap,als,cls] of DOMF){const cur=new Set(als),want=T1.has(ap)?3:2,n=want-BIG.filter(a=>cur.has(a)).length;sh(BIG.filter(a=>!cur.has(a))).slice(0,Math.max(0,n)).forEach(a=>out.push([ap,a,cls]))}
+  for(const ap of Object.keys(DOMN)){const n=1+(r()<.45?1:0)+(r()<.12?1:0),pool=sh([...BIG,...BIG,...SM]),pk=[];for(const a of pool){if(!pk.includes(a))pk.push(a);if(pk.length>=n)break}
+    pk.forEach(a=>out.push([ap,a,ap==='FEN'?[1]:[1,2]]))}
+  return out})();
+var DOMAP=new Set(DOMF.map(x=>x[0]).concat(DOMX.map(x=>x[0]),['GIG']));
 var NIGHT=["MAO","BEL","FOR","REC","SSA","POA","CWB","BSB","CNF"];
 // internacionais: [cia, aeroporto, classes, dias (Dom..Sáb) ou q3 = a cada 3 dias, chegada no Galeão]
 var INTL=[["TP","LIS",[5,6],"1111111","19:10"],["EK","DXB",[7,6],"1111111","17:40"],["QR","DOH",[6,5],"1111111","18:30"],["AF","CDG",[6,5],"1111111","20:05"],
@@ -1418,6 +1440,11 @@ function buildLines(){
      arrs.forEach((a,i)=>out.push({k:'VP'+apx,al:'VP',ap:apx,cls:[c],days:"1111111",arr:a,dep:home&&i===arrs.length-1?dep0:null,no:num('VP'),kp:false}))}
    for(const [ap,cls,days,t] of VPINT)out.push({k:'VP'+ap,al:'VP',ap,cls,days,arr:toMin(t),dep:null,no:num('VP'),kp:false});
    for(const [al,ap,cls,days,t] of XINT)out.push({k:al+ap,al,ap,cls,days,arr:toMin(t),dep:null,no:num(al),kp:false})}
+  // nacionais sorteadas (rng próprio para não mexer nos jogos salvos)
+  {const rx=rng((camp.seed||1)+5555);for(const [ap,al,cls] of DOMX){if(HOME()==='GRU'&&(ap==='GRU'||ap==='CGH'))continue;
+    const c=cls[Math.floor(rx()*cls.length)],g=GROUND[c-1],gA=Math.round(g*.9),dur=durA(ap),cyc=2*dur+gA+g,home=rx()<.5,j=Math.round(rx()*50),arrs=[];let dep0=null;
+    if(home){dep0=360+j;for(let a=dep0+2*dur+gA;a<=1395;a+=cyc)arrs.push(a)}else{for(let a=390+j;a+g<=1320;a+=cyc)arrs.push(a)}
+    arrs.forEach((a,i)=>out.push({k:al+ap,al,ap,cls:[c],days:"1111111",arr:a,dep:home&&i===arrs.length-1?dep0:null,no:num(al),kp:false}))}}
   for(const [al,ap,cls,days,t] of INTL){const ln={k:al+ap,al,ap,cls,days,arr:toMin(t),dep:null,no:num(al)};ln.kp=al==='SU'||r()<K[1];out.push(ln)}
   {const rn=rng((camp.seed||1)+4242),nm=al=>{let a;do{a=10+Math.floor(rn()*890);a=a%2?a:a+1}while(used.has(al+a));used.add(al+a);return a};
    for(const [al,ap,cls,days,t] of XNEW){if(HOME()==='GRU'&&ap==='GRU')continue;out.push({k:al+ap,al,ap,cls,days,arr:toMin(t),dep:null,no:nm(al),kp:false})}}
@@ -2483,6 +2510,7 @@ var APT={ZRH:[47.46,8.55,"Zurich Kloten","Zurique"],CPH:[55.62,12.65,"Kastrup","
  LIM:[-12.02,-77.11,"Jorge Chávez","Lima"],HAV:[22.99,-82.41,"José Martí","Havana"],KIN:[17.94,-76.79,"Norman Manley","Kingston"],AKL:[-37.01,174.79,"Auckland Intl","Auckland"],EWR:[40.69,-74.17,"Newark Liberty","Newark"],CLT:[35.21,-80.94,"Charlotte Douglas","Charlotte"],SEA:[47.45,-122.31,"Sea-Tac","Seattle"],IST:[41.26,28.74,"Istanbul Airport","Istambul"],PPT:[-17.55,-149.61,"Faa'a","Papeete"],NAN:[-17.76,177.44,"Nadi Intl","Nadi"],KUL:[2.74,101.71,"KLIA","Kuala Lumpur"],BKK:[13.69,100.75,"Suvarnabhumi","Bangkok"],TPE:[25.08,121.23,"Taoyuan","Taipei"],ICN:[37.46,126.44,"Incheon","Seul"],HKG:[22.31,113.92,"Chek Lap Kok","Hong Kong"],YYZ:[43.68,-79.63,"Pearson","Toronto"],SAL:[13.44,-89.06,"Óscar Arnulfo Romero","San Salvador"],BCN:[41.30,2.08,"El Prat","Barcelona"],SJO:[9.99,-84.21,"Juan Santamaría","San José"],
  CCS:[10.60,-66.99,"Simón Bolívar (Maiquetía)","Caracas"],UIO:[-0.13,-78.36,"Mariscal Sucre","Quito"],SVO:[55.97,37.41,"Sheremetyevo","Moscou"],STL:[38.75,-90.37,"Lambert","St. Louis"],
  CGH:[-23.63,-46.66,"Congonhas","São Paulo"],CNF:[-19.62,-43.97,"Confins – Tancredo Neves","Belo Horizonte"],FOR:[-3.78,-38.53,"Pinto Martins","Fortaleza"],CWB:[-25.53,-49.18,"Afonso Pena","Curitiba"],FLN:[-27.67,-48.55,"Hercílio Luz","Florianópolis"],VIX:[-20.26,-40.29,"Eurico de Aguiar Salles","Vitória"],GYN:[-16.63,-49.22,"Santa Genoveva","Goiânia"],CGB:[-15.65,-56.12,"Marechal Rondon","Cuiabá"],CGR:[-20.47,-54.67,"Campo Grande International","Campo Grande"],BEL:[-1.38,-48.48,"Val-de-Cans","Belém"],SLZ:[-2.59,-44.24,"Marechal Cunha Machado","São Luís"],THE:[-5.06,-42.82,"Senador Petrônio Portella","Teresina"],NAT:[-5.77,-35.37,"São Gonçalo do Amarante","Natal"],JPA:[-7.15,-34.95,"Castro Pinto","João Pessoa"],MCZ:[-9.51,-35.79,"Zumbi dos Palmares","Maceió"],AJU:[-10.98,-37.07,"Santa Maria","Aracaju"],PMW:[-10.29,-48.36,"Brigadeiro Lysias Rodrigues","Palmas"],PVH:[-8.71,-63.9,"Gov. Jorge Teixeira","Porto Velho"],RBR:[-9.87,-67.9,"Plácido de Castro","Rio Branco"],BVB:[2.85,-60.69,"Atlas Brasil Cantanhede","Boa Vista"],MCP:[0.05,-51.07,"Alberto Alcolumbre","Macapá"]};
+for(const k in DOMN)if(!APT[k])APT[k]=DOMN[k];
 var VIEW={lon0:-180,lon1:180,lat0:-72,lat1:88};
 // posição do rótulo de cada aeroporto (evita sobreposição)
 var LBL={ZRH:[8,10],CPH:[8,-6],FCO:[8,12],JFK:[8,-6],LAX:[8,-6],GIG:[10,20],GRU:[-38,14],LHR:[-34,-4],AMS:[2,-9],CDG:[-10,15],FRA:[8,6],LIS:[-28,-4],MAD:[8,12],DOH:[-36,-6],DXB:[6,15],
