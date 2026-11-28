@@ -597,7 +597,8 @@ body.two #fltPg #fpCount{display:none}
 .fb-s.y{color:var(--y)}.fb-s.g{color:#5dff8f}.fb-s.r{color:#ff5a4e}.fb-s.o{color:#ff9f1a}
 .fb-r.need .fb-p{color:#ff5a4e;animation:fbBl 1s steps(1) infinite}@keyframes fbBl{50%{opacity:.25}}
 .fb-a{display:flex;gap:8px;padding:6px 8px 10px;background:#26262c}.fb-a button{flex:1;height:38px;border-radius:12px;border:1.5px solid var(--y);background:none;color:var(--y);font:800 13px system-ui,sans-serif}.fb-a button.go{background:var(--y);color:#111}
-.fb-l{max-height:none}.fb-e{padding:18px;text-align:center;color:#888;font-weight:700}
+.fb-l{max-height:none}
+.fb.fb-sd{border:0;border-radius:0;background:#08080a}.board .fb-r{grid-template-columns:44px minmax(0,1fr) 68px 44px 90px!important}.board .row.fb-r .fb-t{overflow:visible}.board .row.fb-r{display:grid;width:100%;border:0;background:none;text-align:left;font-family:system-ui,-apple-system,sans-serif;padding:7px 10px;min-height:0;justify-content:stretch;color:#f2f2f2}.board .row.fb-r.alt{background:#121216}.board .row.fb-r.x{background:#2a2a30}.board .row.fb-r.past{opacity:.4}.board .row.fb-r>span,.board .fb-th>span{font-size:13.5px;text-transform:none;letter-spacing:0;overflow:hidden;white-space:nowrap;font-family:system-ui,-apple-system,sans-serif}.board .fb-th>span{font-size:13px}.board .row.fb-r .fb-c{color:#f1d36b}.fb-sd .fb-th{position:sticky;top:0;z-index:1;background:#08080a;border-bottom:1px solid #222}.fb-e{padding:18px;text-align:center;color:#888;font-weight:700}
 body.two .rail{display:none!important}
 body.two #fltPg{background:#0d0d0d;padding:0}
 .fp-top{display:flex;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px 18px;background:#141414}
@@ -927,7 +928,9 @@ body.neo .tk-pill,body.neo .dl-c{border-radius:10px}
 
 /* relógio de fora a fora embaixo do mapa */
 #cbar{display:none;position:absolute;left:0;right:0;top:0;z-index:11;flex-direction:column;align-items:center;justify-content:center;background:#050505;border-bottom:1px solid #1a1a1a;cursor:pointer;box-sizing:border-box}
-#cbC,#cbF{display:block;width:100%;height:50%;flex:none}#cbF{border-top:1px solid #1c1c1e}
+#cbC{display:block;width:100%;height:50%;flex:none}#cbR{width:100%;height:50%;flex:none;border-top:1px solid #1c1c1e;background:#08080a;display:flex;align-items:center;overflow:hidden}
+#cbR b{font:700 13.5px/1 system-ui,-apple-system,sans-serif!important;color:#f2f2f2!important;display:inline!important;letter-spacing:-.02em!important;text-shadow:none!important}#cbR .fb-r{width:100%;font-family:system-ui,-apple-system,sans-serif;cursor:pointer;padding:0 10px;grid-template-columns:38px minmax(0,1fr) 68px 42px 82px}#cbR .fb-e{padding:0 12px;font:700 13px system-ui,sans-serif;color:#777;text-align:left}
+#cbR .al{width:10px;height:10px;border-radius:50%;background:#3a1414;justify-self:end;margin-left:4px}#cbR .al.on{background:#ff2a1f;box-shadow:0 0 8px #ff2a1f}#cbR .fb-s{display:flex;align-items:center;justify-content:flex-start;gap:4px}
 body.cbar #cbar{display:flex}body.cbar #hud{top:calc(var(--barh,0px) + 8px)}body.cbar #autoBan{top:calc(var(--barh,0px) + 76px)}body.cbar #hud .mclock{display:none}
 #cbar b{font-family:Doto,monospace;font-weight:900;color:var(--y);font-size:min(17vw,9vh,74px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(253,233,52,.35)}
 #cbar b{display:flex;align-items:flex-end;gap:min(1.6vw,8px);text-shadow:none}
@@ -1102,7 +1105,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795902890';
+var APPV='1795903317';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1128,7 +1131,7 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
     </div>
     <div id="storm"></div><video id="rainVid" src="chuva.mp4" muted loop playsinline webkit-playsinline preload="auto"></video>
     <div class="pop" id="pop" hidden><span class="pop-t"></span><div><button data-pm="svc" aria-label="Serviços"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><small>Serviços</small></button><button data-pm="data" aria-label="Dados do voo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><small>Voo</small></button></div></div>
-    <div id="deals" hidden><div class="yd-box"><div class="yd-h"><button id="dlBk" aria-label="Voltar">‹</button><b id="dlTtl">Acordos</b><span id="dlMoney"></span><button id="dlX" aria-label="Fechar">×</button></div><div class="dl-tabs"><button data-dt="deals" class="on">Acordos</button><button data-dt="fin">Finanças</button><button data-dt="gest">Equipes</button><button data-dt="loan">Crédito</button></div><small class="dl-sub" id="dlSub">Traga novas rotas para o Galeão. Do mais barato ao mais caro.</small><div id="dlList"></div></div></div><div id="mxp" hidden><div class="yd-box"><div class="yd-h"><button id="mxBk" aria-label="Voltar">‹</button><b>Manutenção</b><span id="mxMoney"></span><button id="mxX" aria-label="Fechar">×</button></div><small class="dl-sub" id="mxSub">Escolha a companhia para ver as aeronaves.</small><div id="mxList"></div></div></div><div id="wxp" hidden><div class="yd-box"><div class="yd-h"><b>Tempo · Galeão</b><span id="wxD"></span><button id="wxX" aria-label="Fechar">×</button></div><div id="wxB"></div></div></div><div id="yard" hidden><div class="yd-box"><div class="yd-h"><b>Pátio</b><span id="ydSum"></span><button id="ydX" aria-label="Fechar">×</button></div><div class="yd-crew" id="ydCrew"></div><div class="yd-g" id="ydG"></div><small class="yd-lg"><i class="ok"></i>pronto <i class="run"></i>em serviço <i class="idle"></i>parado <i class="bad"></i>provisória <i class="in"></i>chegando</small></div></div><div id="autoBan">PILOTO AUTOMÁTICO · toque para desligar</div><div id="hud"><div class="mclock" id="mclock"><b id="mcT">11:52<i>:00</i></b><small id="mcS">10×</small></div><div id="windBox"></div></div><button id="mxTab" aria-label="Manutenção"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><i id="mxDot"></i></button><div id="specBar"><span id="specT">ESPECTADOR</span><button id="specX">Voltar ao meu aeroporto</button></div><div id="aqp"><div class="aq-in"><div class="aq-hd">PRÓXIMOS</div><div id="aqL"></div></div><button class="aq-tab" id="aqTab" aria-label="Próximos voos"><svg class="aqi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="5" y="7.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="7.5" width="7.5" height="2.2" rx=".6"/><rect x="5" y="11" width="5" height="2.2" rx=".6"/><rect x="11.5" y="11" width="7.5" height="2.2" rx=".6"/><rect x="5" y="14.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="14.5" width="4.5" height="2.2" rx=".6"/></g></svg></button></div><div id="cbar"><canvas id="cbC" aria-label="Relógio"></canvas><canvas id="cbF" aria-label="Próximas chegadas"></canvas></div><div id="ovh"><div class="ov-tray">
+    <div id="deals" hidden><div class="yd-box"><div class="yd-h"><button id="dlBk" aria-label="Voltar">‹</button><b id="dlTtl">Acordos</b><span id="dlMoney"></span><button id="dlX" aria-label="Fechar">×</button></div><div class="dl-tabs"><button data-dt="deals" class="on">Acordos</button><button data-dt="fin">Finanças</button><button data-dt="gest">Equipes</button><button data-dt="loan">Crédito</button></div><small class="dl-sub" id="dlSub">Traga novas rotas para o Galeão. Do mais barato ao mais caro.</small><div id="dlList"></div></div></div><div id="mxp" hidden><div class="yd-box"><div class="yd-h"><button id="mxBk" aria-label="Voltar">‹</button><b>Manutenção</b><span id="mxMoney"></span><button id="mxX" aria-label="Fechar">×</button></div><small class="dl-sub" id="mxSub">Escolha a companhia para ver as aeronaves.</small><div id="mxList"></div></div></div><div id="wxp" hidden><div class="yd-box"><div class="yd-h"><b>Tempo · Galeão</b><span id="wxD"></span><button id="wxX" aria-label="Fechar">×</button></div><div id="wxB"></div></div></div><div id="yard" hidden><div class="yd-box"><div class="yd-h"><b>Pátio</b><span id="ydSum"></span><button id="ydX" aria-label="Fechar">×</button></div><div class="yd-crew" id="ydCrew"></div><div class="yd-g" id="ydG"></div><small class="yd-lg"><i class="ok"></i>pronto <i class="run"></i>em serviço <i class="idle"></i>parado <i class="bad"></i>provisória <i class="in"></i>chegando</small></div></div><div id="autoBan">PILOTO AUTOMÁTICO · toque para desligar</div><div id="hud"><div class="mclock" id="mclock"><b id="mcT">11:52<i>:00</i></b><small id="mcS">10×</small></div><div id="windBox"></div></div><button id="mxTab" aria-label="Manutenção"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><i id="mxDot"></i></button><div id="specBar"><span id="specT">ESPECTADOR</span><button id="specX">Voltar ao meu aeroporto</button></div><div id="aqp"><div class="aq-in"><div class="aq-hd">PRÓXIMOS</div><div id="aqL"></div></div><button class="aq-tab" id="aqTab" aria-label="Próximos voos"><svg class="aqi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="5" y="7.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="7.5" width="7.5" height="2.2" rx=".6"/><rect x="5" y="11" width="5" height="2.2" rx=".6"/><rect x="11.5" y="11" width="7.5" height="2.2" rx=".6"/><rect x="5" y="14.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="14.5" width="4.5" height="2.2" rx=".6"/></g></svg></button></div><div id="cbar"><canvas id="cbC" aria-label="Relógio"></canvas><div id="cbR" aria-label="Próximas chegadas"></div></div><div id="ovh"><div class="ov-tray">
       <button class="ov-b" id="ovAuto" aria-label="Piloto automático"><svg viewBox="0 0 24 24"></svg></button>
       <button class="ov-b" id="ovFin" aria-label="Gestão"><svg viewBox="0 0 24 24"><path d="M4 19h16v2H4zM5 10h3v7H5zm5.5-4h3v11h-3zM16 13h3v4h-3z"/></svg><i class="finb"><b></b></i></button>
       <button class="ov-b" id="ovPause" aria-label="Pausar"><svg viewBox="0 0 24 24"></svg></button><button class="ov-b" id="ovDeal" aria-label="Negócios"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h4V6h-4zM3 13.5h7V15h4v-1.5h7V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ov-b" id="ovMore" aria-label="Opções"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></button></div><div id="ovOpt" hidden></div></div>
@@ -1323,6 +1326,12 @@ function ledDraw(t,d,sp){if(document.body.classList.contains('cbar')){ledOne($('
 var ledFold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 :\/]/g,'');
 // alerta: voo chegando sem posição marcada (em aproximação, ou a ~5 s de tempo real do pouso)
 function ledAlert(){if(!flights)return false;const lead=Math.max(1,5*(speed||0)/60);return flights.some(f=>f.cls&&f.stand==null&&(f.state==='approach'||f.state==='holding'||(f.state==='inbound'&&f.eta-now<=lead+8)))}
+// segunda linha: um voo chegando por vez, no mesmo estilo do quadro de chegadas
+var cbRH='';function cbRow(f){const el=$('cbR');if(!el)return;let h;
+  if(!f)h='<div class="fb-e">Sem chegadas previstas</div>';
+  else{const [st,c]=arrStatus(f),cc={bad:'r',hot:'y',ok:'g'}[c]||'',AL=ledAlert(),bl=AL&&Math.floor(performance.now()/350)%2===0,need=!f.stand&&['approach','holding'].includes(f.state);
+    h=`<div class="fb-r${need?' need':''}"><span class="fb-t">${fmt(f.eta)}</span><span class="fb-c">${CITY[f.ap]||f.ap}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${f.arrNo.slice(0,2)}</i>`}<b>${f.arrNo.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}${AL?`<i class="al${bl?' on':''}"></i>`:''}</span></div>`}
+  if(h!==cbRH){cbRH=h;el.innerHTML=h}}
 // segunda linha: só os voos chegando, um de cada vez
 function ledFl(){const A=flights.filter(f=>f.cls&&(f.state==='inbound'||f.state==='approach'||f.state==='holding'||f.state==='arriving')&&f.eta-now<180).sort((a,b)=>a.eta-b.eta).slice(0,5);
   if(!A.length)return {k:'n'};const sl=Math.floor(performance.now()/3500)%A.length,f=A[sl];return {k:f.i+'|'+sl,f,d:ledFold(f.arrNo+' '+(CITY[f.ap]||f.ap)).slice(0,16)}}
@@ -2167,32 +2176,17 @@ function flipTick(t){
 var rows=[],rowsTab=null;
 var boardSig='';
 function boardList(arr){return flights.filter(f=>f.state!=="old"&&(arr?(f.sched>=now-240&&f.sched<=now+720&&!f.pre):(f.state!=="diverted"&&f.depSched>=now-180&&f.depSched<=now+720))).sort((a,b)=>arr?a.sched-b.sched:a.depSched-b.depSched).slice(0,45)}
-function buildBoard(){
-  const arr=tab==="arr";rowsTab=tab;
-  const list=boardList(arr);boardSig=list.map(f=>f.i).join(',');
-  let h=`<div class="head"><span>HORA</span><span>${arr?'ORIGEM':'DESTINO'}</span><span>VOO</span><span>POS</span><span>SITUAÇÃO</span></div>`;
-  list.forEach(f=>{h+=`<button class="row" data-f="${f.i}">${COLS.map(flapRow).join('')}</button>`});
-  board.innerHTML=h;
-  rows=[...board.querySelectorAll('.row')].map(el=>({el,f:flights[+el.dataset.f],g:el.children}));
-  // alinha o cabeçalho com as colunas
-  const hs=board.querySelectorAll('.head span');
-  requestAnimationFrame(()=>{const g=rows[0]&&rows[0].g;if(!g)return;hs.forEach((sp,i)=>{sp.style.width=g[i].offsetWidth+'px'})});
-  updateBoard();
-}
+// quadro do painel lateral no mesmo estilo dos painéis do aeroporto (Chegadas/Partidas)
+var boardHTML='';
+var stTC=t=>{const m={'NO HORÁRIO':'No horário','NO PORTÃO':'No portão','EM VOO':'Em voo','EM ESPERA':'Em espera','NA CABECEIRA':'Cabeceira','SEM VAGA':'Sem vaga'};return m[t]||t.charAt(0)+t.slice(1).toLowerCase()};
+function buildBoard(){boardHTML='';updateBoard()}
 function updateBoard(){
-  if(rowsTab!==tab||boardList(tab==='arr').map(f=>f.i).join(',')!==boardSig||(rows[0]&&rows[0].f!==flights[rows[0].f.i]))return buildBoard();
-  const arr=tab==="arr";
-  for(const r of rows){
-    const f=r.f;const [st,c]=arr?arrStatus(f):depStatus(f);
+  const arr=tab==="arr";rowsTab=tab;let list=boardList(arr);{const pst=f=>arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15),k=list.filter(pst).length;if(k>3)list=list.filter(f=>!pst(f)).length?[...list.filter(pst).slice(-3),...list.filter(f=>!pst(f))]:list.slice(-3)}boardSig=list.map(f=>f.i).join(',');
+  let h=`<div class="fb fb-sd"><div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${arr?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>`;
+  list.forEach((f,i)=>{const [st,c]=arr?arrStatus(f):depStatus(f),cc={bad:'r',hot:'y',ok:'g'}[c]||'',no=arr?f.arrNo:f.depNo;
     const past=arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15);
-    r.el.classList.toggle('past',past);r.el.classList.toggle('sel',!!(sel&&sel.i===f.i));
-    setFlaps(r.g[0],fmt(arr?f.sched:f.depSched));
-    setFlaps(r.g[1],norm(SHORTCITY[CITY[f.ap]]||CITY[f.ap],9));
-    setFlaps(r.g[2],norm(arr?f.arrNo:f.depNo,6));
-    setFlaps(r.g[3],f.stand?sn(f.stand):'  ');
-    setFlaps(r.g[4],norm(SHORTST[st]||st,10));
-    r.g[4].className='fx'+(c?' st-'+c:'');
-  }
+    h+=`<button class="row fb-r${i%2?' alt':''}${past?' past':''}${sel&&sel.i===f.i?' x':''}" data-f="${f.i}"><span class="fb-t">${fmt(arr?f.sched:f.depSched)}</span><span class="fb-c">${CITY[f.ap]||f.ap}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${no.slice(0,2)}</i>`}<b>${no.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}</span></button>`});
+  h+='</div>';if(h!==boardHTML){boardHTML=h;board.innerHTML=h}
 }
 
 /* ---------- som das plaquinhas (sintetizado) ---------- */
@@ -3536,7 +3530,7 @@ function tick(t){
   if(dirty){dirty=false;drawUI()}
   drawPlanes();drawVeh();hrStep();edgeDot();
   if(mapOpen)drawFM(t);
-  {const ss=Math.floor((now%1)*60),LA=ledArr(),LF=ledFl(),tx=fmt(now)+'|'+ss+'|'+speed+'|'+LF.k+'|'+(ledAlert()?Math.floor(performance.now()/350)%2:'');if(tx!==lastClk){lastClk=tx;$('mcT').innerHTML=fmt(now)+'<i>:'+String(ss).padStart(2,'0')+'</i>';$('mcS').textContent=dateLbl(now)+' · '+(speed?speed+'×':'PAUSA');{const tc=fmt(now)+':'+String(ss).padStart(2,'0');if(document.body.classList.contains('cbar')){ledOne($('cbC'),tc,ledDate(now),'',28);ledOne($('cbF'),LF.f?fmt(LF.f.eta):'',LF.f?LF.d:'SEM CHEGADAS','#',28);const sd=$('sdC');if(sd&&sd.offsetParent)ledOne(sd,tc,ledDate(now),'#')}const fm=$('fmap');if(fm&&!fm.hidden)ledOne($('fmC'),tc,ledDate(now),'#')}$('clock').innerHTML=fmt(now)+'<i>:'+String(ss).padStart(2,'0')+'</i>';$('clockD').textContent=dateLbl(now)}}
+  {const ss=Math.floor((now%1)*60),LA=ledArr(),LF=ledFl(),tx=fmt(now)+'|'+ss+'|'+speed+'|'+LF.k+'|'+(ledAlert()?Math.floor(performance.now()/350)%2:'');if(tx!==lastClk){lastClk=tx;$('mcT').innerHTML=fmt(now)+'<i>:'+String(ss).padStart(2,'0')+'</i>';$('mcS').textContent=dateLbl(now)+' · '+(speed?speed+'×':'PAUSA');{const tc=fmt(now)+':'+String(ss).padStart(2,'0');if(document.body.classList.contains('cbar')){ledOne($('cbC'),tc,ledDate(now),'',24);cbRow(LF.f);const sd=$('sdC');if(sd&&sd.offsetParent)ledOne(sd,tc,ledDate(now),'#')}const fm=$('fmap');if(fm&&!fm.hidden)ledOne($('fmC'),tc,ledDate(now),'#')}$('clock').innerHTML=fmt(now)+'<i>:'+String(ss).padStart(2,'0')+'</i>';$('clockD').textContent=dateLbl(now)}}
   requestAnimationFrame(tick);
 }
 $('abtg').addEventListener('click',()=>{const a=$('abar');a.classList.toggle('min');$('abtg').setAttribute('aria-expanded',!a.classList.contains('min'));drawBar()});
