@@ -1083,7 +1083,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795890244';
+var APPV='1795902554';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1513,7 +1513,7 @@ function viaApron(g,s,c0){                         // da taxiway até a posiçã
   return [[g.twy,e],[g.lane,e],[g.lane,s.y]];
 }
 // arredonda as quinas de um caminho (curvas como as das linhas amarelas)
-function fillet(P,r){if(P.length<3)return P.slice();const out=[P[0]];
+function fillet(P,r){P=P.filter((q,i)=>i===0||dist(q,P[i-1])>=1);if(LAY.land)P=P.filter((q,i)=>{if(i===0||i===P.length-1)return true;const a=P[i-1],c=P[i+1],d1=dist(a,q),d2=dist(q,c),cr=((q[0]-a[0])*(c[1]-q[1])-(q[1]-a[1])*(c[0]-q[0]))/(d1*d2),dt=((q[0]-a[0])*(c[0]-q[0])+(q[1]-a[1])*(c[1]-q[1]))/(d1*d2);return !(Math.abs(cr)<.03&&dt>0)});if(P.length<3)return P.slice();const out=[P[0]];
   for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],d1=dist(a,b),d2=dist(b,c);
     if(d1<1||d2<1){out.push(b);continue}
     const u1=[(b[0]-a[0])/d1,(b[1]-a[1])/d1],u2=[(c[0]-b[0])/d2,(c[1]-b[1])/d2],cr=u1[0]*u2[1]-u1[1]*u2[0],dt=u1[0]*u2[0]+u1[1]*u2[1];
@@ -1537,9 +1537,10 @@ function landingPath(f,r,s){
   const endC=down?CONN[CONN.length-1]:CONN[0];
   const c=LAY.endOnly||f.cls>=5?endC:f.cls>=3?(down?CONN[2]:CONN[1]):(ok.length?ok.reduce((a,b)=>Math.abs(b-s.y)<Math.abs(a-s.y)?b:a):endC);
   const p=parkPos(f,s);
-  const raw=[[RX,c-dir*28],[RX+g.sg*45,c],[g.twy,c],...viaApron(g,s,c)];
-  const last=raw[raw.length-1],pre=[last[0]+(p[0]-last[0])*.35,last[1]];
-  const pts=fillet([...raw,pre],38);
+  const raw=LAY.land?[[RX,c-dir*90],[RX,c],[g.twy,c],...viaApron(g,s,c)]:[[RX,c-dir*28],[RX+g.sg*45,c],[g.twy,c],...viaApron(g,s,c)];
+  if(LAY.land&&Math.abs(s.y-c)<20)raw.splice(2,raw.length-2,[g.lane,s.y]);   // vaga em frente ao conector: segue reto
+  const last=raw[raw.length-1],pre=[last[0]+(p[0]-last[0])*(LAY.land?.6:.35),last[1]];
+  const pts=fillet([...raw,pre],LAY.land?55:38);
   const segs=[{b:[RX,td],d:1.6,s0:1.9,s:1,a0:1,al:0},{b:pts[0],d:Math.max(.9,Math.abs(pts[0][1]-td)/480),e:'out'}];
   segsAlong(pts,280,segs);
   segs.push({b:p,d:Math.max(.2,dist(pts[pts.length-1],p)/150),e:'out'});
@@ -1563,6 +1564,9 @@ function taxiOutPath(f,r,s){
 }
 function takeoffPath(f,r){
   const g=gid(f.g),RX=g.rx,down=r==="10",c=down?g.conn[0]:g.conn[g.conn.length-1];
+  if(LAY.land){// entra na pista fazendo a curva da linha amarela, sem virar de uma vez
+    const dy=down?1:-1,P=fillet([[RX+g.sg*68,c],[RX,c],[RX,c+dy*70]],55),segs=[];segsAlong(P,110,segs);
+    return mkPath(P[0],[...segs,{b:[RX,c+dy*520],d:.8,e:'in'},{b:[RX,down?H+320:-320],d:1.1,s:1.8,al:1}],now,g.sg>0?270:90)}
   return mkPath([RX+g.sg*68,c],[
     {b:[RX,c],d:.5,e:'out'},
     {b:[RX,c+(down?2:-2)],d:.15,h:down?180:0},
