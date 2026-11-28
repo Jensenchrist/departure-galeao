@@ -579,6 +579,25 @@ body.land #hud .mclock{transform:none}
 #rainVid.on{opacity:1}
 #storm{background:rgba(12,18,34,.35)!important;animation:none!important}
 #fltPg{display:none}
+body.two #fltPg #fpCount{display:none}
+.fb{background:#08080a;border-radius:18px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #222}
+.fb-tabs{display:flex;gap:6px;padding:8px;background:#141417}.fb-tabs button{flex:1;height:36px;border-radius:12px;border:0;background:#222327;color:#aaa;font:800 14px system-ui,sans-serif}
+.fb-tabs button.on{background:var(--y);color:#111}.fb-tabs #fpX{flex:none;width:36px;font-size:22px;color:var(--y);position:static}
+.fb-hd{display:flex;align-items:center;gap:12px;padding:10px 12px 4px;background:linear-gradient(180deg,#3a3b40,#2a2b2f)}
+.fb-ic{width:44px;height:44px;border-radius:4px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;flex:none}.fb-ic svg{width:34px;height:34px;fill:#1a1a1a}
+.fb-hd b{display:block;font-size:26px;font-weight:700;color:#f3f3f3;line-height:1}.fb-hd small{display:block;font-size:18px;color:#cfcfcf;font-weight:400;margin-top:2px}
+.fb-clk{text-align:center;font:800 17px system-ui,sans-serif;color:#fff;background:#2a2b2f;padding:2px 0 4px;font-variant-numeric:tabular-nums}
+.fb-msg{background:linear-gradient(180deg,#5a0f12,#3a0a0c);color:#ff5a4e;font:700 11px/1.35 system-ui,sans-serif;padding:5px 10px}.fb-msg i{font-style:normal;opacity:.85}
+.fb-r{display:grid;grid-template-columns:38px minmax(0,1fr) 68px 42px 88px;align-items:center;gap:4px;padding:6px 8px;font-size:13.5px;font-weight:700;color:#f2f2f2;cursor:pointer}
+.fb-r.alt{background:#121216}.fb-r.x{background:#26262c}.fb-th{cursor:default;font-size:13px;color:#fff;padding-top:8px}.fb-th .fb-c{color:#f1d36b}
+.fb-t{font-variant-numeric:tabular-nums}.fb-c{color:#f1d36b;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.fb-v{display:flex;align-items:center;gap:4px}.fb-v b{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em}
+.fb-v img.fb-lg{width:30px;height:18px;object-fit:contain;background:#fff;border-radius:2px;padding:1px;flex:none}.fb-cd{font-style:normal;font-size:10px;background:#fff;color:#111;border-radius:2px;width:30px;text-align:center;line-height:18px;flex:none}
+.fb-p{text-align:center;font-variant-numeric:tabular-nums}.fb-s{white-space:nowrap;overflow:hidden;font-weight:600;color:#e8e8e8}
+.fb-s.y{color:var(--y)}.fb-s.g{color:#5dff8f}.fb-s.r{color:#ff5a4e}.fb-s.o{color:#ff9f1a}
+.fb-r.need .fb-p{color:#ff5a4e;animation:fbBl 1s steps(1) infinite}@keyframes fbBl{50%{opacity:.25}}
+.fb-a{display:flex;gap:8px;padding:6px 8px 10px;background:#26262c}.fb-a button{flex:1;height:38px;border-radius:12px;border:1.5px solid var(--y);background:none;color:var(--y);font:800 13px system-ui,sans-serif}.fb-a button.go{background:var(--y);color:#111}
+.fb-l{max-height:none}.fb-e{padding:18px;text-align:center;color:#888;font-weight:700}
 body.two .rail{display:none!important}
 body.two #fltPg{background:#0d0d0d;padding:0}
 .fp-top{display:flex;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px 18px;background:#141414}
@@ -1083,7 +1102,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795902554';
+var APPV='1795902890';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2872,35 +2891,45 @@ function flrGo(nk,ny){cancelAnimationFrame(flrAnim);const k0=zk,x0=ZX,y0=ZY,avai
   const st=t=>{const u=Math.min(1,(t-t0)/380),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;zk=k0+(nk-k0)*e;ZX=x0+(kx-x0)*e;ZY=y0+(ky-y0)*e;clampZ();applyZ();if(u<1)flrAnim=requestAnimationFrame(st);else dirty=true};flrAnim=requestAnimationFrame(st)}
 $('flrB').addEventListener('click',e=>{e.stopPropagation();if(zk<1.02)flrGo(FLOOR);else flrGo(1)});
 /* segunda tela: voos (cartões de embarque) */
+// quadros de chegadas e partidas no estilo dos painéis do aeroporto
+var FBT='arr',FBX=null;
 function drawFlt(ap,rd,bk){
-  const durF=m=>`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}m`;
-  const card=(f,kind)=>{
-    const arr=kind!=='rd'&&kind!=='blk';
-    const from=arr?f.ap:HOME(),to=arr?HOME():f.ap;
-    const t1=arr?fmt(f.eta-f.dur):fmt(f.depSched),t2=arr?fmt(f.eta):fmt(f.depSched+f.dur);
-    let pill='',pc='',act='';
-    if(kind==='blk'){pill='SEM VAGA';pc='bad';act=`<button data-a="move" data-f="${f.i}">${assignFor===f.i?'Toque na vaga certa':'Mover para vaga certa'}</button>`}
-    else if(kind==='rd'){pill='PRONTO';pc='ok';act=`<button class="go" data-a="go" data-f="${f.i}">Partir · pista ${rwOf(f)}</button><button class="ghost" data-a="svc" data-f="${f.i}">Serviços</button>`}
-    else{const m=Math.max(0,Math.ceil(f.eta-now));pill=f.emerg?'MAYDAY':f.state==='holding'?`ESPERA · COMB ${Math.max(0,Math.round(nz(f.fuelPlan,D().fuel+10)-(f.holdMin||0)))} MIN`:`POUSA EM ${m} MIN`;pc=f.emerg||f.state==='holding'?'bad':'';
-      act=`<button data-a="pick" data-f="${f.i}">${f.stand?'Trocar vaga':'Escolher vaga'}</button>`}
-    return `<div class="tk ${pc}${assignFor===f.i?' sel':''}">
-      <div class="tk-h"><span class="tk-al">${logo(f.al,'tk-lg')||`<span class="tk-fl">${flag(f.al)}</span>`}<span>${AIRLINES[f.al]}</span><em>${arr?f.arrNo:f.depNo}</em></span><span class="tk-pill ${pc}">${pill}</span></div>
-      <div class="tk-r"><div><b>${t1}</b><small>${from} · ${(APT[from]||[])[3]||''}</small></div>
-        <div class="tk-line"><i></i><span>${durF(f.dur)}</span><i></i></div>
-        <div class="r"><b>${t2}</b><small>${to} · ${(APT[to]||[])[3]||''}</small></div></div>
-      <div class="tk-perf"></div>
-      <div class="tk-f"><div><b>${model(f)}</b><small>${mkName(f)} · classe ${f.cls}</small></div><div class="tk-pos"><small>Posição</small><b>${f.stand?sn(f.stand):'—'}</b></div></div>
-      <div class="tk-a">${act}</div></div>`;
-  };
-  const sec=(t,arr,kind)=>arr.length?`<div class="tk-sec">${t} <span>${arr.length}</span></div>`+arr.map(f=>card(f,kind)).join(''):'';
-  const n=ap.length+rd.length+bk.length;
-  $('fpCount').innerHTML='<button id="fpX" aria-label="Fechar">×</button>';$('fpCount').insertAdjacentText('afterbegin',n?`${n} voo${n>1?'s':''} ativo${n>1?'s':''}`:'Nenhum voo ativo agora');
-  $('fltList').innerHTML=sec('Sem vaga',bk,'blk')+sec('Chegando',ap,'arr')+sec('Prontos para partir',rd,'rd');
+  const num=f=>{const n=FBT==='arr'?f.arrNo:f.depNo;return n.slice(2)},code=f=>(FBT==='arr'?f.arrNo:f.depNo).slice(0,2);
+  const A=FBT==='arr';let L;
+  if(A)L=flights.filter(f=>f.cls&&f.eta!=null&&(['inbound','approach','holding','arriving','diverted'].includes(f.state)||(f.state==='parked'&&f.eta>now-25)))
+        .sort((a,b)=>a.eta-b.eta).slice(0,30);
+  else L=flights.filter(f=>f.cls&&f.depSched!=null&&(['parked','departing','lineup','takeoff','moving','toHg','fromHg','hangar'].includes(f.state)||(['inbound','approach','holding','arriving'].includes(f.state)&&f.depSched-now<240)))
+        .sort((a,b)=>a.depSched-b.depSched).slice(0,30);
+  const st=f=>{
+    if(A){if(f.emerg)return ['MAYDAY','r'];if(f.state==='diverted')return ['Alternado','r'];if(f.state==='holding')return ['Em espera','r'];
+      if(f.state==='approach')return [f.stand?'Aproximação':'Sem posição',f.stand?'y':'r'];if(f.state==='arriving')return [now<f.eta?'Pousando':'Taxiando','g'];
+      if(f.state==='parked')return ['No portão','g'];return [f.eta-now<=30?'Confirmado':'Previsto',f.eta-now<=30?'y':'']}
+    if(f.state==='parked'&&f.blk)return ['Sem vaga','r'];if(isReady(f))return ['Pronto','g'];
+    if(f.state==='departing')return [f.path&&now<f.path.pbEnd?'Push-back':'Taxiando','y'];if(f.state==='lineup')return ['Cabeceira','y'];if(f.state==='takeoff')return ['Decolando','g'];
+    if(['toHg','fromHg','hangar'].includes(f.state))return ['Manutenção','o'];
+    if(f.state!=='parked')return ['Previsto',''];if(now>f.depSched+5)return ['Atrasado','r'];return [f.depSched-now>60?'Check-in':'Embarque','']};
+  const act=f=>{if(A)return ['inbound','approach','holding'].includes(f.state)?`<button data-a="pick" data-f="${f.i}">${f.stand?'Trocar vaga':'Escolher vaga'}</button>`:'';
+    if(f.state==='parked'&&f.blk)return `<button data-a="move" data-f="${f.i}">Mover para vaga certa</button>`;
+    if(isReady(f))return `<button class="go" data-a="go" data-f="${f.i}">Partir · pista ${rwOf(f)}</button><button data-a="svc" data-f="${f.i}">Serviços</button>`;
+    if(f.state==='parked')return `<button data-a="svc" data-f="${f.i}">Serviços</button>`;return ''};
+  const row=(f,i)=>{const [t,c]=st(f),a=act(f),need=A&&!f.stand&&['approach','holding'].includes(f.state);
+    return `<div class="fb-r${i%2?' alt':''}${need?' need':''}${FBX===f.i?' x':''}" data-a="row" data-f="${f.i}"><span class="fb-t">${fmt(A?f.eta:f.depSched)}</span><span class="fb-c">${CITY[f.ap]||f.ap}</span>
+      <span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${code(f)}</i>`}<b>${num(f)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${c}">${t}</span></div>`+(FBX===f.i&&a?`<div class="fb-a">${a}</div>`:'')};
+  const msg=A?'Escolha a posição antes do pouso · <i>Pick stand before landing</i>':'Partida após os serviços · <i>Departure after ground services</i>';
+  $('fltList').innerHTML=`<div class="fb">
+    <div class="fb-tabs"><button data-a="tab" data-t="arr" class="${A?'on':''}">Chegadas</button><button data-a="tab" data-t="dep" class="${A?'':'on'}">Partidas</button><button id="fpX" aria-label="Fechar">×</button></div>
+    <div class="fb-hd"><span class="fb-ic">${A?'<svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zm7.18-5.73 4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85z"/></svg>'}</span>
+      <div><b>${A?'Chegadas':'Partidas'}</b><small>${A?'Arrivals':'Departures'}</small></div></div>
+    <div class="fb-clk">${fmt(now)}</div><div class="fb-msg">${msg}</div>
+    <div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${A?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>
+    <div class="fb-l">${L.length?L.map(row).join(''):`<div class="fb-e">${A?'Nenhuma chegada prevista':'Nenhuma partida prevista'}</div>`}</div></div>`;
   $('fpClock').textContent=fmt(now);$('fpDate').textContent=(speed?speed+'X':'PAUSA');
 }
 $('fltPg').addEventListener('click',e=>{if(e.target.closest('#fpX')||e.target===$('fltPg'))openFlt(false)});
 $('fltList').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const f=flights[+b.dataset.f],a=b.dataset.a;
+  if(a==='tab'){FBT=b.dataset.t;FBX=null;drawFlt();return}
+  if(a==='row'){FBX=FBX===f.i?null:f.i;drawFlt();return}
   if(a==='go'){depart(f);dirty=true;return}
   if(a==='svc'){openFlt(false);detailMode="svc";openFlight(f,"dep");return}
   assignFor=f.i;sel=f;openFlt(false);dirty=true;
@@ -3250,7 +3279,7 @@ if(TWO){
    new MutationObserver(()=>{clearTimeout(tm);if(edge.querySelector('.edw.open'))tm=setTimeout(shut,5000)}).observe(edge,{subtree:true,attributes:true,attributeFilter:['class']});
    edge.addEventListener('pointerdown',()=>{clearTimeout(tm);if(edge.querySelector('.edw.open'))tm=setTimeout(shut,5000)})}
 }
-$('fltTab').addEventListener('click',()=>openFlt(true));$('cbar').addEventListener('click',()=>openFlt(true));
+$('fltTab').addEventListener('click',()=>openFlt(true));$('cbar').addEventListener('click',()=>{FBT='arr';FBX=null;drawFlt();openFlt(true)});
 $('fpBack').addEventListener('click',()=>openFlt(false));
 (function(){let sx=0,sy=0;const pg=$('fltPg');
   pg.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
