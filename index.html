@@ -1105,7 +1105,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795908735';
+var APPV='1795909572';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1384,7 +1384,8 @@ var DOMX=(()=>{const r=rng(20261128),BIG=['G3','LA','AD'],SM=['SC','TR','PB','RG
   for(const [ap,als,cls] of DOMF){const cur=new Set(als),want=T1.has(ap)?3:2,n=want-BIG.filter(a=>cur.has(a)).length;sh(BIG.filter(a=>!cur.has(a))).slice(0,Math.max(0,n)).forEach(a=>out.push([ap,a,cls]))}
   for(const ap of Object.keys(DOMN)){const n=1+(r()<.45?1:0)+(r()<.12?1:0),pool=sh([...BIG,...BIG,...SM]),pk=[];for(const a of pool){if(!pk.includes(a))pk.push(a);if(pk.length>=n)break}
     pk.forEach(a=>out.push([ap,a,ap==='FEN'?[1]:[1,2]]))}
-  return out})();
+  // nada de voo dentro do estado do Rio (Macaé, Campos, Cabo Frio ficam de fora, sem mudar o sorteio dos outros)
+  return out.filter(x=>!['MEA','CAW','CFB'].includes(x[0]))})();
 var DOMAP=new Set(DOMF.map(x=>x[0]).concat(DOMX.map(x=>x[0]),['GIG']));
 var NIGHT=["MAO","BEL","FOR","REC","SSA","POA","CWB","BSB","CNF"];
 // internacionais: [cia, aeroporto, classes, dias (Dom..Sáb) ou q3 = a cada 3 dias, chegada no Galeão]
@@ -1682,6 +1683,20 @@ function closeBlock(){const b=flights.find(f=>BUSY.has(f.state));if(b)return `${
   const n=flights.filter(f=>f.state==='inbound'&&f.eta-now<60).sort((a,b)=>a.eta-b.eta)[0];if(n)return `${n.arrNo} chega às ${fmt(n.eta)}`;return null}
 function setClosed(on){if(on){const b=closeBlock();if(b){toast('Não dá para fechar agora: '+b);return}}
   camp.closed=!!on;admBase.c=null;skyTick();toast(on?'🌙 Aeroporto fechado · custos de energia, limpeza, pátio e alfândega reduzidos':'☀️ Aeroporto aberto');writeKey(AUTO_KEY,false);dirty=true;if(dealsOn)drawDeals()}
+// separação no táxi: quem tem outro avião logo à frente espera (sai um, entra outro)
+function holdPath(f,dt){const P=f.path;if(!P)return;for(const g of P.segs)if(g.t+g.d>now-dt)g.t+=dt;P.end+=dt;if(P.pbEnd>now-dt)P.pbEnd+=dt;if(P.offRwy>now-dt)P.offRwy+=dt;if(f._pb&&f._pb.end>now-dt)f._pb.end+=dt}
+function poseAt(f,t){const n0=now;now=t;const q=pose(f);now=n0;return q}
+function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
+  const G=[];for(const f of flights){if(!f.path||!['arriving','departing','moving','toHg','fromHg','lineup'].includes(f.state))continue;
+    const q=pose(f);if(!q)continue;const g=gid(f.g||'A');if(Math.abs(q.x-g.rx)<45)continue;   // na pista não entra na conta
+    const sp=spr(f)[f.cls-1];G.push({f,q,L:sp[1]*PS(),Wd:sp[0]*PS()})}
+  if(G.length<2)return;const blk=new Map();
+  for(const A of G){if(A.f.state==='lineup'&&(!A.f.path||now>=A.f.path.end))continue;
+    const q2=poseAt(A.f,now+.12);if(!q2)continue;let vx=q2.x-A.q.x,vy=q2.y-A.q.y;const vl=Math.hypot(vx,vy);if(vl<.3)continue;vx/=vl;vy/=vl;
+    for(const B of G){if(B===A)continue;const dx=B.q.x-A.q.x,dy=B.q.y-A.q.y,al=dx*vx+dy*vy,lat=Math.abs(dx*vy-dy*vx);
+      if(al>0&&al<A.L/2+B.L/2+14&&lat<(A.Wd+B.Wd)*.42){(blk.get(A)||blk.set(A,[]).get(A)).push(B)}}}
+  for(const [A,Bs] of blk){// travamento mútuo: segue o que já estava andando antes (menor índice), o outro espera
+    if(Bs.every(B=>blk.has(B)&&blk.get(B).includes(A)&&A.f.i<B.f.i))continue;holdPath(A.f,dt)}}
 function admStep(dm){if(!ECO()||dm<=0)return;const c=admTotal()*dm/1440;camp.money-=c;score.adm=(score.adm||0)+c;
   const h=Math.floor(now/60);if(camp.admH!==h){if(camp.admH!=null&&!camp.closed)admEvent();camp.admH=h;if(camp.closed&&h%24===5)setClosed(false)}}
 function svMul(f,i){if(!ECO())return 1;let m=1;const c=CREW[i],t=tod(now);
@@ -3543,7 +3558,7 @@ function tick(t){
   if(catchLeft>0)catchUp();
   if(started&&flights)rwActStep();
   if(yardOn&&Date.now()-(drawYard.touch||0)>700&&(dirty||Date.now()-(drawYard.t||0)>400)){drawYard.t=Date.now();drawYard()}if(wxOn&&dirty&&Date.now()-(drawWx.t||0)>1500){drawWx.t=Date.now();drawWx()}if(dealsOn&&dirty&&!dealAsk){$('dlMoney').textContent=money(camp.money);if(dealTab==='fin'&&Date.now()-(drawFin.t||0)>1000){drawFin.t=Date.now();const st=$('dlList').scrollTop;drawFin();$('dlList').scrollTop=st}}
-  if(started&&!dayOver){const dm=dt*speed/60;now+=dm;admStep(dm)}
+  if(started&&!dayOver){const dm=dt*speed/60;now+=dm;admStep(dm);taxiSep(dm)}
   if(!dayOver&&started&&dayOf(now)>camp.cur){if(camp.auto)autoDay();else endDay()}
   if(camp.auto&&started&&!dayOver)autoStep();
   if(mxOn&&Date.now()-(drawMx.t||0)>700){drawMx.t=Date.now();drawMx()}
@@ -3786,7 +3801,7 @@ function buyApt(code){if(SPEC){toast('Saia do modo espectador para comprar');ret
   toast(`Administração de ${a.n} comprada!`);switchApt(code)}
 function catchUp(){
   const t0=performance.now();FAST=true;
-  while(catchLeft>0&&performance.now()-t0<40){const d=Math.min(.25,catchLeft);now+=d;catchLeft-=d;admStep(d);
+  while(catchLeft>0&&performance.now()-t0<40){const d=Math.min(.25,catchLeft);now+=d;catchLeft-=d;admStep(d);taxiSep(d);
     if(dayOf(now)>camp.cur)autoDay();step();autoStep()}
   FAST=false;
   if(catchLeft<=0){catchLeft=0;planeEls.forEach(e=>e.remove());planeEls.clear();loop('tempestade',!!stormNow()&&pk('chuva')!=='off',1);toast(catchMsg||`Piloto automático em dia · ${dateLbl(now)} ${fmt(now)}`);catchMsg=null}
