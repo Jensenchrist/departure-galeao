@@ -1114,7 +1114,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795903317';
+var APPV='1795904863';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1561,6 +1561,8 @@ function fillet(P,r){P=P.filter((q,i)=>i===0||dist(q,P[i-1])>=1);if(LAY.land)P=P
   out.push(P[P.length-1]);return out}
 // pushback em curva: empurra para a faixa do pátio já virando para o lado em que vai taxiar
 function pbMark(f,s,P,n){const g=P.segs[n-1];f._pb={s:s.n,end:P.pbEnd,x:g.b[0],y:g.b[1],h:g.h}}
+// raio do pushback proporcional ao avião: o trem principal descreve a curva, sem o avião girar no lugar
+var pbR=f=>LAY.land?Math.max(50,Math.min(85,spr(f)[f.cls-1][1]*PS()*.75)):30;
 function pushArc(f,s,dirY,R){const g=grpOf(s),sg=sgOf(s),hd=headOf(s),Q=[g.lane+sg*R,s.y],C=[g.lane+sg*R,s.y-dirY*R],segs=[];
   const p=parkPos(f,s);if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.4,dist(p,Q)/90),e:'io',h:hd});
   let prev=Q;const a0=Math.atan2(Q[1]-C[1],Q[0]-C[0]),a1=Math.atan2(0,-sg);let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
@@ -1595,7 +1597,7 @@ function taxiOutPath(f,r,s){
   const pts0=g.entry?(()=>{const e=bestEntry(g,s.y,c);return [[g.lane,s.y],[g.lane,e],[g.twy,e],[g.twy,c],[g.rx+g.sg*68,c]]})():[[g.lane,s.y],[g.twy,s.y],[g.twy,c],[g.rx+g.sg*68,c]];
   const qp=qPt(g,c,qk),pts=qk===0?pts0:Math.abs(qp[0]-g.twy)>.5?[...pts0.slice(0,-1),qp]:[[g.lane,s.y],qp];
   const nx=pts.find(q=>Math.abs(q[1]-s.y)>2)||[0,c],dirY=Math.abs(pts[1][1]-s.y)>=40?Math.sign(pts[1][1]-s.y):Math.sign(c-s.y)||1;
-  const pa=LAY.id===1&&!s.bd?pushArc(f,s,dirY,30):{segs:[{b:pts[0],d:1,e:'io',h:hd}],end:pts[0],n:1},segs=pa.segs;
+  const pa=LAY.id===1&&!s.bd?pushArc(f,s,dirY,pbR(f)):{segs:[{b:pts[0],d:1,e:'io',h:hd}],end:pts[0],n:1},segs=pa.segs;
   if(LAY.id===1)segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});   // espera o trator desengatar e sair
   segsAlong(fillet([pa.end,...pts.slice(1)],40),260,segs);
   const P=mkPath(p,segs,now,hd);P.pbEnd=P.segs[pa.n-1].t+P.segs[pa.n-1].d;pbMark(f,s,P,pa.n);return P;
@@ -1881,7 +1883,7 @@ function hgRoute(f,from,to,y0,y1){const g=LAY.G[0],c=nearest(g.conn,(y0+y1)/2);r
 function toHangarV(f){const s=STANDS[f.stand-1],g=grpOf(s);const fr=LAY.hgV.map((v,k)=>k).filter(k=>!hgBusy(k)).sort((a,b)=>Math.abs(LAY.hgV[a].door-s.y)-Math.abs(LAY.hgV[b].door-s.y));if(!fr.length)return false;
   const i=fr[0],v=LAY.hgV[i],a=parkPos(f,s),b=hgPos(f,i),hd=headOf(s);s.res=null;f.stand=null;f.hg=i;
   // empurra até a faixa do pátio, segue a linha amarela e entra de bico no hangar
-  const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=pushArc(f,s,v.dir<0?-1:1,30),segs=pa.segs;
+  const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=pushArc(f,s,v.dir<0?-1:1,pbR(f)),segs=pa.segs;
   segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});
   segsAlong(fillet([pa.end,ap],40),260,segs);
   segs.push({b,d:Math.max(.3,dist(ap,b)/110),e:'out'});f.path=mkPath(a,segs,now,hd);f.path.pbEnd=f.path.segs[pa.n-1].t+f.path.segs[pa.n-1].d;pbMark(f,s,f.path,pa.n);f.state='toHg';f.svs=null;dirty=true;return true}
