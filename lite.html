@@ -1139,7 +1139,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795962664';
+var APPV='1795962797';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1362,6 +1362,9 @@ var FLEETR={
  CA:["A330-300","A350-900","777-300ER","747-8"]
 };
 // escolhe o modelo real da rota (fixo por rota): mesma classe se houver, senão a mais próxima
+// voos salvos antes da frota real: os que ainda não chegaram passam a usar o modelo certo
+function mdlFix(){for(const f of flights||[]){if(f.mdl||!FLEETR[f.al])continue;const m=realMdl(f.al,f.cls,f.k);if(!m)continue;
+  if(f.state==='inbound'){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}else if(MCLS[m]===f.cls){f.mdl=m;f.mk=MSP(m).k}}}
 function realMdl(al,cls,key){const L=FLEETR[al];if(!L)return null;let best=99,c=[];
   for(const m of L){const d=Math.abs(MCLS[m]-cls)*2+(MCLS[m]>cls?1:0);if(d<best){best=d;c=[m]}else if(d===best)c.push(m)}
   let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return c[h%c.length]}
@@ -1374,17 +1377,19 @@ var model=f=>vOf(f)[3]||(f.mk==='B'?MODB:MODA)[f.cls-1];
 // fotos reais das aeronaves (Wikimedia Commons, licença livre, com crédito); só para rotas compradas, buscadas na hora
 var PHOTO=(()=>{try{return JSON.parse(localStorage.getItem('departure_photos')||'{}')}catch(e){return {}}})(),PHQ={};
 var ownRoute=k=>(camp.deals||[]).some(x=>x.split('#')[0]===k);
-function phGet(al,md){const k=al+'|'+md,v=PHOTO[k];if(v&&(v.u||Date.now()-(v.t||0)<864e5))return v.u?v:null;
+function phGet(al,md){const k=al+'|'+md+'|2',v=PHOTO[k];if(v&&(v.u||Date.now()-(v.t||0)<864e5))return v.u?v:null;
   if(!PHQ[k]){PHQ[k]=1;phFetch(al,md).then(r=>{PHOTO[k]=r||{t:Date.now()};try{localStorage.setItem('departure_photos',JSON.stringify(PHOTO))}catch(e){}PHQ[k]=0;if(r){dirty=true;phRefresh&&phRefresh()}}).catch(()=>{PHQ[k]=0})}return null}
-async function phFetch(al,md){const an=(AIRLINES[al]||al).replace(/\s*\(.*\)/,''),tk=(md.match(/A\d{3}|7\d7|E-?\d{3}|ATR\s?\d\d|Q400|\d{3}/i)||[''])[0].replace(/\s/,' '),aw=an.split(' ')[0].toLowerCase(),strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-  for(const [q,need] of [[`"${an}" ${md}`,2],[`${an} ${tk}`,2],[`"${an}" aircraft`,1]]){
+async function phFetch(al,md){const an=(AIRLINES[al]||al).replace(/\s*\(.*\)/,''),tk=(md.match(/MD-\d\d|DC-\d+|A\d{3}|7\d7|E-?\d{3}|ATR\s?\d\d|Q400|Dash 8|Fokker 100|\d{3}/i)||[''])[0].replace(/\s/,' '),aw=an.split(' ')[0].toLowerCase(),mkn=(md.match(/^(A\d|Airbus)/)?'Airbus':/^7\d7/.test(md)?'Boeing':/^E\d|^E-/.test(md)?'Embraer':/^MD|^DC/.test(md)?'McDonnell Douglas':/Fokker/.test(md)?'Fokker':/ATR/.test(md)?'ATR':''),strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  for(const [q,need] of [[`"${an}" ${md}`,4],[`${an} ${tk}`,4],[`"${an}" ${mkn} aircraft`,3]]){
     const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=800&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
     const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);let best=null,bs=0;
     for(const p of P){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<ii.height*1.2)continue;const t=p.title.toLowerCase().replace(/_/g,' ');
-      const sc=(t.includes(aw)?2:0)+(tk&&t.includes(tk.toLowerCase())?1:0)-(/(cockpit|interior|cabin|seat|logo|livery drawing|engine|crash|wreck)/.test(t)?5:0);if(sc>bs){bs=sc;best=[p,ii]}}
+      if(!t.includes(aw))continue;const pw=/(airbus|boeing|embraer|atr ?\d|fokker|douglas|mcdonnell|dash ?8|bombardier|aircraft|airliner|airplane|avião|aviao|aeronave|jet|\b7[0-8]7\b|\ba3\d\d|\bmd-?\d|\bdc-?\d|\be1[79]\d|\bpp-|\bpr-|\bpt-|\bcc-|\blv-|\bn\d{2,5}[a-z]{0,2}\b|airport|aeroporto)/.test(t);if(!pw)continue;const sc=2+1+(tk&&t.includes(tk.toLowerCase())?1:0)-(/(cockpit|interior|cabin|seat|logo|livery drawing|engine|crash|wreck)/.test(t)?5:0);if(sc>bs){bs=sc;best=[p,ii]}}
     if(best&&bs>=need){const [p,ii]=best,m=ii.extmetadata||{};return {u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),p:ii.descriptionshorturl||ii.descriptionurl}}}
   return null}
-function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph"><img src="${v.u}" alt="${md} ${AIRLINES[al]||''}" loading="lazy" referrerpolicy="no-referrer"><small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
+var PHIMG=new Map();function phMount(n){for(const d of (n.matches&&n.matches('.ph[data-ph]')?[n]:n.querySelectorAll?n.querySelectorAll('.ph[data-ph]'):[])){const u=d.dataset.ph;let im=PHIMG.get(u);if(!im){im=new Image();im.referrerPolicy='no-referrer';im.src=u;PHIMG.set(u,im)}im.alt=d.dataset.alt||'';if(im.parentNode!==d)d.prepend(im)}}
+new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)phMount(n)}).observe(document.documentElement,{childList:true,subtree:true});
+function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph" data-ph="${v.u}" data-alt="${md} ${AIRLINES[al]||''}"><small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
 var phRefresh=null;
 var mkName=f=>vOf(f)[4]||(f.mk==='B'?'Boeing':'Airbus');
 var GROUND=[20,30,40,55,70,90,120];
@@ -3770,7 +3775,7 @@ var readSave=()=>readKey(AUTO_KEY);
 function loadGame(d){
   if(d.v!==2){DIFF=d.diff||'normal';camp=Object.assign(newCamp(),d.camp||{});reset();rowsTab=null;drawLights();dirty=true;toast('Jogo antigo: o mundo recomeçou, sua campanha foi mantida');return}
   DIFF=d.diff||'normal';camp=d.camp||newCamp();storms=d.storms||[];dayOver=false;
-  ROT=d.ROT;flights=d.flights;now=d.now;buildLines();runwayFree=typeof d.runwayFree==='object'&&d.runwayFree?d.runwayFree:{A:0,B:0};score=d.score;
+  ROT=d.ROT;flights=d.flights;mdlFix();now=d.now;buildLines();runwayFree=typeof d.runwayFree==='object'&&d.runwayFree?d.runwayFree:{A:0,B:0};score=d.score;
   setLayout(camp.lay||1);STANDS.forEach((x,i)=>x.res=d.stands[i]==null?null:d.stands[i]);
   if(camp.lay===2&&camp.layv!==2){camp.layv=2;migrateLay();runwayFree={A:0,B:0}}
   if((camp.lay||1)===1&&camp.lay1v!==11){camp.lay1v=11;migrateLay();runwayFree={A:0,B:0}}
@@ -3966,7 +3971,7 @@ function switchApt(code){
     if(o)Object.assign(camp,o.c);else Object.assign(camp,{deals:[],dealT:{},day:1,lay:APTS[code].lay,hist:[],crews:DIFF==='facil'?undefined:{fuel:2,cat:2,clean:2}});
     reset(t);if(o)toast(`${APTS[code].n}: muito tempo longe, a operação recomeçou do dia de hoje`);
   }else{
-    Object.assign(camp,o.c);flights=o.flights;storms=o.storms||[];runwayFree=o.runwayFree||{A:0,B:0};score=o.score;now=o.at;
+    Object.assign(camp,o.c);flights=o.flights;mdlFix();storms=o.storms||[];runwayFree=o.runwayFree||{A:0,B:0};score=o.score;now=o.at;
     buildLines();setLayout(camp.lay||APTS[code].lay);STANDS.forEach((x,i)=>x.res=o.stands[i]==null?null:o.stands[i]);
     planeEls.forEach(e=>e.remove());planeEls.clear();
     if(t-now>.5){catchLeft=t-now;catchMsg=`${APTS[code].n} em dia · o piloto automático cuidou de tudo`}
