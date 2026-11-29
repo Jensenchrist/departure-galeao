@@ -98,3 +98,4 @@ Atualizado em 29/11/2026.
 - Varig: 20 rotas internacionais históricas compráveis em `XINT` (JFK, LAX, CDG, LHR, FCO, MAD, MXP, ZRH, CPH, OPO, EZE, SCL, MVD, ASU, LIM, BOG, CCS, MEX, LAD, LOS).
 - Exclusivos (`EXCL`): Concorde só AF→CDG/BA→LHR; Electra só Varig Rio–São Paulo (GRU e CGH, ponte aérea 3× por dia nova em XINT). Desenho novo do Electra.
 - Botão do portão: se o voo está pronto, libera na hora (`depart`) e 1 s depois sobe o cartão; se não está pronto, só abre o cartão.
+- Acordos: campo de busca `#dlQ` (fora da lista, não perde o foco). Busca por código, cidade ou companhia (sem acento); até 40 cartões com o nome da companhia em cima.
