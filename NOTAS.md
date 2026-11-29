@@ -79,3 +79,7 @@ Atualizado em 29/11/2026.
 - Sprites: k_742 (747-200), k_744 (747-400), k_74sp (747SP), k_343 (A340-300), k_346 (A340-600), k_l10 (L-1011). Halo de alpha baixo (<28) removido antes de escalar.
 - Frotas: Pan Am 747SP/747-200, Braniff 747SP/DC-10, TWA L-1011/747-200, Eastern L-1011, Northwest e CP Air 747-200, Conviasa E190/A340-600; Lufthansa e Swiss já usavam A340-300.
 - Farol (`.ll`) fica embaixo do avião (z-index 0; img 1; luzes de navegação 2).
+
+## Botão de partida nas posições (29/nov)
+- `gateBtns()` (chamado no fim de `drawPlanes`): botão redondo `.gb` com o ícone de decolagem ao lado do nariz de cada posição ocupada (x = s.x + sg·10, y = s.y − 27/30). Cinza (`has`) com avião parado; verde pulsando (`rdy`) quando `isReady(f)`; some (`off`) sem avião. Contra-rotacionado no mapa girado.
+- Toque → `openCardUp(f)`: abre o painel de Partidas no cartão do voo subindo de baixo (`.side.fromB`); o × fecha descendo.

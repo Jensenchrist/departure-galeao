@@ -36,6 +36,14 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 
 /* aviões */
 .hgd{position:absolute;z-index:2;pointer-events:none;display:block}.hgd b{position:absolute;inset:0;background:linear-gradient(var(--gd,180deg),#000 55%,#0b0b0d);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);transform:scaleX(0);transition:transform 1.1s ease-in-out}.hgd.op b{transform:scaleX(1)}
+.gb{position:absolute;z-index:6;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(18,18,20,.84);color:#5c5c60;display:grid;place-items:center;padding:0;pointer-events:auto;opacity:.55;transition:color .5s,opacity .5s,box-shadow .5s;-webkit-tap-highlight-color:transparent}
+.gb.off{display:none}
+.gb.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.gb svg{width:60%;height:60%;fill:currentColor}
+.gb.has{opacity:.9;color:#9a9aa0}
+.gb.rdy{opacity:1;color:#3ee08f;border-color:rgba(62,224,143,.6);box-shadow:0 0 6px rgba(62,224,143,.65);animation:gbP 1.8s ease-in-out infinite}
+@keyframes gbP{50%{box-shadow:0 0 12px rgba(62,224,143,.95)}}
+.side.fromB{transform:translateY(104%)}.side.fromB.open{transform:none}
 .pl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}
 .pl img{display:block;width:100%;transform-origin:50% 50%;position:relative;z-index:1}.pl .nl{z-index:2}.pl .tag{z-index:3}
 #brg{position:absolute;left:77.8468%;top:47.5927%;width:20.0828%;height:4.4199%;z-index:3;pointer-events:none}#brg img{position:absolute;left:0;top:0;width:100%;height:100%}#brgT,#brgN,#brgF{opacity:0}body:not(.l1x) #brg{display:block}
@@ -1140,7 +1148,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795966425';
+var APPV='1795966720';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2310,7 +2318,21 @@ function drawPlanes(){
   }
   for(const [i,el] of planeEls)if(!live.has(i)){el.remove();planeEls.delete(i)}
   if(LAY.hgV)hgDoors();
+  gateBtns();
 }
+// botão de partida em cada posição: apagado, verde quando o voo está pronto; toque abre o cartão
+var gbEls=new Map();
+function gateBtns(){if(!STANDS)return;for(const s of STANDS){let el=gbEls.get(s.n);
+  if(!el){el=document.createElement('button');el.className='gb';el.type='button';el.setAttribute('aria-label','Partida '+sn(s.n));el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.dep}</svg>`;
+    const stop=e=>e.stopPropagation();['pointerdown','pointerup','touchstart','touchend','mousedown'].forEach(t=>el.addEventListener(t,stop,{passive:true}));
+    el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const f=flights.find(f=>f.stand===s.n&&f.state==='parked');if(f)openCardUp(f)});
+    planesEl.appendChild(el);gbEls.set(s.n,el)}
+  const sg=sgOf(s),x=s.x+sg*10,y=s.y-(s.remote?30:27),f=flights&&flights.find(f=>f.stand===s.n&&f.state==='parked'),c='gb'+(f?(isReady(f)?' rdy':' has'):' off')+(ROTM?' rot':'');
+  if(el._c!==c){el._c=c;el.className=c}const k=x+','+y;if(el._k!==k){el._k=k;el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%';el.style.width=(17/W*100)+'%'}}}
+function openCardUp(f){tab='dep';detailMode='data';sel=f;
+  if(getComputedStyle(side).position==='fixed'&&!side.classList.contains('open')){side.style.transition='none';side.classList.add('fromB');void side.offsetWidth;side.style.transition='';requestAnimationFrame(()=>{side.classList.add('open');setTabs();dirty=true})}
+  else{side.classList.add('open');setTabs()}dirty=true}
+side.addEventListener('transitionend',e=>{if(e.target===side&&!side.classList.contains('open')&&side.classList.contains('fromB')){side.style.transition='none';side.classList.remove('fromB');void side.offsetWidth;side.style.transition=''}});
 // portão do hangar: abre (fundo escuro) quando um avião está entrando, dentro ou saindo
 var hgDoorEls=[];
 function hgDoors(){const W=LAY.W,H=LAY.H;LAY.hgV.forEach((v,i)=>{let el=hgDoorEls[i];
