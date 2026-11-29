@@ -1148,7 +1148,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795966720';
+var APPV='1795967521';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3997,7 +3997,7 @@ function switchApt(code){
     if(o)Object.assign(camp,o.c);else Object.assign(camp,{deals:[],dealT:{},day:1,lay:APTS[code].lay,hist:[],crews:DIFF==='facil'?undefined:{fuel:2,cat:2,clean:2}});
     reset(t);if(o)toast(`${APTS[code].n}: muito tempo longe, a operação recomeçou do dia de hoje`);
   }else{
-    Object.assign(camp,o.c);flights=o.flights;mdlFix();storms=o.storms||[];runwayFree=o.runwayFree||{A:0,B:0};score=o.score;now=o.at;
+    Object.assign(camp,o.c);flights=o.flights;mdlFix();if(!camp.plOk){camp.plOk=1;const U=camp.unl=camp.unl||[];if(!U.includes('PL')){U.push('PL');setTimeout(()=>toast('AeroPerú liberada nos Acordos · Galeão ↔ Lima'),1500)}}storms=o.storms||[];runwayFree=o.runwayFree||{A:0,B:0};score=o.score;now=o.at;
     buildLines();setLayout(camp.lay||APTS[code].lay);STANDS.forEach((x,i)=>x.res=o.stands[i]==null?null:o.stands[i]);
     planeEls.forEach(e=>e.remove());planeEls.clear();
     if(t-now>.5){catchLeft=t-now;catchMsg=`${APTS[code].n} em dia · o piloto automático cuidou de tudo`}
