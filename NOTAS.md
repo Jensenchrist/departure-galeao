@@ -74,3 +74,8 @@ Atualizado em 29/11/2026.
 - `tick` avança o tempo em subpassos de 0,03 min e roda `taxiSep` em cada um (antes, em velocidade alta, o avião pulava a checagem).
 - Pushback só começa com `f._pbOK` (liberado na 1ª avaliação sem bloqueio); antes checa a área do arco (`pbPts`) e o ponto final de outros pushbacks.
 - Quem taxia para antes de entrar no arco de um pushback em andamento.
+
+## Kit 2 (29/nov) + farol
+- Sprites: k_742 (747-200), k_744 (747-400), k_74sp (747SP), k_343 (A340-300), k_346 (A340-600), k_l10 (L-1011). Halo de alpha baixo (<28) removido antes de escalar.
+- Frotas: Pan Am 747SP/747-200, Braniff 747SP/DC-10, TWA L-1011/747-200, Eastern L-1011, Northwest e CP Air 747-200, Conviasa E190/A340-600; Lufthansa e Swiss já usavam A340-300.
+- Farol (`.ll`) fica embaixo do avião (z-index 0; img 1; luzes de navegação 2).
