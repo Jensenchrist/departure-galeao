@@ -1,29 +1,54 @@
 # Onde paramos · DEPARTURE Galeão
 
-## Versão salva antes das dificuldades
-O branch `v1-antes-dificuldades` guarda o jogo exatamente como estava antes desta rodada.
-Para voltar: peça ao Claude "volta pra v1-antes-dificuldades".
+Atualizado em 29/11/2026.
 
-## O que já existe
-- Mapa do Galeão em tela cheia (pinça para zoom), dia → fim de tarde → noite
-- Pista 10/28 escolhida pelo vento, luzes de cabeceira, sons, fumaça no toque
-- Linguetas à direita com voos chegando (bandeira, voo, origem, modelo, posição)
-- Coluna de ícones à esquerda: Chegadas, Partidas, Mapa, Relógio, Salvar, Carregar, Início
-- Painéis split-flap com som, mapa de voos com o globo
-- 53 rotas sorteadas por dia, incluindo Varig, Vasp, Transbrasil, Pan Am, Alitalia e africanas
-- 5 posições de save + salvamento automático
+## Regras fixas do Jeferson
+- Aviões e veículos andam sempre nas linhas amarelas, com curvas suaves (nada de 90° de uma vez).
+- Todo avião sai pela ponta da pista; na pista entra fazendo a curva.
+- Nada some do nada: veículos vão até o fim do percurso e estacionam.
+- Nada "trepa" em nada (dedos, prédios, placas, outro avião). Espaço entre aviões no táxi é regra.
+- Luzes colocadas no jogo batem certinho com as luzes desenhadas no mapa.
+- Identidade visual: neo escuro, amarelo `--y`, fonte LED Doto. Originais do Jeferson ficam intactos (trabalhar em cópias).
 
-## Novo nesta rodada (dificuldades)
-- Escolha de dificuldade no Novo jogo: Fácil, Normal, Difícil
-- Combustível em espera: cada volta gasta 4 min; ao acabar → MAYDAY; 12 min depois → desvio para Guarulhos
-- Equipes limitadas de combustível, catering e limpeza: serviços entram em fila
-- Tempestades fecham a pista (aviso 15 min antes)
-- Reputação (0–100) e caixa (R$) que seguem pela campanha
-- Metas do dia com estrelas; fim do dia mostra o resumo e começa o próximo
-- Pontualidade medida no pushback, com tolerância de 15 min (padrão da aviação)
+## Mapa atual (Pista/Final)
+- Mapa paisagem 10150×5633 do Jeferson, girado: jogo em retrato W 703 × H 1267, exibido com `ROTM`.
+- No celular abre num "andar" (meia altura) com rolagem; botão amarelo encaixa o mapa inteiro.
+- Pista em x 629, faixa do pátio em x 329, conectores em y 116 e 1119, nomes internos 10/28 trocados.
+- 10 posições de terminal P01–P10 e 6 remotas R01–R06; números pintados no mapa.
+- Lâmpada em cada portão: verde livre, vermelha ocupada, pisca quando pronto.
+- Hangares nas pontas da faixa; saída do hangar de ré pela linha amarela.
+- Imagens: `map*.jpg`, `maph_*.jpg`, `hr/{d,t,n}` (fim de tarde e fechado feitos por cor a partir do dia).
+
+## Operação
+- Cartão "Escolher vaga" em grade (estilo Pátio): verde livre, laranja provisória, vermelha ocupada, cinza não cabe.
+- Separação no táxi (`taxiSep`): quem tem avião à frente para com folga; pushback em andamento tem a vez; fila de decolagem se forma por ordem de chegada.
+- Pushback com curva aberta proporcional ao avião; trator engata, desengata e volta pela linha.
+- Só o caminhão de combustível e o pushback se mexem; carros de passeio removidos.
+- Tamanho dos aviões guiado pelos aviões pintados no mapa (747 ≈ 112,6; classe 1 ≈ 72,6).
+- Luzes de navegação nas pontas das asas (lidas da imagem), beacon com motor ligado, strobes na pista.
+- Aviões, caminhões e trator escurecem conforme o horário (tarde, noite, tempo fechado).
+- Pernoite: nacionais que chegam depois das 22h dormem no Galeão; embarque só 20 min antes.
+
+## Telas
+- LED de cima: relógio; logo abaixo, linha de chegadas (um voo por vez) no estilo do quadro.
+- Quadros de Chegadas e Partidas no estilo dos painéis do aeroporto (também no painel lateral).
+- Painel único embaixo, escondido; a alça abre as duas fileiras (piloto, velocidade, pausa, negócios, rádio, opções / torre, manutenção, pátio, pouso, decolagem, mapa).
+- Manutenção: lista única por urgência.
+- Avisos no centro da tela.
+
+## Dinheiro
+- Caixa contínuo, sem fechamento do dia: o jogo vira o dia sozinho.
+- Gestão › Finanças: Caixa, entrou/saiu nas últimas 24h, Livre para investir, Extrato (cada voo com número).
+
+## Companhias e rotas
+- 101 companhias novas bloqueadas; 10 sorteadas no dia 1º de cada mês do jogo.
+- Nacionais: GOL, LATAM e Azul completam as capitais; 54 aeroportos regionais sorteados (nenhum no estado do Rio).
+- Fotos reais das aeronaves (Wikimedia Commons, com crédito) só nas rotas compradas.
+- Planejado: frota real por companhia + kits clássicos (747-300 da Varig etc.). Lista: https://claude.ai/artifact/FHwrtHJ7ZcVkpjy1GDuyY4
+
+## Rádio
+- Jazz24, Kiss FM e Lofi Radio, no botão de rádio do painel e no mixer; volume via Web Audio quando a rádio permite.
 
 ## Ideias para depois
-- Gastar o caixa em melhorias (mais equipes, posição extra, equipe de solo mais rápida)
-- Liberar companhias e aviões com as estrelas
-- Neblina, emergências médicas, bombeiros
-- Exportar save como código
+- Implementar frotas reais e kits clássicos (aguardando desenhos da prioridade 1).
+- Tempo ligado à operação; combustível como mercado.
