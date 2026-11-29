@@ -1150,7 +1150,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795982713';
+var APPV='1795983142';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1389,7 +1389,11 @@ var kitC=k=>!!(camp.kit&&camp.kit[String(k).split('#')[0]]==='c');
 // voos salvos antes da frota real: os que ainda não chegaram passam a usar o modelo certo
 function mdlFix(){for(const f of flights||[]){if(f.mdl||!FLEETR[f.al])continue;const m=realMdl(f.al,f.cls,f.k);if(!m)continue;
   if(f.state==='inbound'){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}else if(MCLS[m]===f.cls){f.mdl=m;f.mk=MSP(m).k}}}
-function realMdl(al,cls,key,cl){const L=cl&&FLEETC[al]?FLEETC[al]:FLEETR[al];if(!L)return null;let best=99,c=[];
+// Concorde só voa Paris (CDG) e Londres (LHR); nessas rotas, a frota clássica é sempre o Concorde
+var CONCAP=new Set(['CDG','LHR']);
+function fleetFor(al,key,cl){const ap=String(key||'').split('#')[0].slice(al.length);let L=cl&&FLEETC[al]?FLEETC[al]:FLEETR[al];if(!L)return L;
+  if(L.includes('Concorde'))L=CONCAP.has(ap)?['Concorde']:L.filter(m=>m!=='Concorde');return L}
+function realMdl(al,cls,key,cl){const L=fleetFor(al,key,cl);if(!L)return null;let best=99,c=[];
   for(const m of L){const d=Math.abs(MCLS[m]-cls)*2+(MCLS[m]>cls?1:0);if(d<best){best=d;c=[m]}else if(d===best)c.push(m)}
   let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return c[h%c.length]}
 var vOf=f=>{if(f.mdl&&MCLS[f.mdl]){const M=MSP(f.mdl),L=M.s;let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;const e=L[h%L.length];return[e[0],e[1],e[2],f.mdl,M.f]}const L=VARS[f.mk==='B'?'b':'p'][f.cls-1];let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;return L[h%L.length]};
@@ -3407,7 +3411,7 @@ function drawDeals(){
     const al=dealsAl,ds=L.filter(d=>d.al===al).sort((a,b)=>a.price-b.price),av=ds.filter(d=>!own.has(d.k)),mi=ds.filter(d=>own.has(d.k));
     const card=d=>`<div class="dl"><div class="dl-r"><span class="dl-ap">${HOME()} ⇄ <b>${d.ap}</b> ${CITY[d.ap]}</span><em class="dl-c ${d.cat}">${d.cat==='nac'?'Nacional':d.cat==='reg'?'Américas':'Longa distância'}</em></div>
       <div class="dl-i"><span>${freqTxt(d)}</span><span>classe ${Math.min(...d.cls)}${d.cls.length>1?'–'+Math.max(...d.cls):''}</span><span>~${money(Math.round(d.rev))}/sem</span></div>
-      ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${FLEETC[d.al]?`<div class="dl-kit">${[['a','Frota atual',FLEETR[d.al]],['c','Frota clássica',FLEETC[d.al]]].map(([v,t,L])=>`<button data-kit="${d.k}|${v}" class="${(kitC(d.k)?'c':'a')===v?'on':''}"><b>${t}</b><small>${L.join(' · ')}</small></button>`).join('')}</div>`:''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
+      ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${FLEETC[d.al]?`<div class="dl-kit">${[['a','Frota atual',FLEETR[d.al]],['c','Frota clássica',fleetFor(d.al,d.k,true)]].map(([v,t,L])=>`<button data-kit="${d.k}|${v}" class="${(kitC(d.k)?'c':'a')===v?'on':''}"><b>${t}</b><small>${L.join(' · ')}</small></button>`).join('')}</div>`:''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
     $('dlList').innerHTML=`<button class="dl-back" id="dlBack">‹ Companhias</button>${alCover(al,true)}<div class="dl-sum">${mi.length} de ${ds.length} destinos em operação</div>`+av.map(card).join('')+mi.map(card).join('');
     return;
   }

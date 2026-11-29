@@ -93,3 +93,4 @@ Atualizado em 29/11/2026.
 - `FLEETC[al]` = frota clássica das companhias atuais (Air France e British com Concorde, Lufthansa, KLM, Iberia, Alitalia/ITA, TAP, Aerolíneas, TAM, LAN, Avianca, American, United, Delta, Air Canada, Aeroméxico, Copa, Qantas, Singapore, SAA, Turkish, Ethiopian, RAM, Emirates, Qatar, Air China, Swiss, BoA).
 - No cartão da rota (Acordos) aparecem dois botões "Frota atual / Frota clássica" com os modelos. Escolha fica em `camp.kit[k]='c'`; `kitC(k)`; `realMdl(al,cls,key,classic)`. Trocar numa rota já comprada muda os voos que ainda não chegaram.
 - Avianca: novas rotas compráveis em `XINT`: San Salvador (SAL), Lima (LIM), San José (SJO).
+- Regra: Concorde só em AF→CDG e BA→LHR (`CONCAP`, `fleetFor`); nessas rotas a frota clássica é só o Concorde.
