@@ -95,3 +95,4 @@ Atualizado em 29/11/2026.
 - Avianca: novas rotas compráveis em `XINT`: San Salvador (SAL), Lima (LIM), San José (SJO).
 - Regra: Concorde só em AF→CDG e BA→LHR (`CONCAP`, `fleetFor`); nessas rotas a frota clássica é só o Concorde.
 - Varig: 12 rotas nacionais compráveis em `XINT` (CNF, GRU, BSB, FLN, SSA, NAT, REC, SLZ, FOR, MAO, BEL, CWB).
+- Varig: 20 rotas internacionais históricas compráveis em `XINT` (JFK, LAX, CDG, LHR, FCO, MAD, MXP, ZRH, CPH, OPO, EZE, SCL, MVD, ASU, LIM, BOG, CCS, MEX, LAD, LOS).
