@@ -46,10 +46,10 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .pl .nl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0}.pl .nl.on{opacity:1}
 .pl .nl b{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
 .pl .nl.on .nr,.pl .nl.on .ng{opacity:calc(.55 + .45*var(--nt,.2))}
-.pl .nl .nr{left:3%;top:57%;background:#ff3326;box-shadow:0 0 3px 1.5px rgba(255,40,30,.8),0 0 9px 3px rgba(255,40,30,calc(.25*var(--nt,.2)))}
-.pl .nl .ng{left:97%;top:57%;background:#3dff6e;box-shadow:0 0 3px 1.5px rgba(50,255,110,.8),0 0 9px 3px rgba(50,255,110,calc(.25*var(--nt,.2)))}
+.pl .nl .nr{left:var(--lx,3%);top:var(--ly,57%);background:#ff3326;box-shadow:0 0 3px 1.5px rgba(255,40,30,.8),0 0 9px 3px rgba(255,40,30,calc(.25*var(--nt,.2)))}
+.pl .nl .ng{left:var(--rx,97%);top:var(--ry,57%);background:#3dff6e;box-shadow:0 0 3px 1.5px rgba(50,255,110,.8),0 0 9px 3px rgba(50,255,110,calc(.25*var(--nt,.2)))}
 .pl .nl .sl,.pl .nl .sr,.pl .nl .stl{background:#fff;box-shadow:0 0 5px 3px rgba(255,255,255,.95),0 0 14px 6px rgba(220,235,255,.6)}
-.pl .nl .sl{left:4%;top:59%}.pl .nl .sr{left:96%;top:59%}.pl .nl .stl{left:50%;top:99%}
+.pl .nl .sl{left:var(--lx,4%);top:var(--ly,59%)}.pl .nl .sr{left:var(--rx,96%);top:var(--ry,59%)}.pl .nl .stl{left:50%;top:var(--ty,99%)}
 .pl .nl.st .sl,.pl .nl.st .sr{animation:plStb 1.3s linear infinite}.pl .nl.st .stl{animation:plStb 1.3s linear .15s infinite}
 @keyframes plStb{0%,5%{opacity:1}6%,12%{opacity:0}13%,17%{opacity:1}18%,100%{opacity:0}}
 .pl .nl .bk{left:50%;top:44%;width:3.6%;background:#ff2a1f;box-shadow:0 0 4px 2px rgba(255,40,30,.9),0 0 12px 5px rgba(255,40,30,.45)}
@@ -1118,7 +1118,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795913272';
+var APPV='1795913586';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1698,6 +1698,16 @@ function setClosed(on){if(on){const b=closeBlock();if(b){toast('Não dá para fe
   camp.closed=!!on;admBase.c=null;skyTick();toast(on?'🌙 Aeroporto fechado · custos de energia, limpeza, pátio e alfândega reduzidos':'☀️ Aeroporto aberto');writeKey(AUTO_KEY,false);dirty=true;if(dealsOn)drawDeals()}
 // separação no táxi: quem tem outro avião logo à frente espera (sai um, entra outro)
 function holdPath(f,dt){const P=f.path;if(!P)return;for(const g of P.segs)if(g.t+g.d>now-dt)g.t+=dt;P.end+=dt;if(P.pbEnd>now-dt)P.pbEnd+=dt;if(P.offRwy>now-dt)P.offRwy+=dt;if(f._pb&&f._pb.end>now-dt)f._pb.end+=dt}
+// pontas das asas e da cauda de cada desenho de avião (lidas da própria imagem), para as luzes ficarem grudadas nelas
+var TIPS={};
+function tipsOf(src){if(TIPS[src])return TIPS[src]==='x'?null:TIPS[src];TIPS[src]='x';const im=new Image();im.onload=()=>{try{
+    const w=160,h=Math.max(1,Math.round(w*im.naturalHeight/im.naturalWidth)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data,a=(x,y)=>d[(y*w+x)*4+3]>60;
+    let lx=-1,ly=[],rx=-1,ry=[],ty=-1;
+    for(let x=0;x<w&&lx<0;x++)for(let y=0;y<h;y++)if(a(x,y)){lx=x;ly.push(y)}
+    for(let x=w-1;x>=0&&rx<0;x--)for(let y=0;y<h;y++)if(a(x,y)){rx=x;ry.push(y)}
+    for(let y=h-1;y>=0&&ty<0;y--)for(let x=Math.floor(w*.4);x<w*.6;x++)if(a(x,y)){ty=y;break}
+    const av=v=>v.reduce((p,q)=>p+q,0)/v.length;
+    TIPS[src]={lx:(lx+1.2)/w*100,ly:(av(ly)+.5)/h*100,rx:(rx-.2)/w*100,ry:(av(ry)+.5)/h*100,ty:(ty-.5)/h*100};dirty=true}catch(e){}};im.src=src;return null}
 function poseAt(f,t){const n0=now;now=t;const q=pose(f);now=n0;return q}
 function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
   const G=[];for(const f of flights){if(!f.path||!['arriving','departing','moving','toHg','fromHg','lineup'].includes(f.state))continue;
@@ -2164,7 +2174,7 @@ function drawPlanes(){
     // luzes de navegação: vermelha na asa esquerda, verde na direita, beacon vermelho piscando com motor ligado, strobes brancos na pista
     {const nl=el.lastChild,g=gid(f.g),rw=Math.abs(p.x-g.rx)<60,mv=!!f.path&&!['parked','hangar','lineup'].includes(f.state)||f.state==='lineup',
       c='nl'+(f.state!=='hangar'?' on':'')+(mv?' bc':'')+((f.state==='takeoff'||f.state==='approach'||rw&&(f.state==='arriving'||f.state==='departing'||f.state==='lineup'))?' st':'');
-     if(nl.className!==c)nl.className=c;const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
+     if(nl.className!==c)nl.className=c;if(!nl._tp){const T=tipsOf(el.firstChild.getAttribute('src'));if(T){nl._tp=1;nl.style.cssText+=`;--lx:${T.lx.toFixed(1)}%;--ly:${T.ly.toFixed(1)}%;--rx:${T.rx.toFixed(1)}%;--ry:${T.ry.toFixed(1)}%;--ty:${T.ty.toFixed(1)}%`}}const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
     const tg=el.querySelector('.tag'),show=sel&&sel.i===f.i;
     tg.hidden=!show;if(show){tg.textContent=`${f.state==="arriving"?f.arrNo:f.depNo}`;const [sw,sl]=spr(f)[f.cls-1],hr=p.h*Math.PI/180,half=(Math.abs(Math.cos(hr))*sl+Math.abs(Math.sin(hr))*sw)/2*p.s;tg.style.cssText=ROTM?(()=>{const hx=(Math.abs(Math.sin(hr))*sl+Math.abs(Math.cos(hr))*sw)/2*p.s;return `left:${50-hx/sw*100-6}%;top:50%;transform:translate(-50%,-50%) rotate(90deg)`})():`left:50%;top:${50+half/sl*100+3}%`}
   }
