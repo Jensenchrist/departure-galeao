@@ -44,6 +44,8 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .gb.rdy{opacity:1;color:#3ee08f;border-color:rgba(62,224,143,.6);box-shadow:0 0 6px rgba(62,224,143,.65);animation:gbP 1.8s ease-in-out infinite}
 @keyframes gbP{50%{box-shadow:0 0 12px rgba(62,224,143,.95)}}
 .side.fromB{transform:translateY(104%)}.side.fromB.open{transform:none}
+.dl-kit{display:flex;gap:8px;margin:10px 0 4px}.dl-kit button{flex:1;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#e8e8ea;border-radius:12px;padding:8px 10px;font:inherit}
+.dl-kit b{display:block;font-size:13px}.dl-kit small{display:block;font-size:10.5px;opacity:.7;line-height:1.3;margin-top:2px}.dl-kit .on{background:var(--y);color:#111;border-color:transparent}.dl-kit .on small{opacity:.8}
 .pl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}
 .pl img{display:block;width:100%;transform-origin:50% 50%;position:relative;z-index:1}.pl .nl{z-index:2}.pl .tag{z-index:3}
 #brg{position:absolute;left:77.8468%;top:47.5927%;width:20.0828%;height:4.4199%;z-index:3;pointer-events:none}#brg img{position:absolute;left:0;top:0;width:100%;height:100%}#brgT,#brgN,#brgF{opacity:0}body:not(.l1x) #brg{display:block}
@@ -1148,7 +1150,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795982536';
+var APPV='1795982713';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1376,11 +1378,18 @@ var FLEETR={
  QF:["A330-300","787-9","A380-800"],
  CA:["A330-300","A350-900","777-300ER","747-8"]
 };
+// frota clássica das companhias atuais (escolhida por rota nos Acordos)
+var FLEETC={AF:["Caravelle","707-320B","A300","747-200","Concorde"],BA:["707-320B","L-1011 TriStar","747-200","747-400","Concorde"],LH:["727-200","707-320B","A310","DC-10-30","747-200"],KL:["DC-8","DC-10-30","MD-11","747-300"],
+ IB:["727-200","DC-8","DC-10-30","747-200"],AZ:["MD-80","DC-8","DC-10-30","MD-11","747-200"],TP:["727-200","707-320B","L-1011 TriStar","A310"],AR:["737-200","727-200","707-320B","MD-80","747-200"],
+ JJ:["Fokker 50","Fokker 100","A330-200","MD-11"],LA:["737-200","707-320B","767-300ER"],AV:["727-200","707-320B","MD-80","747-200"],AA:["727-200","MD-80","707-320B","DC-10-30"],UA:["727-200","DC-8","DC-10-30","747-200"],
+ DL:["MD-80","DC-8","L-1011 TriStar","MD-11"],AC:["DC-8","L-1011 TriStar","747-200"],AM:["MD-80","DC-8","DC-10-30"],CM:["737-200"],QF:["707-320B","747SP","747-400"],SQ:["A310","747-400"],SA:["707-320B","747SP","A300"],
+ TK:["DC-10-30","A310","A340-300"],ET:["707-320B","767-300ER"],AT:["727-200","707-320B","747-200"],EK:["A310","A340-300","747-400"],QR:["A300","A340-600"],CA:["747SP","747-400"],LX:["MD-80","A310","MD-11","747-300"],OB:["727-200","737-200"]};
+var kitC=k=>!!(camp.kit&&camp.kit[String(k).split('#')[0]]==='c');
 // escolhe o modelo real da rota (fixo por rota): mesma classe se houver, senão a mais próxima
 // voos salvos antes da frota real: os que ainda não chegaram passam a usar o modelo certo
 function mdlFix(){for(const f of flights||[]){if(f.mdl||!FLEETR[f.al])continue;const m=realMdl(f.al,f.cls,f.k);if(!m)continue;
   if(f.state==='inbound'){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}else if(MCLS[m]===f.cls){f.mdl=m;f.mk=MSP(m).k}}}
-function realMdl(al,cls,key){const L=FLEETR[al];if(!L)return null;let best=99,c=[];
+function realMdl(al,cls,key,cl){const L=cl&&FLEETC[al]?FLEETC[al]:FLEETR[al];if(!L)return null;let best=99,c=[];
   for(const m of L){const d=Math.abs(MCLS[m]-cls)*2+(MCLS[m]>cls?1:0);if(d<best){best=d;c=[m]}else if(d===best)c.push(m)}
   let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return c[h%c.length]}
 var vOf=f=>{if(f.mdl&&MCLS[f.mdl]){const M=MSP(f.mdl),L=M.s;let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;const e=L[h%L.length];return[e[0],e[1],e[2],f.mdl,M.f]}const L=VARS[f.mk==='B'?'b':'p'][f.cls-1];let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;return L[h%L.length]};
@@ -1549,7 +1558,7 @@ var VPINT=[["MIA",[5,4],"1010101","06:25"],["JFK",[6,5],"0101010","07:45"]];
 // companhias que chegam ao mercado aos poucos: todo dia 1º do mês (no calendário do jogo) 10 são sorteadas
 var XNEW=[["JJ","CGH",[2],"1111111","08:20"],["RL","FLN",[1],"1111111","15:40"],["SL","CWB",[1],"1111111","17:00"],["JH","SSA",[1],"1111111","10:40"],["7R","FOR",[3],"1111111","16:40"],["WH","POA",[2],"1111111","13:40"],["O6","GRU",[2],"1111111","15:50"],["2Z","CNF",[1],"1111111","19:30"],["8M","MAO",[1],"1111111","19:40"],["AU","AEP",[2],"1100110","09:20"],["FO","COR",[2],"1001000","18:30"],["JA","LIM",[2],"0111000","13:20"],["LN","SCL",[4],"1010110","09:40"],["CF","LIM",[3],"0111000","18:50"],["PL","LIM",[4],"1010010","13:30"],["EU","GYE",[3],"1001110","09:30"],["VV","CCS",[5],"0011101","21:30"],["MX","CUN",[4],"0100100","10:00"],["Y4","GDL",[3],"0000110","14:30"],["B6","FLL",[4],"1101000","18:50"],["HA","HNL",[6],"0011110","21:30"],["NK","MCO",[3],"0000111","19:30"],["BN","DFW",[7],"0111100","17:00"],["EA","MIA",[5],"0001110","21:30"],["NW","MSP",[7],"0111000","20:40"],["NA","MIA",[5],"1001101","19:20"],["PI","CLT",[4],"1011001","15:10"],["HP","PHX",[4],"1001011","18:20"],["WS","YYC",[4],"1111000","10:30"],["CP","YVR",[6],"1000001","20:40"],["WD","YYZ",[6],"0100100","18:00"],["IZ","MXP",[5],"0000101","19:50"],["LX","GVA",[5],"1110000","22:40"],["UX","MAD",[6],"0100111","20:40"],["VS","MAN",[6],"0000111","19:00"],["EI","DUB",[5],"0110011","21:30"],["AY","HEL",[6],"0100111","20:00"],["OS","VIE",[5],"1001000","17:20"],["SN","BRU",[5],"1000011","21:30"],["LO","WAW",[6],"0011010","19:00"],["DE","MUC",[6],"0101110","18:40"],["FI","KEF",[4],"0011100","15:40"],["FR","OPO",[3],"1000011","16:30"],["U2","LGW",[3],"0100010","10:00"],["BC","LGW",[6],"0001010","18:30"],["SE","BRU",[6],"0100010","21:10"],["UT","CDG",[7],"0100011","20:20"],["IT","ORY",[5],"1001110","19:10"],["OA","ATH",[6],"0111000","20:30"],["IF","SXF",[6],"0111000","21:30"],["MA","BUD",[5],"1010110","17:10"],["JU","BEG",[5],"1001001","22:20"],["JK","BCN",[4],"1100110","13:10"],["OK","PRG",[5],"0000111","21:10"],["AB","TXL",[5],"0000110","19:40"],["TM","MPM",[5],"0010101","19:50"],["KQ","NBO",[6],"1010001","20:10"],["AH","ALG",[5],"1000010","19:50"],["TU","TUN",[5],"1000011","21:20"],["MK","MRU",[6],"1010100","19:10"],["WB","KGL",[6],"1010010","20:20"],["HC","DSS",[5],"1100011","17:20"],["HF","ABJ",[5],"1000010","21:40"],["TC","DAR",[6],"0011100","22:50"],["UR","EBB",[6],"0011000","21:10"],["RK","ABJ",[6],"1011010","21:50"],["WT","LOS",[6],"0011010","17:50"],["QC","FIH",[6],"1010110","22:00"],["SW","WDH",[5],"0011001","21:00"],["GN","LBV",[5],"1100100","22:00"],["EY","AUH",[7],"1000110","17:10"],["SV","JED",[7],"0010110","17:30"],["LY","TLV",[6],"0011010","20:10"],["RJ","AMM",[6],"0100111","21:00"],["ME","BEY",[6],"1110010","17:20"],["WY","MCT",[6],"0111010","22:40"],["GF","BAH",[6],"0100001","21:00"],["KU","KWI",[6],"0010110","22:20"],["IR","IKA",[6],"1000010","22:10"],["FZ","DXB",[4],"1100110","19:30"],["NH","HND",[7],"0100101","19:20"],["MU","PVG",[7],"0011001","22:30"],["CZ","CAN",[7],"0010111","18:10"],["HU","SZX",[6],"1111000","21:50"],["OZ","ICN",[7],"1100011","19:20"],["CI","TPE",[7],"1100010","17:40"],["GA","CGK",[7],"0000111","19:40"],["PR","MNL",[7],"0001001","21:40"],["VN","SGN",[6],"1000110","18:50"],["AI","DEL",[7],"0010111","17:50"],["6E","BOM",[5],"0110010","21:20"],["PK","KHI",[6],"0101001","22:50"],["UL","CMB",[6],"0000101","22:30"],["AK","KUL",[5],"1110100","18:20"],["HY","TAS",[6],"1100010","21:50"],["KC","ALA",[5],"0010001","17:20"],["CJ","PEK",[7],"0100101","21:40"],["KA","HKG",[5],"1110000","20:00"],["KF","BLR",[5],"0011000","21:20"],["JQ","MEL",[5],"0011000","20:00"],["AN","BNE",[6],"0011001","21:20"]];
 var NEWAL=new Set(XNEW.map(x=>x[0])),HASLOGO=new Set(['PL','OS']);
-var XINT=[["CM","SJO",[3],"1010010","14:10"],["IB","BCN",[5,6],"0101001","21:30"]];
+var XINT=[["AV","SAL",[3,4],"0101010","11:50"],["AV","LIM",[2,3],"1001010","07:40"],["AV","SJO",[3],"0010101","10:20"],["CM","SJO",[3],"1010010","14:10"],["IB","BCN",[5,6],"0101001","21:30"]];
 var LINES=[];
 function buildLines(){
   const r=rng(camp.seed||1),K=D().keep||[1,1],used=new Set();let out=[];
@@ -1601,7 +1610,7 @@ var runs=(ln,d)=>ln.days==='q3'?((d%3)+3)%3===0:ln.days[dateOf(d).getDay()]==='1
 function pernoite(ln,sched,g){if(!DOMAP.has(ln.ap))return sched+g;const t=((sched%1440)+1440)%1440;if(t<1320&&t>=300)return sched+g;
   let h=0;for(const c of ln.k)h=(h*31+c.charCodeAt(0))%997;const sai=360+(h%7)*15;return sched-t+(t>=1320?1440:0)+sai}
 function mkRot(ln,d){
-  let cls=pick(ln.cls);const mdl=realMdl(ln.al,cls,ln.k);if(mdl)cls=MCLS[mdl];const g=GROUND[cls-1],sched=d*1440+ln.arr;
+  let cls=pick(ln.cls);const mdl=realMdl(ln.al,cls,ln.k,kitC(ln.k));if(mdl)cls=MCLS[mdl];const g=GROUND[cls-1],sched=d*1440+ln.arr;
   let eta=sched+(Math.random()<.18?5+Math.floor(Math.random()*25):0);
   const pi=camp.pend.findIndex(p=>p.k===ln.k&&sched>=p.min);
   if(pi>=0){eta=Math.max(eta,camp.pend[pi].avail);camp.pend.splice(pi,1)}
@@ -3398,7 +3407,7 @@ function drawDeals(){
     const al=dealsAl,ds=L.filter(d=>d.al===al).sort((a,b)=>a.price-b.price),av=ds.filter(d=>!own.has(d.k)),mi=ds.filter(d=>own.has(d.k));
     const card=d=>`<div class="dl"><div class="dl-r"><span class="dl-ap">${HOME()} ⇄ <b>${d.ap}</b> ${CITY[d.ap]}</span><em class="dl-c ${d.cat}">${d.cat==='nac'?'Nacional':d.cat==='reg'?'Américas':'Longa distância'}</em></div>
       <div class="dl-i"><span>${freqTxt(d)}</span><span>classe ${Math.min(...d.cls)}${d.cls.length>1?'–'+Math.max(...d.cls):''}</span><span>~${money(Math.round(d.rev))}/sem</span></div>
-      ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
+      ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${FLEETC[d.al]?`<div class="dl-kit">${[['a','Frota atual',FLEETR[d.al]],['c','Frota clássica',FLEETC[d.al]]].map(([v,t,L])=>`<button data-kit="${d.k}|${v}" class="${(kitC(d.k)?'c':'a')===v?'on':''}"><b>${t}</b><small>${L.join(' · ')}</small></button>`).join('')}</div>`:''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
     $('dlList').innerHTML=`<button class="dl-back" id="dlBack">‹ Companhias</button>${alCover(al,true)}<div class="dl-sum">${mi.length} de ${ds.length} destinos em operação</div>`+av.map(card).join('')+mi.map(card).join('');
     return;
   }
@@ -3450,6 +3459,9 @@ $('deals').addEventListener('click',e=>{if(e.target.id==='deals')return openDeal
   {const lp=e.target.closest('[data-lpay]');if(lp){const i=+lp.dataset.lpay,k='lp'+i;if(dealAsk!==k){dealAsk=k;drawDeals();setTimeout(()=>{if(dealAsk===k){dealAsk=null;if(dealsOn)drawDeals()}},4000);return}dealAsk=null;
     const l=camp.loans[i],v=Math.round(l.par*l.left*.96);if(camp.money<v)return;camp.money-=v;score.loan=(score.loan||0)+v;camp.loans.splice(i,1);toast('Empréstimo quitado');drawDeals();return}}
   {const cx=e.target.closest('[data-cx]');if(cx){const k='cx'+cx.dataset.cx;if(dealAsk!==k){dealAsk=k;drawDeals();setTimeout(()=>{if(dealAsk===k){dealAsk=null;if(dealsOn)drawDeals()}},4000);return}dealAsk=null;cancelDeal(cx.dataset.cx);return}}
+  {const kb=e.target.closest('[data-kit]');if(kb){const [k,v]=kb.dataset.kit.split('|');camp.kit=camp.kit||{};if(v==='c')camp.kit[k]='c';else delete camp.kit[k];
+    let n=0;for(const f of flights)if(f.state==='inbound'&&String(f.k).split('#')[0]===k&&FLEETR[f.al]){const m=realMdl(f.al,f.cls,f.k,v==='c');if(m&&m!==f.mdl){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k;n++}}
+    if((camp.deals||[]).some(x=>x.split('#')[0]===k))toast(v==='c'?'Frota clássica nesta rota':'Frota atual nesta rota');dirty=true;drawDeals();return}}
   const b=e.target.closest('[data-buy]');if(!b)return;
   let k=b.dataset.buy;if(dealAsk!==k){dealAsk=k;drawDeals();setTimeout(()=>{if(dealAsk===k){dealAsk=null;if(dealsOn)drawDeals()}},4000);return}dealAsk=null;buyDeal(k.replace('+',''))});
 function openFlt(on){const pg=$('fltPg');pg.classList.toggle('open',on);document.body.classList.toggle('fltOpen',on)}

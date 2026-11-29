@@ -88,3 +88,8 @@ Atualizado em 29/11/2026.
 - 707-320B, DC-8, A310, MD-80, Concorde, Caravelle, L-188 Electra, Constellation, Fokker 50, DC-6, Convair 340, Tu-134, Tu-154, Il-62, Il-86 (`k_*.png`). Todos os 32 da lista agora existem.
 - Frotas clássicas ampliadas (Varig com Electra/Caravelle/Constellation/707; Pan Am com DC-6/Constellation/707/A310) e novas: Panair, Real, Aeroflot, Cubana, Interflug, Malév, CSA, LOT, CAAC, JAT, Swissair, SAS, Sabena, UTA, Air Inter, BCal, Olympic, Viasa, Mexicana, Austral, LAB, Pluna, Air Afrique, Nigeria Airways, Continental, Western, US Airways, America West, Wardair, Ansett.
 - Concorde ainda sem companhia (AF/BA são atuais): entra quando existir a escolha frota atual × clássica.
+
+## Frota atual × clássica por rota (29/nov)
+- `FLEETC[al]` = frota clássica das companhias atuais (Air France e British com Concorde, Lufthansa, KLM, Iberia, Alitalia/ITA, TAP, Aerolíneas, TAM, LAN, Avianca, American, United, Delta, Air Canada, Aeroméxico, Copa, Qantas, Singapore, SAA, Turkish, Ethiopian, RAM, Emirates, Qatar, Air China, Swiss, BoA).
+- No cartão da rota (Acordos) aparecem dois botões "Frota atual / Frota clássica" com os modelos. Escolha fica em `camp.kit[k]='c'`; `kitC(k)`; `realMdl(al,cls,key,classic)`. Trocar numa rota já comprada muda os voos que ainda não chegaram.
+- Avianca: novas rotas compráveis em `XINT`: San Salvador (SAL), Lima (LIM), San José (SJO).
