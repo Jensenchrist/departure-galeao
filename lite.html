@@ -1148,7 +1148,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795967521';
+var APPV='1795973940';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3236,7 +3236,7 @@ var dealsOn=false,dealAsk=null;
 var fareOf=(cls,dom)=>(5000+cls*3000)*(dom?1:1.6);   // receita por partida
 var nice=v=>v<100000?Math.round(v/5000)*5000:v<1000000?Math.round(v/10000)*10000:Math.round(v/50000)*50000;
 function dealList(){
-  const by={},U=new Set(camp.unl||[]);for(const l of ALL_LINES){if(NEWAL.has(l.al)&&!U.has(l.al))continue;(by[l.k]=by[l.k]||[]).push(l)}
+  const by={},U=new Set([...(camp.unl||[]),'PL']);for(const l of ALL_LINES){if(NEWAL.has(l.al)&&!U.has(l.al))continue;(by[l.k]=by[l.k]||[]).push(l)}
   return Object.values(by).map(ls=>{const l=ls[0],dom=DOMAP.has(l.ap),cat=dom?'nac':durA(l.ap)<=420?'reg':'long';
     const wk=ls.reduce((a,x)=>a+(x.days==='q3'?7/3:x.days.split('').filter(c=>c==='1').length),0);
     const ca=l.cls.reduce((a,b)=>a+b,0)/l.cls.length,rev=wk*fareOf(ca,dom);
@@ -3994,7 +3994,7 @@ function switchApt(code){
   PER.forEach(k=>delete camp[k]);
   sel=null;assignFor=null;side.classList.remove('showDetail');side.classList.remove('open');setTabs();
   if(!o||t-o.at>4320){
-    if(o)Object.assign(camp,o.c);else Object.assign(camp,{deals:[],dealT:{},day:1,lay:APTS[code].lay,hist:[],crews:DIFF==='facil'?undefined:{fuel:2,cat:2,clean:2}});
+    if(o){Object.assign(camp,o.c);const U=camp.unl=camp.unl||[];if(!U.includes('PL'))U.push('PL')}else Object.assign(camp,{deals:[],dealT:{},day:1,lay:APTS[code].lay,hist:[],crews:DIFF==='facil'?undefined:{fuel:2,cat:2,clean:2}});
     reset(t);if(o)toast(`${APTS[code].n}: muito tempo longe, a operação recomeçou do dia de hoje`);
   }else{
     Object.assign(camp,o.c);flights=o.flights;mdlFix();if(!camp.plOk){camp.plOk=1;const U=camp.unl=camp.unl||[];if(!U.includes('PL')){U.push('PL');setTimeout(()=>toast('AeroPerú liberada nos Acordos · Galeão ↔ Lima'),1500)}}storms=o.storms||[];runwayFree=o.runwayFree||{A:0,B:0};score=o.score;now=o.at;
