@@ -674,7 +674,8 @@ body.two #speed{display:none!important}
 .dl-own{display:flex;flex-wrap:wrap}.dl-own span{font-size:11px;background:#1b1b1b;border-radius:6px;padding:4px 7px;margin:0 6px 6px 0;color:#ccc}
 .dl-empty{padding:20px;text-align:center;color:var(--y);font-weight:800}
 #dlBk{width:36px;height:36px;border-radius:10px;background:#1b1b1b;color:var(--y);font-size:26px;font-weight:900;line-height:1;margin-right:10px}
-.cx-card{text-align:center}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
+.cx-card{text-align:center}
+.ph{position:relative;margin:0;background:#111;overflow:hidden}.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.ph small{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font:600 10.5px/1.2 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl .ph{border-radius:12px;margin:8px 0}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
 .cx-io{display:flex;gap:8px;margin-bottom:10px}.cx-io div{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:8px}.cx-io small{display:block;font:600 11px system-ui,sans-serif;color:#999}.cx-io b{font:800 16px system-ui,sans-serif}.cx-io .p,.cx-r .p{color:var(--gr)}.cx-io .n,.cx-r .n{color:var(--r)}
 .cx-card .gs-row{text-align:left}.cx-r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px system-ui,sans-serif}.cx-r i{font-style:normal;color:#888;font-size:11.5px;font-variant-numeric:tabular-nums}.cx-r span{color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-r b{font-weight:800;font-variant-numeric:tabular-nums}
 .fin-k{font-size:11px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
@@ -1128,7 +1129,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795954362';
+var APPV='1795954592';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1289,6 +1290,21 @@ var spr=f=>{const t=(f.mk==='B'?SPRB:SPR).slice(),v=vOf(f);t[f.cls-1]=[v[1],v[2]
   if(LAY.cmp){const c=f.cls-1,L=t[c][1]*PS(),k=(72.6+(L-64)*.4)/L;t[c]=[t[c][0]*k,t[c][1]*k]}return t};
 var pimg=f=>vOf(f)[0]+'.png?v=4';
 var model=f=>vOf(f)[3]||(f.mk==='B'?MODB:MODA)[f.cls-1];
+// fotos reais das aeronaves (Wikimedia Commons, licença livre, com crédito); só para rotas compradas, buscadas na hora
+var PHOTO=(()=>{try{return JSON.parse(localStorage.getItem('departure_photos')||'{}')}catch(e){return {}}})(),PHQ={};
+var ownRoute=k=>(camp.deals||[]).some(x=>x.split('#')[0]===k);
+function phGet(al,md){const k=al+'|'+md,v=PHOTO[k];if(v&&(v.u||Date.now()-(v.t||0)<864e5))return v.u?v:null;
+  if(!PHQ[k]){PHQ[k]=1;phFetch(al,md).then(r=>{PHOTO[k]=r||{t:Date.now()};try{localStorage.setItem('departure_photos',JSON.stringify(PHOTO))}catch(e){}PHQ[k]=0;if(r){dirty=true;phRefresh&&phRefresh()}}).catch(()=>{PHQ[k]=0})}return null}
+async function phFetch(al,md){const an=(AIRLINES[al]||al).replace(/\s*\(.*\)/,''),tk=(md.match(/A\d{3}|7\d7|E-?\d{3}|ATR\s?\d\d|Q400|\d{3}/i)||[''])[0].replace(/\s/,' '),aw=an.split(' ')[0].toLowerCase(),strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  for(const [q,need] of [[`"${an}" ${md}`,2],[`${an} ${tk}`,2],[`"${an}" aircraft`,1]]){
+    const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=800&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
+    const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);let best=null,bs=0;
+    for(const p of P){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<ii.height*1.2)continue;const t=p.title.toLowerCase().replace(/_/g,' ');
+      const sc=(t.includes(aw)?2:0)+(tk&&t.includes(tk.toLowerCase())?1:0)-(/(cockpit|interior|cabin|seat|logo|livery drawing|engine|crash|wreck)/.test(t)?5:0);if(sc>bs){bs=sc;best=[p,ii]}}
+    if(best&&bs>=need){const [p,ii]=best,m=ii.extmetadata||{};return {u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),p:ii.descriptionshorturl||ii.descriptionurl}}}
+  return null}
+function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph"><img src="${v.u}" alt="${md} ${AIRLINES[al]||''}" loading="lazy" referrerpolicy="no-referrer"><small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
+var phRefresh=null;
 var mkName=f=>vOf(f)[4]||(f.mk==='B'?'Boeing':'Airbus');
 var GROUND=[20,30,40,55,70,90,120];
 var MODELS=["A220 / 737-700","A320 / 737-800","A321neo / 737 MAX","767-300 / A330-200","787-9 / A330-900","777-300ER / A350-1000","A380 / 747-8"];
@@ -2524,6 +2540,7 @@ function drawDetail(){
   <button class="back" id="back">← Voltar ao painel</button>
   <div class="pass">
     <div class="hd"><span class="air">${logo(f.al,"hd-lg")}${flag(f.al)} ${AIRLINES[f.al]}</span><span class="code">${arr?f.arrNo:f.depNo}</span></div>
+    ${ownRoute(f.k)?phHTML(f.al,model(f)):''}
     <div class="route">
       <div><small>${arr?'Origem':'Saída'}</small><span class="c">${arr?f.ap:HOME()}</span><small>${arr?CITY[f.ap]:APN().city+' · '+APN().n}</small></div>
       <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
@@ -3245,7 +3262,7 @@ function drawDeals(){
     const al=dealsAl,ds=L.filter(d=>d.al===al).sort((a,b)=>a.price-b.price),av=ds.filter(d=>!own.has(d.k)),mi=ds.filter(d=>own.has(d.k));
     const card=d=>`<div class="dl"><div class="dl-r"><span class="dl-ap">${HOME()} ⇄ <b>${d.ap}</b> ${CITY[d.ap]}</span><em class="dl-c ${d.cat}">${d.cat==='nac'?'Nacional':d.cat==='reg'?'Américas':'Longa distância'}</em></div>
       <div class="dl-i"><span>${freqTxt(d)}</span><span>classe ${Math.min(...d.cls)}${d.cls.length>1?'–'+Math.max(...d.cls):''}</span><span>~${money(Math.round(d.rev))}/sem</span></div>
-      ${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
+      ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
     $('dlList').innerHTML=`<button class="dl-back" id="dlBack">‹ Companhias</button>${alCover(al,true)}<div class="dl-sum">${mi.length} de ${ds.length} destinos em operação</div>`+av.map(card).join('')+mi.map(card).join('');
     return;
   }
