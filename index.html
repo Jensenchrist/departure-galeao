@@ -1141,7 +1141,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795983699';
+var APPV='1795984978';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2333,7 +2333,7 @@ var gbEls=new Map();
 function gateBtns(){if(!STANDS)return;for(const s of STANDS){let el=gbEls.get(s.n);
   if(!el){el=document.createElement('button');el.className='gb';el.type='button';el.setAttribute('aria-label','Partida '+sn(s.n));el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.dep}</svg>`;
     const stop=e=>e.stopPropagation();['pointerdown','pointerup','touchstart','touchend','mousedown'].forEach(t=>el.addEventListener(t,stop,{passive:true}));
-    el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const f=flights.find(f=>f.stand===s.n&&f.state==='parked');if(f)openCardUp(f)});
+    el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const f=flights.find(f=>f.stand===s.n&&f.state==='parked');if(!f)return;if(isReady(f)){depart(f);dirty=true;setTimeout(()=>openCardUp(f),1000)}else openCardUp(f)});
     planesEl.appendChild(el);gbEls.set(s.n,el)}
   const sg=sgOf(s),x=s.x+sg*10,y=s.y-(s.remote?30:27),f=flights&&flights.find(f=>f.stand===s.n&&f.state==='parked'),c='gb'+(f?(isReady(f)?' rdy':' has'):' off')+(ROTM?' rot':'');
   if(el._c!==c){el._c=c;el.className=c}const k=x+','+y;if(el._k!==k){el._k=k;el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%';el.style.width=(17/W*100)+'%'}}}
