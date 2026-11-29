@@ -1153,7 +1153,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795986842';
+var APPV='1795986852';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1320,6 +1320,7 @@ function MSP(m){const P=(c,i)=>VARS.p[c-1][i],B=(c,i)=>VARS.b[c-1][i];if(KIT[m])
   const c=MCLS[m];if(m==="A340-300")return{s:[P(4,0)],f:"Airbus",k:"A"};
   return{s:VARS.p[c-1].filter(e=>!e[3]),f:"Airbus",k:"A"}}
 var FLEETR={
+  PZ:["A319","A320"],
   PB:["Constellation","Caravelle","DC-8"],RL:["Convair 340","Constellation"],
   SU:["Tu-134","Tu-154","Il-62","Il-86"],CU:["Tu-154","Il-62"],IF:["Tu-134","Il-62"],MA:["Tu-134","Tu-154"],OK:["Tu-134","Tu-154","Il-62"],LO:["Tu-134","Il-62"],CJ:["Tu-154","Il-62","747SP"],JU:["Caravelle","727-200","DC-10-30"],
   SR:["MD-80","A310","MD-11","747-300"],SK:["Caravelle","MD-80","DC-8"],SE:["707-320B","A310","747-300"],UT:["DC-8","DC-10-30","747-300"],IT:["Caravelle","A300"],BC:["707-320B","DC-10-30"],OA:["727-200","707-320B","A300"],
