@@ -674,6 +674,9 @@ body.two #speed{display:none!important}
 .dl-own{display:flex;flex-wrap:wrap}.dl-own span{font-size:11px;background:#1b1b1b;border-radius:6px;padding:4px 7px;margin:0 6px 6px 0;color:#ccc}
 .dl-empty{padding:20px;text-align:center;color:var(--y);font-weight:800}
 #dlBk{width:36px;height:36px;border-radius:10px;background:#1b1b1b;color:var(--y);font-size:26px;font-weight:900;line-height:1;margin-right:10px}
+.cx-card{text-align:center}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
+.cx-io{display:flex;gap:8px;margin-bottom:10px}.cx-io div{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:8px}.cx-io small{display:block;font:600 11px system-ui,sans-serif;color:#999}.cx-io b{font:800 16px system-ui,sans-serif}.cx-io .p,.cx-r .p{color:var(--gr)}.cx-io .n,.cx-r .n{color:var(--r)}
+.cx-card .gs-row{text-align:left}.cx-r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px system-ui,sans-serif}.cx-r i{font-style:normal;color:#888;font-size:11.5px;font-variant-numeric:tabular-nums}.cx-r span{color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-r b{font-weight:800;font-variant-numeric:tabular-nums}
 .fin-k{font-size:11px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
 .fin-ch{display:flex;align-items:flex-end;height:120px;margin:6px 0 10px}.fc{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
 .fc-b{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}.fc-b i{width:34%;max-width:14px;border-radius:3px 3px 0 0;margin:0 1px;min-height:2px}
@@ -1063,6 +1066,13 @@ body.land #mxTab{left:0}body.land #aqp{left:0}
 #edMx{position:relative}#edMx .mxd{position:absolute;top:8px;left:8px;width:9px;height:9px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r);display:none}#edMx.warn .mxd{display:block}body.spec #edMx{opacity:.35}
 #ovOpt{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(92vw,360px);padding:12px;box-sizing:border-box;border-radius:24px;background:linear-gradient(145deg,#26272b,#1b1c1f);box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 0 1px rgba(253,233,52,.08)}
 #ovOpt[hidden]{display:none}
+#radPop{pointer-events:auto;bottom:calc(100% + 26px)}
+#radPop{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(92vw,360px);padding:12px;box-sizing:border-box;border-radius:24px;background:linear-gradient(145deg,#26272b,#1b1c1f);box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 0 1px rgba(253,233,52,.08)}
+#radPop[hidden]{display:none}
+#radPop button{min-width:52px;height:52px;border:0;border-radius:16px;background:#2a2b30;color:#eee;font:800 14px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:4px 4px 10px rgba(0,0,0,.5),-2px -2px 6px rgba(255,255,255,.03);cursor:pointer;padding:0 10px}
+#radPop button.on{background:var(--y);color:#000;box-shadow:0 0 14px rgba(253,233,52,.4)}
+#radPop button .ico{width:28px;height:28px}
+#radPop .rp-v{flex-basis:100%;display:flex;align-items:center;gap:10px;color:#bbb;font:700 12px system-ui,sans-serif;padding:4px 6px 0}#radPop .rp-v input{flex:1;accent-color:var(--y)}#radPop button.radB{padding:0 14px}
 #ovOpt button{min-width:52px;height:52px;border:0;border-radius:16px;background:#2a2b30;color:#eee;font:800 14px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:4px 4px 10px rgba(0,0,0,.5),-2px -2px 6px rgba(255,255,255,.03);cursor:pointer;padding:0 10px}
 #ovOpt button.on{background:var(--y);color:#000;box-shadow:0 0 14px rgba(253,233,52,.4)}
 #ovOpt button .ico{width:28px;height:28px}
@@ -1118,7 +1128,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795913586';
+var APPV='1795954252';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1147,7 +1157,7 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
     <div id="deals" hidden><div class="yd-box"><div class="yd-h"><button id="dlBk" aria-label="Voltar">‹</button><b id="dlTtl">Acordos</b><span id="dlMoney"></span><button id="dlX" aria-label="Fechar">×</button></div><div class="dl-tabs"><button data-dt="deals" class="on">Acordos</button><button data-dt="fin">Finanças</button><button data-dt="gest">Equipes</button><button data-dt="loan">Crédito</button></div><small class="dl-sub" id="dlSub">Traga novas rotas para o Galeão. Do mais barato ao mais caro.</small><div id="dlList"></div></div></div><div id="mxp" hidden><div class="yd-box"><div class="yd-h"><button id="mxBk" aria-label="Voltar">‹</button><b>Manutenção</b><span id="mxMoney"></span><button id="mxX" aria-label="Fechar">×</button></div><small class="dl-sub" id="mxSub">Escolha a companhia para ver as aeronaves.</small><div id="mxList"></div></div></div><div id="wxp" hidden><div class="yd-box"><div class="yd-h"><b>Tempo · Galeão</b><span id="wxD"></span><button id="wxX" aria-label="Fechar">×</button></div><div id="wxB"></div></div></div><div id="yard" hidden><div class="yd-box"><div class="yd-h"><b>Pátio</b><span id="ydSum"></span><button id="ydX" aria-label="Fechar">×</button></div><div class="yd-crew" id="ydCrew"></div><div class="yd-g" id="ydG"></div><small class="yd-lg"><i class="ok"></i>pronto <i class="run"></i>em serviço <i class="idle"></i>parado <i class="bad"></i>provisória <i class="in"></i>chegando</small></div></div><div id="autoBan">PILOTO AUTOMÁTICO · toque para desligar</div><div id="hud"><div class="mclock" id="mclock"><b id="mcT">11:52<i>:00</i></b><small id="mcS">10×</small></div><div id="windBox"></div></div><button id="mxTab" aria-label="Manutenção"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><i id="mxDot"></i></button><div id="specBar"><span id="specT">ESPECTADOR</span><button id="specX">Voltar ao meu aeroporto</button></div><div id="aqp"><div class="aq-in"><div class="aq-hd">PRÓXIMOS</div><div id="aqL"></div></div><button class="aq-tab" id="aqTab" aria-label="Próximos voos"><svg class="aqi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="5" y="7.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="7.5" width="7.5" height="2.2" rx=".6"/><rect x="5" y="11" width="5" height="2.2" rx=".6"/><rect x="11.5" y="11" width="7.5" height="2.2" rx=".6"/><rect x="5" y="14.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="14.5" width="4.5" height="2.2" rx=".6"/></g></svg></button></div><div id="cbar"><canvas id="cbC" aria-label="Relógio"></canvas><div id="cbR" aria-label="Próximas chegadas"></div></div><div id="ovh"><div class="ov-tray">
       <button class="ov-b" id="ovAuto" aria-label="Piloto automático"><svg viewBox="0 0 24 24"></svg></button>
       <button class="ov-b" id="ovFin" aria-label="Gestão"><svg viewBox="0 0 24 24"><path d="M4 19h16v2H4zM5 10h3v7H5zm5.5-4h3v11h-3zM16 13h3v4h-3z"/></svg><i class="finb"><b></b></i></button>
-      <button class="ov-b" id="ovPause" aria-label="Pausar"><svg viewBox="0 0 24 24"></svg></button><button class="ov-b" id="ovDeal" aria-label="Negócios"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h4V6h-4zM3 13.5h7V15h4v-1.5h7V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ov-b" id="ovMore" aria-label="Opções"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></button></div><div id="ovOpt" hidden></div></div>
+      <button class="ov-b" id="ovPause" aria-label="Pausar"><svg viewBox="0 0 24 24"></svg></button><button class="ov-b" id="ovDeal" aria-label="Negócios"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h4V6h-4zM3 13.5h7V15h4v-1.5h7V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ov-b" id="ovRad" aria-label="Rádios"><svg viewBox="0 0 24 24"><path d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></button><button class="ov-b" id="ovMore" aria-label="Opções"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></button></div><div id="ovOpt" hidden></div></div>
     <div id="fltPg"><div class="fp-top"><button id="fpBack" aria-label="Voltar ao mapa">‹</button><div class="fp-route"><span class="fp-c">GIG</span><small>RIO DE JANEIRO · GALEÃO</small></div><span class="fp-clock" id="fpClock">--:--</span><small class="fp-d" id="fpDate"></small></div><div class="fp-sheet"><i class="fp-grab"></i><h3 id="fpCount">Voos ativos</h3><div id="fltList"></div></div></div>
     <button id="fltTab" hidden><span>✈</span><b id="fltN">0</b><i>‹</i></button>
     <div class="rail" id="rail" aria-label="Voos chegando e prontos"></div>
@@ -1729,6 +1739,17 @@ function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
     if(A.pb&&!A.pbGo&&A.Z)for(const B of G){if(B===A||B.pb)continue;const d=Math.hypot(B.q.x-A.Z[0],B.q.y-A.Z[1]);if(d<A.L/2+B.L/2+90){add(A,B);break}}}
   for(const [A,Bs] of blk){// travamento mútuo: o pushback em andamento tem a vez; senão segue quem é mais antigo
     if(Bs.every(B=>blk.has(B)&&blk.get(B).includes(A)&&(A.pbGo&&!B.pbGo||A.pbGo===B.pbGo&&A.f.i<B.f.i)))continue;holdPath(A.f,dt)}}
+// extrato: caixa contínuo, cada entrada e saída vira uma linha (nada zera de um dia para o outro)
+var LEDTAG='',ledPrev=null,ledScore=null;
+var LEDC={rev:['Taxas do voo',1],fine:['Multa de atraso recebida',1],mxr:['Serviço de manutenção',1],apr:['Apreensão na alfândega',1],lin:['Empréstimo recebido',1],
+  wage:['Salários das equipes',-1],pen:['Penalidade',-1],inv:['Investimento',-1],mxc:['Peças de manutenção',-1],loan:['Parcela de empréstimo',-1],adm:['Administração do aeroporto',-1],terc:['Administração terceirizada',-1]};
+function ledStep(){if(!camp||!score)return;camp.led=camp.led||[];
+  if(ledScore!==score){ledScore=score;ledPrev={};for(const k in LEDC)ledPrev[k]=score[k]||0;return}
+  for(const k in LEDC){const v=score[k]||0,d=v-(ledPrev[k]||0);if(Math.abs(d)<1)continue;ledPrev[k]=v;
+    const [lb,sg]=LEDC[k],val=Math.round(d*sg),L=camp.led;
+    if(k==='adm'||k==='terc'){let hit=null;for(let i=L.length-1;i>=Math.max(0,L.length-80);i--){if(dayOf(L[i].t)!==dayOf(now))break;if(L[i].k===k){hit=L[i];break}}if(hit){hit.v+=val;continue}}
+    L.push({t:Math.round(now),k,v:val,x:k==='rev'&&LEDTAG?LEDTAG:k==='inv'&&val>0?'Reembolso de acordo':lb});if(k==='rev')LEDTAG=''}
+  if(camp.led.length>300)camp.led.splice(0,camp.led.length-300)}
 function admStep(dm){if(!ECO()||dm<=0)return;const c=admTotal()*dm/1440;camp.money-=c;score.adm=(score.adm||0)+c;
   const h=Math.floor(now/60);if(camp.admH!==h){if(camp.admH!=null&&!camp.closed)admEvent();camp.admH=h;if(camp.closed&&h%24===5)setClosed(false)}}
 function svMul(f,i){if(!ECO())return 1;let m=1;const c=CREW[i],t=tod(now);
@@ -1909,7 +1930,7 @@ function step(){
     if(f.state==="takeoff"&&now>=f.path.end){
       f.state="gone";f.tOff=now;f.path=null;score.departed++;linkNext(f);const late=Math.max(0,Math.round(nz(f.tPush,now)-Math.max(f.depSched,nz(f.tPark,0)+f.ground)));
       if(late<=15){score.onTime++;camp.rep=clamp(camp.rep+1,0,100);addSat(f.al,1)}else{score.lateMin+=late;camp.rep=clamp(camp.rep-(late>40?2:1),0,100);addSat(f.al,late>40?-3:-2)}
-      {let rv=Math.round(fareOf(f.cls,DOMAP.has(f.ap))*revMul(f.al))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
+      {LEDTAG=f.depNo+' · '+(CITY[f.ap]||f.ap);let rv=Math.round(fareOf(f.cls,DOMAP.has(f.ap))*revMul(f.al))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
       if(RECOV()&&(f.extLate||0)>15){const real=Math.max(0,Math.round(nz(f.tPush,now)-f.depSched)),got=Math.round(Math.max(f.extLate,nz(f.tPark,f.sched)-f.sched)-real);
         if(real<=15||got>=Math.max(4,f.ground*.12)){const bonus=Math.min(f.cls*3000,Math.max(f.cls*800,f.cls*120*got));camp.money+=bonus;score.rev=(score.rev||0)+bonus;score.recN=(score.recN||0)+1;score.recMin=(score.recMin||0)+Math.max(0,got);
           if(ECO()){camp.sat=camp.sat||{};camp.sat[f.al]=clamp(satOf(f.al)+(RECOV()===2?4:3),0,100)}
@@ -3146,7 +3167,6 @@ function drawGest(){
     <div class="gs-h">Equipes de solo <span>${money(e.wage)} por equipe/dia</span></div>
     ${Object.keys(CREWNAME).map(k=>`<div class="gs-cr">${ic(k==='fuel'?'fuel':k==='cat'?'food':'clean')}<b>${CREWNAME[k]}</b><button data-cr="${k}" data-v="-1">−</button><em>${c[k]}</em><button data-cr="${k}" data-v="1">+</button></div>`).join('')}
     <div class="gs-tot"><span>Folha diária · ${n} equipes</span><b>−${money(n*e.wage)}</b></div></div>
-    ${L?`<div class="gs"><div class="gs-h">Ontem</div><div class="gs-row"><span>Receita dos voos</span><b class="p">+${money(L.rev)}</b></div><div class="gs-row"><span>Multas recebidas</span><b class="p">+${money(L.fine)}</b></div><div class="gs-row"><span>Salários</span><b class="n">−${money(L.wage)}</b></div></div>`:''}
     <div class="gs"><div class="gs-h">Multas de atraso <span>atraso que veio de fora</span></div>
       <small class="gs-s">Avião que chega +15 min atrasado por culpa da companhia paga multa. Mais de 60 min = fora do slot, multa maior.</small>
       ${e.policy?`<div class="gs-pol"><button data-pol="0" class="${camp.forgive?'':'on'}">Cobrar</button><button data-pol="1" class="${camp.forgive?'on':''}">Perdoar</button></div><small class="gs-s">${camp.forgive?'Perdoando: a companhia fica mais satisfeita, você não recebe.':'Cobrando: você recebe, mas a companhia fica um pouco irritada.'}</small>`:'<small class="gs-s">No Normal a multa é cobrada automaticamente.</small>'}</div>
@@ -3181,28 +3201,21 @@ function freeBlock(){const F=freeCash(),L=dealList().filter(d=>!(camp.deals||[])
     <small class="gs-s">${F.free<=0?'Agora o caixa só cobre a reserva. Espere entrar receita antes de comprar rotas.':`Cabem ${ok.length} acordo${ok.length===1?'':'s'} nesse valor${best?`; o maior é ${AIRLINES[best.al]} → ${CITY[best.ap]||best.ap} (${money(best.price)})`:''}.`}</small></div>`}
 function drawFin(){
   $('dlMoney').textContent=money(camp.money);
-  const e=ECO(),c=crewCap(),wageT=e?(c.fuel+c.cat+c.clean)*e.wage:0;
-  const recT=(score.rev||0)+(score.fine||0)+(score.mxr||0)+(score.apr||0),admT=(score.adm||0)+(score.terc||0),depT=wageT+(score.pen||0)+(score.inv||0)+(score.mxc||0)+(score.loan||0)+admT,res=recT-depT,opr=recT-wageT-(score.pen||0)-(score.mxc||0)-admT;
-  const H=(camp.hist||[]).slice(-7).map(h=>({l:dateLbl(h.d*1440).split(' ').slice(0,2).join(' '),r:h.rev+h.fine+(h.mxr||0)+(h.apr||0),x:h.wage+h.pen+h.inv+(h.mxc||0)+(h.loan||0)+(h.adm||0)+(h.terc||0),inv:h.inv}));
-  H.push({l:'Hoje',r:recT,x:depT,inv:score.inv||0,now:1});
-  const mx=Math.max(1,...H.map(h=>Math.max(h.r,h.x)));
-  const tr=H.reduce((a,h)=>a+h.r,0),tx=H.reduce((a,h)=>a+h.x,0);
-  const row=(t,v,cl)=>`<div class="gs-row"><span>${t}</span><b class="${cl}">${cl==='n'?'−':cl==='p'?'+':''}${money(Math.abs(v))}</b></div>`;
+  const e=ECO(),L=(camp.led||[]),d24=L.filter(x=>x.t>now-1440),ent=d24.filter(x=>x.v>0).reduce((a,x)=>a+x.v,0),sai=d24.filter(x=>x.v<0).reduce((a,x)=>a-x.v,0),F=freeCash();
+  const hr=t=>{const d=dayOf(t),dd=dayOf(now)-d;return (dd===0?'':dd===1?'ontem ':dateLbl(d*1440).split(' ').slice(0,2).join(' ')+' ')+fmt(t)};
   const admS=e?`<div class="gs"><div class="gs-h">Administração <span>orçamento por setor</span></div>${ADM.map(admRow).join('')}
     <div class="gs-tot"><span>Custo administrativo por dia</span><b class="n" id="admTot">−${money(admTotal())}</b></div>
-    <small class="gs-s">Arraste para a esquerda para economizar (com riscos) ou para a direita para investir. O custo cresce com o número de portões e de rotas.${camp.auto?' Piloto automático ligado: a administração terceirizada fica com '+Math.round(TERC*100)+'% da receita dos voos.':''}</small></div>`:'';
+    <small class="gs-s">Arraste para a esquerda para economizar (com riscos) ou para a direita para investir.${camp.auto?' Piloto automático ligado: a administração terceirizada fica com '+Math.round(TERC*100)+'% da receita dos voos.':''}</small></div>`:'';
   const cb=closeBlock(),clS=e?`<div class="gs clx${camp.closed?' on':''}"><div class="gs-h">${camp.closed?'🌙 Aeroporto fechado':'☀️ Aeroporto aberto'} <span>${camp.closed?'reabre sozinho às 05:00':'feche quando não houver mais voos'}</span></div>
     <button class="dl-b" id="clB" ${!camp.closed&&cb?'disabled':''}>${camp.closed?'Abrir o aeroporto':'Fechar o aeroporto'}</button>
-    <small class="gs-s">${camp.closed?'Energia, limpeza, pátio e alfândega a 25% do custo. Segurança, manutenção e salários continuam. Voo que chegar agora é desviado.':cb?'Agora não: '+cb+'.':'Fechado, energia, limpeza, pátio e alfândega custam 25%. Voo que chegar com o aeroporto fechado é desviado, com multa.'}</small></div>`:'';
-  $('dlList').innerHTML=dayBlock()+freeBlock()+clS+admS+`<div class="gs"><div class="gs-h">Hoje <span>${dateLbl(now)} · até ${fmt(now)}</span></div>
-    <div class="fin-k">Receitas</div>${row('Voos (taxas de pouso e embarque)',score.rev||0,'p')}${row('Multas de atraso recebidas',score.fine||0,'p')}${row('Manutenção (serviço às companhias)',score.mxr||0,'p')}${score.apr?row('Apreensões da alfândega',score.apr,'p'):''}
-    <div class="fin-k">Despesas</div>${e?row('Salários das equipes (pago à meia-noite)',wageT,'n'):''}${row('Penalidades (desvios, vaga provisória)',score.pen||0,'n')}${row('Investimentos (acordos e obras)',score.inv||0,'n')}${row('Peças de manutenção',score.mxc||0,'n')}${row('Parcelas de empréstimos',score.loan||0,'n')}${e?row('Administração do aeroporto',score.adm||0,'n'):''}${score.terc?row('Administração terceirizada (piloto automático)',score.terc,'n'):''}
-    <div class="gs-tot"><span>Resultado do dia</span><b style="color:${res>=0?'var(--gr)':'var(--r)'}">${res>=0?'+':'−'}${money(Math.abs(res))}</b></div>
-    <small class="gs-s">Sem investimentos, a operação dá ${opr>=0?'+':'−'}${money(Math.abs(opr))} hoje.</small></div>
-    <div class="gs"><div class="gs-h">Últimos dias <span><i class="fl-r"></i>receitas <i class="fl-x"></i>despesas</span></div>
-    <div class="fin-ch">${H.map(h=>`<div class="fc${h.now?' now':''}"><div class="fc-b"><i class="r" style="height:${h.r/mx*100}%"></i><i class="x" style="height:${h.x/mx*100}%"></i></div><small>${h.l}</small></div>`).join('')}</div>
-    ${row(`Receitas · ${H.length} dias`,tr,'p')}${row(`Despesas · ${H.length} dias`,tx,'n')}
-    <div class="gs-tot"><span>Saldo do período</span><b style="color:${tr-tx>=0?'var(--gr)':'var(--r)'}">${tr-tx>=0?'+':'−'}${money(Math.abs(tr-tx))}</b></div></div>`;
+    <small class="gs-s">${camp.closed?'Energia, limpeza, pátio e alfândega a 25% do custo. Voo que chegar agora é desviado.':cb?'Agora não: '+cb+'.':'Fechado, parte dos custos cai para 25%. Voo que chegar com o aeroporto fechado é desviado, com multa.'}</small></div>`:'';
+  const ex=L.slice(-60).reverse();
+  $('dlList').innerHTML=`<div class="gs cx-card"><div class="cx-l">Caixa</div><div class="cx-v${camp.money<0?' neg':''}">${money(camp.money)}</div>
+      <div class="cx-io"><div><small>Entrou · últimas 24h</small><b class="p">+${money(ent)}</b></div><div><small>Saiu · últimas 24h</small><b class="n">−${money(sai)}</b></div></div>
+      ${e?`<div class="gs-row"><span>Livre para investir</span><b style="color:${F.free>0?'var(--gr)':'var(--r)'}">${money(F.free)}</b></div><small class="gs-s">Guarda uma reserva de 3 dias de custos fixos (${money(F.res)}).</small>`:''}</div>
+    <div class="gs"><div class="gs-h">Extrato <span>entradas e saídas</span></div>
+      ${ex.length?ex.map(x=>`<div class="cx-r"><i>${hr(x.t)}</i><span>${x.x}</span><b class="${x.v>=0?'p':'n'}">${x.v>=0?'+':'−'}${money(Math.abs(x.v))}</b></div>`).join(''):'<small class="gs-s">As movimentações aparecem aqui conforme os voos operam.</small>'}</div>
+    ${clS}${admS}`;
 }
 var LOANS=[{p:1000000,d:10,r:.012},{p:3000000,d:20,r:.010},{p:8000000,d:30,r:.008}];
 var debt=()=>(camp.loans||[]).reduce((a,l)=>a+l.par*l.left,0);
@@ -3218,7 +3231,7 @@ function drawLoans(){$('dlMoney').textContent=money(camp.money);const L=camp.loa
       return `<div class="ln-o"><h4>${money(o.p)}</h4>${row('Prazo',o.d+' dias')}${row('Juros',(o.r*100).toFixed(1).replace('.',',')+'% ao dia')}${row('Parcela diária',money(par))}${row('Total a pagar',money(tot))}
       ${ok?`<button class="dl-b" data-loan="${i}">${dealAsk==='ln'+i?'Confirmar':'Pegar empréstimo'}</button>`:`<span class="dl-p">acima do limite<small>libera ${money(o.p-free)} a mais</small></span>`}</div>`}).join('')}</div>`}
 function takeLoan(i){const o=LOANS[i];if(!o||o.p>loanLimit()-debt())return;const tot=Math.round(o.p*(1+o.r*o.d));
-  camp.loans=(camp.loans||[]).concat([{p:o.p,d:o.d,left:o.d,par:Math.round(tot/o.d)}]);camp.money+=o.p;toast(`💰 Empréstimo de ${money(o.p)} liberado`);writeKey(AUTO_KEY,false);drawDeals()}
+  camp.loans=(camp.loans||[]).concat([{p:o.p,d:o.d,left:o.d,par:Math.round(tot/o.d)}]);camp.money+=o.p;score.lin=(score.lin||0)+o.p;toast(`💰 Empréstimo de ${money(o.p)} liberado`);writeKey(AUTO_KEY,false);drawDeals()}
 function payLoans(){let v=0;for(const l of camp.loans||[]){if(l.left>0){camp.money-=l.par;v+=l.par;l.left--}}camp.loans=(camp.loans||[]).filter(l=>l.left>0);return v}
 function drawDeals(){
   if(dealTab==='loan')return drawLoans();
@@ -3302,6 +3315,14 @@ if(TWO){
   {const src=$('edOptP'),dst=$('ovOpt');if(src&&dst){[...src.children].forEach(c=>dst.appendChild(c));src.parentNode.remove()}
    dst.insertAdjacentHTML('beforeend','<button id="radioB" class="radB" data-st="jazz" aria-label="Rádio Jazz24"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">JAZZ</small></button><button id="radioK" class="radB" data-st="kiss" aria-label="Rádio Kiss FM"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">KISS</small></button><button id="radioL" class="radB" data-st="lofi" aria-label="Rádio Lofi"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">LOFI</small></button>');
    document.querySelectorAll('#radioB,#radioK,#radioL').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();radioToggle(b.dataset.st)}));radioUI();
+   // botão próprio de rádio: as 3 estações e o volume num balão só delas
+   {const rp=document.createElement('div');rp.id='radPop';rp.hidden=true;dst.parentNode.insertBefore(rp,dst);
+    ['radioB','radioK','radioL'].forEach(id=>rp.appendChild($(id)));
+    rp.insertAdjacentHTML('beforeend','<label class="rp-v"><span>Volume</span><input type="range" min="0" max="100" id="radVol2"></label>');
+    const v2=$('radVol2');v2.value=Math.round(RVOL*100);v2.addEventListener('input',()=>{RVOL=+v2.value/100;radVol(RVOL);const a=$('radVol');if(a){a.value=v2.value;$('radVolO').textContent=v2.value}try{localStorage.setItem('departure_rvol',RVOL)}catch(e){}});
+    const rc=()=>{rp.hidden=true;$('ovRad').classList.remove('on')};
+    $('ovRad').addEventListener('click',e=>{e.stopPropagation();audioInit();const o=rp.hidden;rp.hidden=!o;$('ovRad').classList.toggle('on',o);if(o){v2.value=Math.round(RVOL*100);dst.hidden=true;$('ovMore').classList.remove('on')}});
+    document.addEventListener('pointerdown',e=>{if(!rp.hidden&&!e.target.closest('#radPop,#ovRad'))rc()},true)}
    const close=()=>{dst.hidden=true;$('ovMore').classList.remove('on')};
    $('ovDeal').addEventListener('click',e=>{e.stopPropagation();audioInit();chime();if(dealsOn&&dealMode==='deals')openDeals(false);else openDeals(true,'deals')});
    $('ovMore').addEventListener('click',e=>{e.stopPropagation();const o=dst.hidden;dst.hidden=!o;$('ovMore').classList.toggle('on',o);if(o)chime()});
@@ -3324,7 +3345,7 @@ if(TWO){
    [apt,mx,yd,mk(arr,'Pouso'),mk(dep,'Decolagem'),mk(mp,'Mapa')].forEach(x=>edge.appendChild(x));
    $('edCtl').parentNode.classList.add('gxHide');document.body.classList.add('glass');
    // menus trocados: a barra de ícones fica fixa embaixo e os botões redondos viram a gaveta que recolhe
-   {const ov=$('ovh'),tr=ov.querySelector('.ov-tray'),dr=document.createElement('div');dr.id='ovDr';ov.parentNode.insertBefore(dr,ov);dr.appendChild(tr);{const op=$('ovOpt');if(op)dr.appendChild(op)}
+   {const ov=$('ovh'),tr=ov.querySelector('.ov-tray'),dr=document.createElement('div');dr.id='ovDr';ov.parentNode.insertBefore(dr,ov);dr.appendChild(tr);{const op=$('ovOpt');if(op)dr.appendChild(op);const rp=$('radPop');if(rp)dr.appendChild(rp)}
     dr.insertAdjacentHTML('beforeend','<button id="gxH" aria-label="Mostrar/recolher menu"><i></i></button>');document.body.classList.add('swp')}
    let tk=true;try{tk=localStorage.getItem('departure_gx')!=='0'}catch(e){}document.body.classList.toggle('gxTuck',tk);
    $('gxH').addEventListener('click',e=>{e.stopPropagation();const t=document.body.classList.toggle('gxTuck');try{localStorage.setItem('departure_gx',t?'1':'0')}catch(e){}})}
@@ -3599,7 +3620,8 @@ function tick(t){
   if(started&&flights)rwActStep();
   if(yardOn&&Date.now()-(drawYard.touch||0)>700&&(dirty||Date.now()-(drawYard.t||0)>400)){drawYard.t=Date.now();drawYard()}if(wxOn&&dirty&&Date.now()-(drawWx.t||0)>1500){drawWx.t=Date.now();drawWx()}if(dealsOn&&dirty&&!dealAsk){$('dlMoney').textContent=money(camp.money);if(dealTab==='fin'&&Date.now()-(drawFin.t||0)>1000){drawFin.t=Date.now();const st=$('dlList').scrollTop;drawFin();$('dlList').scrollTop=st}}
   if(started&&!dayOver){const dm=dt*speed/60;now+=dm;admStep(dm);taxiSep(dm)}
-  if(!dayOver&&started&&dayOf(now)>camp.cur){if(camp.auto)autoDay();else endDay()}
+  ledStep();
+  if(!dayOver&&started&&dayOf(now)>camp.cur){ledStep();const gs=goals(),st=gs.filter(g=>g.ok).length;autoDay();ledStep();writeKey(AUTO_KEY,false);toast(`${dateLbl(now)} · ${st?'★'.repeat(st)+' ganhas ontem · ':''}caixa ${money(camp.money)}`)}
   if(camp.auto&&started&&!dayOver)autoStep();
   if(mxOn&&Date.now()-(drawMx.t||0)>700){drawMx.t=Date.now();drawMx()}
   if(started&&Date.now()-(mxWarnT||0)>1500){mxWarnT=Date.now();{const w=(camp.deals||[]).some(k=>mxMin(k)<30);$('mxTab').classList.toggle('warn',w);}}
@@ -3712,7 +3734,7 @@ $('mixBtn').addEventListener('click',()=>{audioInit();mixer.hidden=false});
 $('mixBtn2').addEventListener('click',()=>{audioInit();mixer.hidden=false});
 $('mixClose').addEventListener('click',()=>{mixer.hidden=true});
 {const rv=$('radVol'),ro=$('radVolO');rv.value=Math.round(RVOL*100);ro.textContent=rv.value;
- rv.addEventListener('input',()=>{RVOL=+rv.value/100;ro.textContent=rv.value;radVol(RVOL);try{localStorage.setItem('departure_rvol',RVOL)}catch(e){}});
+ rv.addEventListener('input',()=>{RVOL=+rv.value/100;ro.textContent=rv.value;{const b=$('radVol2');if(b)b.value=rv.value}radVol(RVOL);try{localStorage.setItem('departure_rvol',RVOL)}catch(e){}});
  mixer.querySelectorAll('.mx-rd .radB').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();radioToggle(b.dataset.st)}));radioUI()}
 $('musNext').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();audioInit();musicNext();toast('Música: '+['Galeão Night Shift','Galeão Night Shift 2','Ato 2'][MUS.i])});
 mixer.addEventListener('click',e=>{
@@ -3774,7 +3796,7 @@ function unlockMonth(force){const dt=dateOf(camp.cur),key=dt.getFullYear()*12+dt
   U.push(...pick);camp.unlNew=pick;loadLogos&&loadLogos();
   toast(`✈ ${pick.length} novas companhias chegaram ao mercado: ${pick.map(a=>AIRLINES[a]).join(', ')}. Veja em Acordos.`);dirty=true}
 function rollDay(){admDay();score.wage=payWages();score.loan=(score.loan||0)+payLoans();camp.lastDay={rev:score.rev||0,fine:score.fine||0,forg:score.forg||0,wage:score.wage||0,lost:score.lost||null};
-  camp.hist=(camp.hist||[]).concat([{d:camp.cur,rev:score.rev||0,fine:score.fine||0,wage:score.wage||0,pen:score.pen||0,inv:score.inv||0,mxr:score.mxr||0,mxc:score.mxc||0,loan:score.loan||0,adm:Math.round(score.adm||0),terc:score.terc||0,apr:score.apr||0}]).slice(-14);camp.day++;camp.cur=dayOf(now);unlockMonth();renewals();genUpTo(camp.cur+1);pruneWorld();score={landed:0,departed:0,onTime:0,lateMin:0,diverted:0,emerg:0};dayOver=false;rowsTab=null}
+  camp.hist=(camp.hist||[]).concat([{d:camp.cur,rev:score.rev||0,fine:score.fine||0,wage:score.wage||0,pen:score.pen||0,inv:score.inv||0,mxr:score.mxr||0,mxc:score.mxc||0,loan:score.loan||0,adm:Math.round(score.adm||0),terc:score.terc||0,apr:score.apr||0}]).slice(-14);camp.day++;camp.cur=dayOf(now);unlockMonth();renewals();genUpTo(camp.cur+1);pruneWorld();ledStep();score={landed:0,departed:0,onTime:0,lateMin:0,diverted:0,emerg:0};dayOver=false;rowsTab=null}
 $('dayDlg').addEventListener('click',e=>{if(!e.target.closest('#nextDay'))return;
   rollDay();$('dayDlg').hidden=true;writeKey(AUTO_KEY,false);toast(`${dateLbl(now)} · madrugada em ${APN().n}`);dirty=true});
 /* ---------- piloto automático ---------- */
