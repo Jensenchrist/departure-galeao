@@ -689,7 +689,10 @@ body.two #speed{display:none!important}
 .dl-empty{padding:20px;text-align:center;color:var(--y);font-weight:800}
 #dlBk{width:36px;height:36px;border-radius:10px;background:#1b1b1b;color:var(--y);font-size:26px;font-weight:900;line-height:1;margin-right:10px}
 .cx-card{text-align:center}
-.ph{position:relative;margin:0;background:#111;overflow:hidden}.ph-n{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 18px/1 system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ph{position:relative;margin:0;background:#111;overflow:hidden}.ph-c{position:absolute;top:8px;left:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ph-x{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 15px/1 system-ui}
+.ph-add{margin:0 0 6px}.ph-add button{width:100%;padding:14px;border-radius:12px;border:1px dashed rgba(127,127,127,.5);background:rgba(127,127,127,.08);color:inherit;font:600 14px/1.2 inherit}
+.ph-n{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 18px/1 system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.ph small{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font:600 10.5px/1.2 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl .ph{border-radius:12px;margin:8px 0}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
 .cx-io{display:flex;gap:8px;margin-bottom:10px}.cx-io div{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:8px}.cx-io small{display:block;font:600 11px system-ui,sans-serif;color:#999}.cx-io b{font:800 16px system-ui,sans-serif}.cx-io .p,.cx-r .p{color:var(--gr)}.cx-io .n,.cx-r .n{color:var(--r)}
 .cx-card .gs-row{text-align:left}.cx-r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px system-ui,sans-serif}.cx-r i{font-style:normal;color:#888;font-size:11.5px;font-variant-numeric:tabular-nums}.cx-r span{color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-r b{font-weight:800;font-variant-numeric:tabular-nums}
@@ -1153,7 +1156,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795987267';
+var APPV='1795996460';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1423,7 +1426,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ph-n');if(!b)re
   d.dataset.ph=v.u;d.querySelector('small').textContent=`© ${v.a}${v.l?' · '+v.l:''} · Wikimedia Commons`;phMount(d);dirty=true;phRefresh&&phRefresh()},true);
 var PHIMG=new Map();function phMount(n){for(const d of (n.matches&&n.matches('.ph[data-ph]')?[n]:n.querySelectorAll?n.querySelectorAll('.ph[data-ph]'):[])){const u=d.dataset.ph;let im=PHIMG.get(u);if(!im){im=new Image();im.referrerPolicy='no-referrer';im.src=u;PHIMG.set(u,im)}im.alt=d.dataset.alt||'';for(const o of [...d.querySelectorAll('img')])if(o!==im)o.remove();if(im.parentNode!==d)d.prepend(im)}}
 new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)phMount(n)}).observe(document.documentElement,{childList:true,subtree:true});
-function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph" data-ph="${v.u}" data-k="${al+'|'+md+'|4'}" data-alt="${md} ${AIRLINES[al]||''}">${v.alt&&v.alt.length>1?'<button class="ph-n" aria-label="Outra foto">↻</button>':''}<small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
+var MYPH={};try{MYPH=JSON.parse(localStorage.getItem('departure_myphotos')||'{}')}catch(e){}
+function phHTML(al,md){const mk=al+'|'+md,my=MYPH[mk],k=mk+'|4';
+  if(my)return `<div class="ph" data-ph="${my}" data-mk="${mk}" data-alt="${md} ${AIRLINES[al]||''}"><button class="ph-x" aria-label="Remover sua foto">✕</button><small>Sua foto · só neste aparelho</small></div>`;
+  const v=phGet(al,md);if(!v)return PHOTO[k]&&!PHOTO[k].u?`<div class="ph-add" data-mk="${mk}"><button class="ph-up">📷 Adicionar foto deste avião</button></div>`:'';
+  return `<div class="ph" data-ph="${v.u}" data-k="${k}" data-mk="${mk}" data-alt="${md} ${AIRLINES[al]||''}"><button class="ph-up ph-c" aria-label="Usar foto minha">📷</button>${v.alt&&v.alt.length>1?'<button class="ph-n" aria-label="Outra foto">↻</button>':''}<small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
+// foto própria: escolhida no aparelho, reduzida e guardada só aqui (não vai para o site)
+document.addEventListener('click',e=>{const up=e.target.closest('.ph-up'),rx=e.target.closest('.ph-x');if(!up&&!rx)return;e.stopPropagation();e.preventDefault();
+  const mk=(up||rx).closest('[data-mk]').dataset.mk;
+  if(rx){delete MYPH[mk];try{localStorage.setItem('departure_myphotos',JSON.stringify(MYPH))}catch(_){}dirty=true;phRefresh&&phRefresh();if(typeof drawDeals==='function'&&dealsOn)drawDeals();return}
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const fl=inp.files&&inp.files[0];if(!fl)return;const rd=new FileReader();
+    rd.onload=()=>{const im=new Image();im.onload=()=>{const W=Math.min(900,im.width),H=Math.round(im.height*W/im.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
+      MYPH[mk]=c.toDataURL('image/jpeg',.8);try{localStorage.setItem('departure_myphotos',JSON.stringify(MYPH))}catch(_){delete MYPH[mk];toast('Sem espaço para guardar a foto');return}
+      toast('📷 Foto salva neste aparelho');dirty=true;phRefresh&&phRefresh();if(typeof drawDeals==='function'&&dealsOn)drawDeals()};im.src=rd.result};rd.readAsDataURL(fl)};inp.click()},true);
 var phRefresh=null;
 var mkName=f=>vOf(f)[4]||(f.mk==='B'?'Boeing':'Airbus');
 var GROUND=[20,30,40,55,70,90,120];
@@ -1987,6 +2002,8 @@ function mxStart(f){if(!f||f.state!=='parked'||!f.k||(f.mnt&&!f.mnt.done))return
 function mxTick(){for(const f of flights){
     if(f.state==='hangar'){
       if(!f.mnt.done&&now>=f.mnt.s+f.mnt.d){f.mnt.done=true;camp.mx[f.k]={e:100,b:100,t:100};camp.money+=f.mnt.fee;score.mxr=(score.mxr||0)+f.mnt.fee;addSat(f.al,3);if(!FAST)toast(`✅ ${f.depNo} revisado · +${money(f.mnt.fee)} · procurando portão`);dirty=true}
+      // regra: avião revisado só sai do hangar com o pátio sem ninguém taxiando
+      if(f.mnt.done&&LAY.land&&(f.hgW0=f.hgW0||now,flights.some(x=>{if(x===f||!['departing','arriving','moving','toHg','fromHg'].includes(x.state))return false;const q=pose(x);if(!q||Math.abs(q.x-gid(x.g).rx)<=45)return false;if(now-f.hgW0<40)return true;const v=LAY.hgV[f.hg];return Math.hypot(q.x-v.x,q.y-v.door)<320}))){f.hgT=now;if(!f.hgTx&&!FAST){f.hgTx=1;toast(`⏳ ${f.depNo} pronto · aguardando o pátio ficar sem táxi para sair do hangar`)}continue}
       if(f.mnt.done&&!fromHangar(f)){const w=now-(f.mnt.s+f.mnt.d),pen=Math.round(f.cls*120*(now-(f.hgT||now)));if(pen>0){camp.money-=pen;score.pen=(score.pen||0)+pen;addSat(f.al,-.02*(now-(f.hgT||now)))}f.hgT=now;
         if(!f.hgWarn&&w>2){f.hgWarn=1;if(!FAST)toast(`⏳ ${f.depNo} pronto no hangar, mas sem portão livre · prejuízo a cada minuto`)}}
       continue}

@@ -101,3 +101,5 @@ Atualizado em 29/11/2026.
 - Acordos: campo de busca `#dlQ` (fora da lista, não perde o foco). Busca por código, cidade ou companhia (sem acento); até 40 cartões com o nome da companhia em cima.
 - Fotos: filtro também pelas categorias do Commons (hangar, interior, manutenção, museu, acidente…), bônus para foto em aeroporto/voo; buscas extras "companhia aircraft" e "companhia airport"; cache |4. Paranair com A319/A320.
 - Paranair: frota real CRJ-200/CRJ-900 (provisório com o desenho do Fokker 100 em escala). `mdlFix` também corrige voos ainda não chegados com modelo fora da frota.
+- Hangar: avião revisado só sai com o pátio sem táxi (ninguém em departing/arriving/moving/toHg/fromHg fora da pista); espera sem multa. Depois de 40 min esperando, basta não ter ninguém a 320 px da porta.
+- Foto própria: botão 📷 no canto da foto (ou "Adicionar foto deste avião" quando o Commons não acha nada). A imagem é reduzida para 900 px e guardada só no aparelho (`departure_myphotos`, chave companhia|modelo); ✕ remove.
