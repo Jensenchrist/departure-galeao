@@ -96,3 +96,4 @@ Atualizado em 29/11/2026.
 - Regra: Concorde só em AF→CDG e BA→LHR (`CONCAP`, `fleetFor`); nessas rotas a frota clássica é só o Concorde.
 - Varig: 12 rotas nacionais compráveis em `XINT` (CNF, GRU, BSB, FLN, SSA, NAT, REC, SLZ, FOR, MAO, BEL, CWB).
 - Varig: 20 rotas internacionais históricas compráveis em `XINT` (JFK, LAX, CDG, LHR, FCO, MAD, MXP, ZRH, CPH, OPO, EZE, SCL, MVD, ASU, LIM, BOG, CCS, MEX, LAD, LOS).
+- Exclusivos (`EXCL`): Concorde só AF→CDG/BA→LHR; Electra só Varig Rio–São Paulo (GRU e CGH, ponte aérea 3× por dia nova em XINT). Desenho novo do Electra.
