@@ -43,6 +43,17 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .vh img{display:block;width:100%;height:100%}
 .vh.car::before,.vh.car::after{content:"";position:absolute;bottom:92%;width:70%;height:240%;left:-20%;background:radial-gradient(ellipse at 50% 100%,rgba(255,244,205,.85),rgba(255,236,180,.25) 45%,transparent 72%);opacity:calc((var(--nt,0) - .35)*1.6);mix-blend-mode:screen}
 .vh.car::after{left:50%}
+.pl .nl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0}.pl .nl.on{opacity:1}
+.pl .nl b{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+.pl .nl.on .nr,.pl .nl.on .ng{opacity:calc(.55 + .45*var(--nt,.2))}
+.pl .nl .nr{left:3%;top:57%;background:#ff3326;box-shadow:0 0 3px 1.5px rgba(255,40,30,.8),0 0 9px 3px rgba(255,40,30,calc(.25*var(--nt,.2)))}
+.pl .nl .ng{left:97%;top:57%;background:#3dff6e;box-shadow:0 0 3px 1.5px rgba(50,255,110,.8),0 0 9px 3px rgba(50,255,110,calc(.25*var(--nt,.2)))}
+.pl .nl .sl,.pl .nl .sr,.pl .nl .stl{background:#fff;box-shadow:0 0 5px 3px rgba(255,255,255,.95),0 0 14px 6px rgba(220,235,255,.6)}
+.pl .nl .sl{left:4%;top:59%}.pl .nl .sr{left:96%;top:59%}.pl .nl .stl{left:50%;top:99%}
+.pl .nl.st .sl,.pl .nl.st .sr{animation:plStb 1.3s linear infinite}.pl .nl.st .stl{animation:plStb 1.3s linear .15s infinite}
+@keyframes plStb{0%,5%{opacity:1}6%,12%{opacity:0}13%,17%{opacity:1}18%,100%{opacity:0}}
+.pl .nl .bk{left:50%;top:44%;width:3.6%;background:#ff2a1f;box-shadow:0 0 4px 2px rgba(255,40,30,.9),0 0 12px 5px rgba(255,40,30,.45)}
+.pl .nl.bc .bk{animation:plBk 1.1s ease-in-out infinite}@keyframes plBk{0%,100%{opacity:0}12%,30%{opacity:1}45%{opacity:0}}
 .pl .ll{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
 .pl .ll::before{content:"";position:absolute;left:50%;bottom:88%;width:70%;height:150%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,252,235,.95),rgba(255,246,215,.45) 30%,rgba(255,240,200,.12) 55%,transparent 72%);mix-blend-mode:screen;filter:blur(1px)}
 .pl .ll::after{content:"";position:absolute;left:50%;top:2%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 6px 3px rgba(255,250,230,.95),0 0 18px 8px rgba(255,240,200,.55)}
@@ -1107,7 +1118,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795910671';
+var APPV='1795913272';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1186,7 +1197,7 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
     <label class="mx-r"><span>Freios e pneus</span><input type="range" min="0" max="100" data-k="brake"><output></output></label>
     <label class="mx-r"><span>Ambiente (pátio, chuva)</span><input type="range" min="0" max="100" data-k="amb"><output></output></label>
     <label class="mx-r"><span>Música lo-fi <button type="button" id="musNext" class="mx-nx" aria-label="Próxima música">⏭</button></span><input type="range" min="0" max="100" data-k="music"><output></output></label>
-    <label class="mx-r"><span>Rádio ao vivo <span class="mx-rd"><button type="button" class="radB" data-st="jazz">JAZZ24</button><button type="button" class="radB" data-st="kiss">KISS FM</button></span></span><input type="range" min="0" max="100" id="radVol"><output id="radVolO"></output></label>
+    <label class="mx-r"><span>Rádio ao vivo <span class="mx-rd"><button type="button" class="radB" data-st="jazz">JAZZ24</button><button type="button" class="radB" data-st="kiss">KISS FM</button><button type="button" class="radB" data-st="lofi">LOFI</button></span></span><input type="range" min="0" max="100" id="radVol"><output id="radVolO"></output></label>
     <label class="mx-r"><span>Avisos e cliques</span><input type="range" min="0" max="100" data-k="ui"><output></output></label>
     <div class="mx-sec">Escolha dos sons</div><div id="picks"></div>
 
@@ -1610,7 +1621,7 @@ function landingPath(f,r,s){
 }
 var QSP=100;
 function qPt(g,c,k){const x0=g.rx+g.sg*68,L0=Math.abs(x0-g.twy),d=k*QSP;if(d<=L0)return [x0+g.sg*d,c];return [g.twy,c+(c<H/2?1:-1)*(d-L0)]}
-function qSlot(f,c){const used=new Set(flights.filter(o=>o!==f&&o.hc===c&&['departing','lineup'].includes(o.state)).map(o=>o.hq||0));let k=0;while(used.has(k))k++;return k}
+function qSlot(f,c){return 0}   // a fila se forma sozinha pela separação no táxi (cada um para atrás do outro, na ordem em que chega)
 function taxiOutPath(f,r,s){
   const g=grpOf(s),hd=headOf(s),p=parkPos(f,s),c=r==="10"?g.conn[0]:g.conn[g.conn.length-1];f.g=g.id;
   const qk=LAY.land?qSlot(f,c):0;f.hc=c;f.hq=qk;
@@ -1691,14 +1702,23 @@ function poseAt(f,t){const n0=now;now=t;const q=pose(f);now=n0;return q}
 function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
   const G=[];for(const f of flights){if(!f.path||!['arriving','departing','moving','toHg','fromHg','lineup'].includes(f.state))continue;
     const q=pose(f);if(!q)continue;const g=gid(f.g||'A');if(Math.abs(q.x-g.rx)<45)continue;   // na pista não entra na conta
-    const sp=spr(f)[f.cls-1];G.push({f,q,L:sp[1]*PS(),Wd:sp[0]*PS()})}
-  if(G.length<2)return;const blk=new Map();
+    const sp=spr(f)[f.cls-1],pb=f.state==='departing'&&now<(f.path.pbEnd||0);
+    G.push({f,q,L:sp[1]*PS(),Wd:sp[0]*PS(),pb,pbGo:pb&&f.stand&&dist([q.x,q.y],parkPos(f,STANDS[f.stand-1]))>2,Z:pb&&f._pb?[f._pb.x,f._pb.y]:null})}
+  if(G.length<2)return;const blk=new Map(),add=(A,B)=>(blk.get(A)||blk.set(A,[]).get(A)).push(B);
   for(const A of G){if(A.f.state==='lineup'&&(!A.f.path||now>=A.f.path.end))continue;
-    const q2=poseAt(A.f,now+.12);if(!q2)continue;let vx=q2.x-A.q.x,vy=q2.y-A.q.y;const vl=Math.hypot(vx,vy);if(vl<.3)continue;vx/=vl;vy/=vl;
-    for(const B of G){if(B===A)continue;const dx=B.q.x-A.q.x,dy=B.q.y-A.q.y,al=dx*vx+dy*vy,lat=Math.abs(dx*vy-dy*vx);
-      if(al>0&&al<A.L/2+B.L/2+14&&lat<(A.Wd+B.Wd)*.42){(blk.get(A)||blk.set(A,[]).get(A)).push(B)}}}
-  for(const [A,Bs] of blk){// travamento mútuo: segue o que já estava andando antes (menor índice), o outro espera
-    if(Bs.every(B=>blk.has(B)&&blk.get(B).includes(A)&&A.f.i<B.f.i))continue;holdPath(A.f,dt)}}
+    const q2=poseAt(A.f,now+.12);if(!q2)continue;let vx=q2.x-A.q.x,vy=q2.y-A.q.y;const vl=Math.hypot(vx,vy);
+    if(vl>=.3){vx/=vl;vy/=vl;
+      for(const B of G){if(B===A)continue;
+        // avião logo à frente: para com folga
+        const dx=B.q.x-A.q.x,dy=B.q.y-A.q.y,al=dx*vx+dy*vy,lat=Math.abs(dx*vy-dy*vx);
+        if(al>0&&al<A.L/2+B.L/2+32&&lat<(A.Wd+B.Wd)*.5)add(A,B);
+        // pushback em andamento: quem vem pela faixa para longe da área onde ele vai parar
+        if(!A.pb&&B.pbGo&&B.Z){const zx=B.Z[0]-A.q.x,zy=B.Z[1]-A.q.y,za=zx*vx+zy*vy,zl=Math.abs(zx*vy-zy*vx);
+          if(za>-B.L*.3&&za<A.L/2+B.L+60&&zl<(A.Wd+B.Wd)*.6)add(A,B)}}}
+    // pushback ainda não começou: espera a faixa ficar livre antes de empurrar
+    if(A.pb&&!A.pbGo&&A.Z)for(const B of G){if(B===A||B.pb)continue;const d=Math.hypot(B.q.x-A.Z[0],B.q.y-A.Z[1]);if(d<A.L/2+B.L/2+90){add(A,B);break}}}
+  for(const [A,Bs] of blk){// travamento mútuo: o pushback em andamento tem a vez; senão segue quem é mais antigo
+    if(Bs.every(B=>blk.has(B)&&blk.get(B).includes(A)&&(A.pbGo&&!B.pbGo||A.pbGo===B.pbGo&&A.f.i<B.f.i)))continue;holdPath(A.f,dt)}}
 function admStep(dm){if(!ECO()||dm<=0)return;const c=admTotal()*dm/1440;camp.money-=c;score.adm=(score.adm||0)+c;
   const h=Math.floor(now/60);if(camp.admH!==h){if(camp.admH!=null&&!camp.closed)admEvent();camp.admH=h;if(camp.closed&&h%24===5)setClosed(false)}}
 function svMul(f,i){if(!ECO())return 1;let m=1;const c=CREW[i],t=tod(now);
@@ -2130,7 +2150,7 @@ function drawPlanes(){
     if(!p||f.state==="gone")continue;
     live.add(f.i);
     let el=planeEls.get(f.i);
-    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div>`;planesEl.appendChild(el);planeEls.set(f.i,el)}
+    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div><i class="nl"><b class="nr"></b><b class="ng"></b><b class="sl"></b><b class="sr"></b><b class="stl"></b><b class="bk"></b></i>`;planesEl.appendChild(el);planeEls.set(f.i,el)}
     const wpx=spr(f)[f.cls-1][0]*PS();
     el.style.left=(p.x/W*100)+'%';el.style.top=(p.y/H*100)+'%';el.style.width=(wpx/W*100)+'%';
     el.style.zIndex=p.al>0?8:3;
@@ -2141,7 +2161,11 @@ function drawPlanes(){
     el.firstChild.style.transform=`rotate(${p.h}deg) scale(${p.s})`;
     {const ll=el.children[1],g=gid(f.g),rw=Math.abs(p.x-g.rx)<60,on=!camp.closed&&(f.state==='arriving'||f.state==='takeoff'||f.state==='approach'||(f.state==='departing'&&f.path&&now>(f.path.pbEnd||0)));
      const o=on?((rw?.5:.35)+(rw?.5:.4)*NT).toFixed(2):'0';if(ll.style.opacity!==o)ll.style.opacity=o;if(on)ll.style.transform=`rotate(${p.h}deg) scale(${p.s})`}
-    const tg=el.lastChild,show=sel&&sel.i===f.i;
+    // luzes de navegação: vermelha na asa esquerda, verde na direita, beacon vermelho piscando com motor ligado, strobes brancos na pista
+    {const nl=el.lastChild,g=gid(f.g),rw=Math.abs(p.x-g.rx)<60,mv=!!f.path&&!['parked','hangar','lineup'].includes(f.state)||f.state==='lineup',
+      c='nl'+(f.state!=='hangar'?' on':'')+(mv?' bc':'')+((f.state==='takeoff'||f.state==='approach'||rw&&(f.state==='arriving'||f.state==='departing'||f.state==='lineup'))?' st':'');
+     if(nl.className!==c)nl.className=c;const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
+    const tg=el.querySelector('.tag'),show=sel&&sel.i===f.i;
     tg.hidden=!show;if(show){tg.textContent=`${f.state==="arriving"?f.arrNo:f.depNo}`;const [sw,sl]=spr(f)[f.cls-1],hr=p.h*Math.PI/180,half=(Math.abs(Math.cos(hr))*sl+Math.abs(Math.sin(hr))*sw)/2*p.s;tg.style.cssText=ROTM?(()=>{const hx=(Math.abs(Math.sin(hr))*sl+Math.abs(Math.cos(hr))*sw)/2*p.s;return `left:${50-hx/sw*100-6}%;top:50%;transform:translate(-50%,-50%) rotate(90deg)`})():`left:50%;top:${50+half/sl*100+3}%`}
   }
   for(const [i,el] of planeEls)if(!live.has(i)){el.remove();planeEls.delete(i)}
@@ -2298,6 +2322,7 @@ function loadSounds(){const need=new Set(['bipe']);SLOTS.forEach(x=>need.add(PIC
 // rádio ao vivo (Jazz24, Seattle): toca por baixo dos sons do jogo e abaixa nos avisos
 var RADIO=null,RST=null,RVOL=(()=>{try{const v=localStorage.getItem('departure_rvol');return v!=null?+v:.5}catch(e){return .5}})(),STATIONS={
  jazz:{lbl:'📻 Jazz24 ao vivo · Seattle',urls:['https://knkx-live-a.edge.audiocdn.com/6285_128k','https://knkx-live-a.edge.audiocdn.com/6285_128k/playlist.m3u8?aw_0_1st.playerid=link','https://knkx-live-a.edge.audiocdn.com/6285_64k']},
+ lofi:{lbl:'🎧 Lofi Radio ao vivo · beats para relaxar',urls:['https://boxradio-edge-00.streamafrica.net/lofi','https://play.streamafrica.net/lofiradio','https://streams.fluxfm.de/Chillhop/mp3-320/streams.fluxfm.de/','https://streams.fluxfm.de/Chillhop/mp3-128/streams.fluxfm.de/']},
  kiss:{lbl:'🎸 Kiss FM 92.5 ao vivo · São Paulo',urls:['https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFMAAC.aac','https://27443.live.streamtheworld.com/RADIO_KISSFMAAC.aac','https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFM_ADP.aac','https://26593.live.streamtheworld.com/RADIO_KISSFM_ADP.aac']}};
 // o iPhone ignora o volume de <audio>; com CORS o som passa por um ganho do Web Audio e o controle funciona
 var RCORS=null,RNORM=null,RGAIN=null;
@@ -3265,8 +3290,8 @@ if(TWO){
   mk('edApt','<span class="ico"><svg viewBox="0 0 24 24"><path d="M8 2h8l1 3H7zM5 6h14l-2 4H7zM9.5 11h5l1.2 9H18v2H6v-2h2.3z"/></svg></span>','Aeroportos',[]);$('edAptP').addEventListener('click',e=>{const b=e.target.closest('[data-apt]');if(!b)return;$('edApt').parentNode.classList.remove('open');const c=b.dataset.apt;if(SPEC){if(c===SPEC.code)return;specExit();return}if(!OWNED().includes(c)){specEnter(c);return}switchApt(c)});
   // opções saem da lateral e vão para o botão redondo do painel de baixo
   {const src=$('edOptP'),dst=$('ovOpt');if(src&&dst){[...src.children].forEach(c=>dst.appendChild(c));src.parentNode.remove()}
-   dst.insertAdjacentHTML('beforeend','<button id="radioB" class="radB" data-st="jazz" aria-label="Rádio Jazz24"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">JAZZ</small></button><button id="radioK" class="radB" data-st="kiss" aria-label="Rádio Kiss FM"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">KISS</small></button>');
-   document.querySelectorAll('#radioB,#radioK').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();radioToggle(b.dataset.st)}));radioUI();
+   dst.insertAdjacentHTML('beforeend','<button id="radioB" class="radB" data-st="jazz" aria-label="Rádio Jazz24"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">JAZZ</small></button><button id="radioK" class="radB" data-st="kiss" aria-label="Rádio Kiss FM"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">KISS</small></button><button id="radioL" class="radB" data-st="lofi" aria-label="Rádio Lofi"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></span><small style="font-size:10px">LOFI</small></button>');
+   document.querySelectorAll('#radioB,#radioK,#radioL').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();radioToggle(b.dataset.st)}));radioUI();
    const close=()=>{dst.hidden=true;$('ovMore').classList.remove('on')};
    $('ovDeal').addEventListener('click',e=>{e.stopPropagation();audioInit();chime();if(dealsOn&&dealMode==='deals')openDeals(false);else openDeals(true,'deals')});
    $('ovMore').addEventListener('click',e=>{e.stopPropagation();const o=dst.hidden;dst.hidden=!o;$('ovMore').classList.toggle('on',o);if(o)chime()});
