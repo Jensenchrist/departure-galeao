@@ -1138,7 +1138,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795956694';
+var APPV='1795956847';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2457,7 +2457,7 @@ function radioToggle(st){st=st||'jazz';if(RADIO&&!RADIO.paused&&RST===st){radioO
     tm=setTimeout(()=>{if(!ok&&RADIO===A){A.onerror=null;A.pause();go()}},9000)};
   go();
   try{localStorage.setItem('departure_radio',st)}catch(e){}}
-var radioDuckT=0;function radioDuck(){if(!RADIO||RADIO.paused)return;radVol(RVOL*.5);clearTimeout(radioDuckT);radioDuckT=setTimeout(()=>radVol(RVOL),3500)}
+var radioDuckT=0;function radioDuck(){return;radVol(RVOL*.5);clearTimeout(radioDuckT);radioDuckT=setTimeout(()=>radVol(RVOL),3500)}
 function play(k,o={}){
   if(FAST||!soundOn||!AC||AC.state!=="running"||!SB[k])return false;if(!o.loop&&SFX[k]==='ui'&&SB[k].duration>2.5&&!/clique|bipe|ding|bing|plaquinha/.test(k))radioDuck();
   const src=AC.createBufferSource();src.buffer=SB[k];src.playbackRate.value=o.rate||1;
