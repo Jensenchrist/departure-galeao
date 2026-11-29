@@ -63,3 +63,14 @@ Atualizado em 29/11/2026.
 
 ## Rádio no iPhone
 - iOS ignora `audio.volume`. Só há controle real se o stream tiver CORS (caminho Web Audio `RCORS/RGAIN`). No elemento simples (`RNORM`) o slider só muta no zero e `radNote()` mostra aviso para usar os botões do aparelho.
+
+## Kit de desenhos 1 (Higgsfield) — 29/nov/2026
+- 11 sprites novos `k_*.png` (E195-E2, E190, Dash 8-400, 747-300, MD-11, 737-200, 737-300, 727-200, A300, Fokker 100, DC-10-30), gerados pelo Jeferson com os prompts do doc "Prompts dos desenhos". PNG 1,5× o tamanho de tela, paleta 256 cores.
+- `KIT[modelo]=[sprite,w,h,fabricante]` (tamanho de tela ≈ 5,8–6,9 px/m conforme a classe); `MSP` usa o KIT antes do mapeamento antigo.
+- Frotas clássicas em `FLEETR` para as companhias extintas: Varig, Vasp, Transbrasil, Cruzeiro, Rio-Sul, Nordeste, BRA, Webjet, Avianca Brasil, Pan Am, Eastern, Braniff, TWA, Northwest, National, LAN Chile, Faucett, AeroPerú, Ecuatoriana, Piedmont, CP Air.
+- E190/E195-E2/Dash 8 entram também em Aeroméxico, TAP, United, KLM, Ethiopian.
+
+## Espaçamento no táxi (correção)
+- `tick` avança o tempo em subpassos de 0,03 min e roda `taxiSep` em cada um (antes, em velocidade alta, o avião pulava a checagem).
+- Pushback só começa com `f._pbOK` (liberado na 1ª avaliação sem bloqueio); antes checa a área do arco (`pbPts`) e o ponto final de outros pushbacks.
+- Quem taxia para antes de entrar no arco de um pushback em andamento.
