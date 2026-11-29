@@ -676,7 +676,8 @@ body.two #speed{display:none!important}
 .dl-empty{padding:20px;text-align:center;color:var(--y);font-weight:800}
 #dlBk{width:36px;height:36px;border-radius:10px;background:#1b1b1b;color:var(--y);font-size:26px;font-weight:900;line-height:1;margin-right:10px}
 .cx-card{text-align:center}
-.ph{position:relative;margin:0;background:#111;overflow:hidden}.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.ph small{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font:600 10.5px/1.2 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl .ph{border-radius:12px;margin:8px 0}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
+.ph{position:relative;margin:0;background:#111;overflow:hidden}.ph-n{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 18px/1 system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.ph small{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font:600 10.5px/1.2 system-ui,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl .ph{border-radius:12px;margin:8px 0}.cx-l{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999}.cx-v{font:900 34px/1.1 system-ui,sans-serif;color:var(--y);margin:4px 0 10px}.cx-v.neg{color:var(--r)}
 .cx-io{display:flex;gap:8px;margin-bottom:10px}.cx-io div{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:8px}.cx-io small{display:block;font:600 11px system-ui,sans-serif;color:#999}.cx-io b{font:800 16px system-ui,sans-serif}.cx-io .p,.cx-r .p{color:var(--gr)}.cx-io .n,.cx-r .n{color:var(--r)}
 .cx-card .gs-row{text-align:left}.cx-r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font:600 13px system-ui,sans-serif}.cx-r i{font-style:normal;color:#888;font-size:11.5px;font-variant-numeric:tabular-nums}.cx-r span{color:#ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-r b{font-weight:800;font-variant-numeric:tabular-nums}
 .fin-k{font-size:11px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
@@ -1130,7 +1131,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795962797';
+var APPV='1795963646';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1367,19 +1368,21 @@ var model=f=>vOf(f)[3]||(f.mk==='B'?MODB:MODA)[f.cls-1];
 // fotos reais das aeronaves (Wikimedia Commons, licença livre, com crédito); só para rotas compradas, buscadas na hora
 var PHOTO=(()=>{try{return JSON.parse(localStorage.getItem('departure_photos')||'{}')}catch(e){return {}}})(),PHQ={};
 var ownRoute=k=>(camp.deals||[]).some(x=>x.split('#')[0]===k);
-function phGet(al,md){const k=al+'|'+md+'|2',v=PHOTO[k];if(v&&(v.u||Date.now()-(v.t||0)<864e5))return v.u?v:null;
+function phGet(al,md){const k=al+'|'+md+'|3',v=PHOTO[k];if(v&&(v.u||Date.now()-(v.t||0)<864e5))return v.u?v:null;
   if(!PHQ[k]){PHQ[k]=1;phFetch(al,md).then(r=>{PHOTO[k]=r||{t:Date.now()};try{localStorage.setItem('departure_photos',JSON.stringify(PHOTO))}catch(e){}PHQ[k]=0;if(r){dirty=true;phRefresh&&phRefresh()}}).catch(()=>{PHQ[k]=0})}return null}
 async function phFetch(al,md){const an=(AIRLINES[al]||al).replace(/\s*\(.*\)/,''),tk=(md.match(/MD-\d\d|DC-\d+|A\d{3}|7\d7|E-?\d{3}|ATR\s?\d\d|Q400|Dash 8|Fokker 100|\d{3}/i)||[''])[0].replace(/\s/,' '),aw=an.split(' ')[0].toLowerCase(),mkn=(md.match(/^(A\d|Airbus)/)?'Airbus':/^7\d7/.test(md)?'Boeing':/^E\d|^E-/.test(md)?'Embraer':/^MD|^DC/.test(md)?'McDonnell Douglas':/Fokker/.test(md)?'Fokker':/ATR/.test(md)?'ATR':''),strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   for(const [q,need] of [[`"${an}" ${md}`,4],[`${an} ${tk}`,4],[`"${an}" ${mkn} aircraft`,3]]){
     const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=800&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
-    const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);let best=null,bs=0;
+    const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);let C=[];
     for(const p of P){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<ii.height*1.2)continue;const t=p.title.toLowerCase().replace(/_/g,' ');
-      if(!t.includes(aw))continue;const pw=/(airbus|boeing|embraer|atr ?\d|fokker|douglas|mcdonnell|dash ?8|bombardier|aircraft|airliner|airplane|avião|aviao|aeronave|jet|\b7[0-8]7\b|\ba3\d\d|\bmd-?\d|\bdc-?\d|\be1[79]\d|\bpp-|\bpr-|\bpt-|\bcc-|\blv-|\bn\d{2,5}[a-z]{0,2}\b|airport|aeroporto)/.test(t);if(!pw)continue;const sc=2+1+(tk&&t.includes(tk.toLowerCase())?1:0)-(/(cockpit|interior|cabin|seat|logo|livery drawing|engine|crash|wreck)/.test(t)?5:0);if(sc>bs){bs=sc;best=[p,ii]}}
-    if(best&&bs>=need){const [p,ii]=best,m=ii.extmetadata||{};return {u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),p:ii.descriptionshorturl||ii.descriptionurl}}}
+      if(!t.includes(aw))continue;const pw=/(airbus|boeing|embraer|atr ?\d|fokker|douglas|mcdonnell|dash ?8|bombardier|aircraft|airliner|airplane|avião|aviao|aeronave|jet|\b7[0-8]7\b|\ba3\d\d|\bmd-?\d|\bdc-?\d|\be1[79]\d|\bpp-|\bpr-|\bpt-|\bcc-|\blv-|\bn\d{2,5}[a-z]{0,2}\b|airport|aeroporto)/.test(t);if(!pw)continue;const sc=2+1+(tk&&t.includes(tk.toLowerCase())?1:0)-(/(cockpit|interior|cabin|seat|logo|livery drawing|engine|crash|wreck|hangar|hangár|maintenance|manuten|museum|museu|stored|scrap|paint|galp)/.test(t)?5:0);C.push([sc,p,ii])}
+    const G=C.filter(c=>c[0]>=need).sort((a,b)=>b[0]-a[0]);if(G.length){const L=G.slice(0,6).map(([,p,ii])=>{const m=ii.extmetadata||{};return {u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),p:ii.descriptionshorturl||ii.descriptionurl}});return {...L[0],alt:L,i:0}}}
   return null}
-var PHIMG=new Map();function phMount(n){for(const d of (n.matches&&n.matches('.ph[data-ph]')?[n]:n.querySelectorAll?n.querySelectorAll('.ph[data-ph]'):[])){const u=d.dataset.ph;let im=PHIMG.get(u);if(!im){im=new Image();im.referrerPolicy='no-referrer';im.src=u;PHIMG.set(u,im)}im.alt=d.dataset.alt||'';if(im.parentNode!==d)d.prepend(im)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.ph-n');if(!b)return;e.stopPropagation();const d=b.closest('.ph'),v=PHOTO[d.dataset.k];if(!v||!v.alt)return;v.i=((v.i||0)+1)%v.alt.length;Object.assign(v,v.alt[v.i]);try{localStorage.setItem('departure_photos',JSON.stringify(PHOTO))}catch(_){}
+  d.dataset.ph=v.u;d.querySelector('small').textContent=`© ${v.a}${v.l?' · '+v.l:''} · Wikimedia Commons`;phMount(d);dirty=true;phRefresh&&phRefresh()},true);
+var PHIMG=new Map();function phMount(n){for(const d of (n.matches&&n.matches('.ph[data-ph]')?[n]:n.querySelectorAll?n.querySelectorAll('.ph[data-ph]'):[])){const u=d.dataset.ph;let im=PHIMG.get(u);if(!im){im=new Image();im.referrerPolicy='no-referrer';im.src=u;PHIMG.set(u,im)}im.alt=d.dataset.alt||'';for(const o of [...d.querySelectorAll('img')])if(o!==im)o.remove();if(im.parentNode!==d)d.prepend(im)}}
 new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)phMount(n)}).observe(document.documentElement,{childList:true,subtree:true});
-function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph" data-ph="${v.u}" data-alt="${md} ${AIRLINES[al]||''}"><small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
+function phHTML(al,md){const v=phGet(al,md);if(!v)return '';return `<div class="ph" data-ph="${v.u}" data-k="${al+'|'+md+'|3'}" data-alt="${md} ${AIRLINES[al]||''}">${v.alt&&v.alt.length>1?'<button class="ph-n" aria-label="Outra foto">↻</button>':''}<small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · Wikimedia Commons</small></div>`}
 var phRefresh=null;
 var mkName=f=>vOf(f)[4]||(f.mk==='B'?'Boeing':'Airbus');
 var GROUND=[20,30,40,55,70,90,120];
