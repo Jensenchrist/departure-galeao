@@ -1129,7 +1129,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795954592';
+var APPV='1795955982';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1284,7 +1284,54 @@ var FLEET={"JJ":"AB","RL":"B","SL":"B","JH":"B","7R":"B","WH":"B","O6":"A","2Z":
 function pickMk(al,cls){let f=FLEET[al]||'AB';if(al==='LA'&&cls>=5)f='B';if(al==='EK'&&cls===7)f='A';if(al==='SQ'&&cls===7)f='A';if(al==='QF'&&cls===7)f='A';return f.length>1?(Math.random()<.5?'A':'B'):f}
 // variações de pintura/modelo por classe: cada aeronave (f.k) mantém sempre a mesma
 var VARS={"p":[[["n1",208,220],["n2",167,168,"ATR 72-600","ATR"]],[["n3",229,240]],[["n4",292,313]],[["n8",310,308]],[["p5",396,390],["p5_1",391,394]],[["n6",409,403]],[["n7",496,477]]],"b":[[["b1",212,217],["b1_1",200,231]],[["b2",229,265],["b2_1",243,249]],[["n9",282,295]],[["b4",324,355],["b4_1",341,337]],[["n5",384,377],["n11",387,377]],[["n10",460,471]],[["n0",546,553]]]};
-var vOf=f=>{const L=VARS[f.mk==='B'?'b':'p'][f.cls-1];let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;return L[h%L.length]};
+// ── Frota real (2026, aproximada) com os desenhos que já existem ──
+var MCLS={"ATR 72-600":1,"E190":1,"E195-E2":1,"A220-300":1,"737-700":1,"A319":2,"A320":2,"A320neo":2,"737-800":2,"737 MAX 8":2,"737 MAX 9":2,"A321":3,"A321neo":3,"757-200":3,"A330-200":4,"A330-300":4,"767-300ER":4,"787-8":4,"A330-900":5,"A340-300":5,"787-9":5,"787-10":5,"A350-900":6,"A350-1000":6,"777-200ER":6,"777-300ER":6,"A380-800":7,"747-8":7};
+function MSP(m){const P=(c,i)=>VARS.p[c-1][i],B=(c,i)=>VARS.b[c-1][i];
+  if(/^ATR/.test(m))return{s:[P(1,1)],f:"ATR",k:"A"};
+  if(/^E19/.test(m))return{s:[P(1,0)],f:"Embraer",k:"A"};
+  if(/^7/.test(m)){const c=MCLS[m];return{s:c===5?[B(5,0),B(5,1)]:VARS.b[c-1],f:"Boeing",k:"B"}}
+  const c=MCLS[m];if(m==="A340-300")return{s:[P(4,0)],f:"Airbus",k:"A"};
+  return{s:VARS.p[c-1].filter(e=>!e[3]),f:"Airbus",k:"A"}}
+var FLEETR={
+ JJ:["A319","A320","A320neo","A321","A321neo","E195-E2","767-300ER","777-300ER","787-9"],
+ LA:["A320","A320neo","A321","A321neo","787-8","787-9"],
+ G3:["737-700","737-800","737 MAX 8"],
+ AD:["ATR 72-600","E195-E2","A320neo","A330-200","A330-900"],
+ AR:["E190","737-700","737-800","737 MAX 8","A330-200"],
+ TP:["A320neo","A321neo","A330-900"],
+ AF:["A350-900","777-200ER","777-300ER"],
+ KL:["787-9","787-10","777-300ER","A330-200"],
+ BA:["787-9","777-200ER","777-300ER","A350-1000"],
+ LH:["A350-900","747-8","A340-300","A330-300"],
+ IB:["A321neo","A330-200","A330-300","A350-900"],
+ UX:["737-800","787-8","787-9"],
+ AZ:["A321neo","A330-900","A350-900"],
+ LX:["A340-300","A330-300","777-300ER"],
+ TK:["A330-300","787-9","A350-900","777-300ER"],
+ EK:["777-300ER","A380-800"],
+ QR:["787-8","A350-1000","777-300ER"],
+ ET:["787-8","787-9","A350-900","777-300ER"],
+ AT:["737-800","787-8","787-9"],
+ AA:["737-800","787-8","787-9","777-300ER"],
+ UA:["767-300ER","787-9","777-200ER"],
+ DL:["767-300ER","A330-900","A350-900"],
+ AC:["787-9","A330-300","777-300ER"],
+ CM:["737-800","737 MAX 9"],
+ AV:["A320","A320neo","787-8"],
+ H2:["A320neo","A321neo"],
+ JA:["A320","A320neo","A321neo"],
+ AM:["737 MAX 8","787-8","787-9"],
+ OB:["737-700","737-800"],
+ SA:["A320","A330-300","A350-900"],
+ SQ:["787-10","A350-900","777-300ER","A380-800"],
+ QF:["A330-300","787-9","A380-800"],
+ CA:["A330-300","A350-900","777-300ER","747-8"]
+};
+// escolhe o modelo real da rota (fixo por rota): mesma classe se houver, senão a mais próxima
+function realMdl(al,cls,key){const L=FLEETR[al];if(!L)return null;let best=99,c=[];
+  for(const m of L){const d=Math.abs(MCLS[m]-cls)*2+(MCLS[m]>cls?1:0);if(d<best){best=d;c=[m]}else if(d===best)c.push(m)}
+  let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return c[h%c.length]}
+var vOf=f=>{if(f.mdl&&MCLS[f.mdl]){const M=MSP(f.mdl),L=M.s;let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;const e=L[h%L.length];return[e[0],e[1],e[2],f.mdl,M.f]}const L=VARS[f.mk==='B'?'b':'p'][f.cls-1];let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;return L[h%L.length]};
 var spr=f=>{const t=(f.mk==='B'?SPRB:SPR).slice(),v=vOf(f);t[f.cls-1]=[v[1],v[2]];
   // mapa novo: tamanhos guiados pelos aviões pintados (747 ≈ 112,6 e classe 1 ≈ 72,6 de comprimento)
   if(LAY.cmp){const c=f.cls-1,L=t[c][1]*PS(),k=(72.6+(L-64)*.4)/L;t[c]=[t[c][0]*k,t[c][1]*k]}return t};
@@ -1498,13 +1545,13 @@ var runs=(ln,d)=>ln.days==='q3'?((d%3)+3)%3===0:ln.days[dateOf(d).getDay()]==='1
 function pernoite(ln,sched,g){if(!DOMAP.has(ln.ap))return sched+g;const t=((sched%1440)+1440)%1440;if(t<1320&&t>=300)return sched+g;
   let h=0;for(const c of ln.k)h=(h*31+c.charCodeAt(0))%997;const sai=360+(h%7)*15;return sched-t+(t>=1320?1440:0)+sai}
 function mkRot(ln,d){
-  const cls=pick(ln.cls),g=GROUND[cls-1],sched=d*1440+ln.arr;
+  let cls=pick(ln.cls);const mdl=realMdl(ln.al,cls,ln.k);if(mdl)cls=MCLS[mdl];const g=GROUND[cls-1],sched=d*1440+ln.arr;
   let eta=sched+(Math.random()<.18?5+Math.floor(Math.random()*25):0);
   const pi=camp.pend.findIndex(p=>p.k===ln.k&&sched>=p.min);
   if(pi>=0){eta=Math.max(eta,camp.pend[pi].avail);camp.pend.splice(pi,1)}
   const i=flights.length;
   flights.push({i,k:ln.k,al:ln.al,arrNo:ln.al+ln.no,depNo:ln.al+(ln.no+1),ap:ln.ap,cls,sched,eta,ground:g,depSched:ln.dep!=null?(d+1)*1440+ln.dep:pernoite(ln,sched,g),
-    dur:durA(ln.ap),state:"inbound",stand:null,path:null,fuelPlan:D().fuel+5+Math.round(Math.random()*.12*durA(ln.ap)),mk:pickMk(ln.al,cls)});
+    dur:durA(ln.ap),state:"inbound",stand:null,path:null,fuelPlan:D().fuel+5+Math.round(Math.random()*.12*durA(ln.ap)),mk:mdl?MSP(mdl).k:pickMk(ln.al,cls),mdl});
 }
 function genUpTo(dEnd){
   while(camp.gen<dEnd){const d=++camp.gen;
@@ -2376,8 +2423,13 @@ var RCORS=null,RNORM=null,RGAIN=null;
 function radEl(cors){if(cors){if(!RCORS){RCORS=new Audio();RCORS.crossOrigin='anonymous';RCORS.setAttribute('playsinline','');
     try{audioInit();const sn=AC.createMediaElementSource(RCORS);RGAIN=AC.createGain();sn.connect(RGAIN);RGAIN.connect(AC.destination)}catch(e){RCORS._bad=1}}return RCORS._bad?null:RCORS}
   if(!RNORM){RNORM=new Audio();RNORM.setAttribute('playsinline','')}return RNORM}
-function radVol(v){if(!RADIO)return;if(RADIO===RCORS&&RGAIN){RCORS.volume=1;RGAIN.gain.setTargetAtTime(v,AC.currentTime,.05)}else RADIO.volume=v}
-function radioUI(){document.querySelectorAll('.radB').forEach(b=>b.classList.toggle('on',!!(RADIO&&!RADIO.paused&&RST===b.dataset.st)))}
+var IOSR=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function radNote(){const fix=!!(IOSR&&RADIO&&RADIO===RNORM&&!RADIO.paused);
+  for(const id of ['radVol','radVol2']){const r=document.getElementById(id);if(!r)continue;let n=r.parentNode.querySelector('.rp-note');
+    if(!n){n=document.createElement('small');n.className='rp-note';n.style.cssText='display:block;font-size:10px;opacity:.7;margin-top:4px;line-height:1.3';r.parentNode.appendChild(n)}
+    n.textContent=fix?'No iPhone esta rádio não aceita volume pelo jogo: use os botões laterais do aparelho (deslizar até o fim = mudo).':'';n.style.display=fix?'block':'none'}}
+function radVol(v){if(!RADIO)return;if(RADIO===RCORS&&RGAIN){RCORS.muted=false;RCORS.volume=1;RGAIN.gain.setTargetAtTime(v,AC.currentTime,.05)}else{RADIO.volume=v;RADIO.muted=v<.03}}
+function radioUI(){radNote();document.querySelectorAll('.radB').forEach(b=>b.classList.toggle('on',!!(RADIO&&!RADIO.paused&&RST===b.dataset.st)))}
 function radioOff(){for(const A of [RCORS,RNORM])if(A){A.onerror=null;A.onplaying=null;A.onpause=null;A.pause();A.removeAttribute('src');A.load()}}
 function radioToggle(st){st=st||'jazz';if(RADIO&&!RADIO.paused&&RST===st){radioOff();RST=null;try{localStorage.setItem('departure_radio','0')}catch(e){}radioUI();toast('Rádio desligada');return}
   radioOff();RST=st;const S=STATIONS[st],my=st;try{audioInit();if(AC&&AC.state!=='running')AC.resume()}catch(e){}

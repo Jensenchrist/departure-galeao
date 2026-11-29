@@ -52,3 +52,14 @@ Atualizado em 29/11/2026.
 ## Ideias para depois
 - Implementar frotas reais e kits clássicos (aguardando desenhos da prioridade 1).
 - Tempo ligado à operação; combustível como mercado.
+
+
+## Frota real (etapa 1) — nov/2026
+- `FLEETR[al]` = lista de modelos reais (2026, aproximado; LATAM e Aerolíneas conferidos na web). `MCLS[modelo]` = classe 1–7.
+- `realMdl(al,cls,ln.k)` escolhe o modelo da rota (fixo por rota): mesma classe, senão a mais próxima preferindo o menor. `mkRot` ajusta `cls` à classe do modelo e grava `f.mdl`.
+- `MSP(modelo)` mapeia para os desenhos existentes: E-Jets → sprite A220 (n1), ATR → n2, A340 → A330 (n8), 737 MAX → 737-800. `vOf/model/mkName` usam `f.mdl` (fotos Commons batem com o modelo real).
+- Companhias sem `FLEETR` seguem o sistema antigo (`FLEET`/`VARS`).
+- Próximo: kits clássicos quando chegarem os desenhos prioridade 1.
+
+## Rádio no iPhone
+- iOS ignora `audio.volume`. Só há controle real se o stream tiver CORS (caminho Web Audio `RCORS/RGAIN`). No elemento simples (`RNORM`) o slider só muta no zero e `radNote()` mostra aviso para usar os botões do aparelho.
