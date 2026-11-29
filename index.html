@@ -1144,7 +1144,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795985849';
+var APPV='1795986407';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2350,7 +2350,7 @@ function hgDoors(){const W=LAY.W,H=LAY.H;LAY.hgV.forEach((v,i)=>{let el=hgDoorEl
   if(!el){el=document.createElement('i');el.className='hgd';el.innerHTML='<b></b>';$('planes').prepend(el);hgDoorEls[i]=el}
   const f=flights&&flights.find(f=>f.hg===i&&(f.state==='hangar'||f.state==='toHg'||f.state==='fromHg'));
   if(f){const dw=spr(f)[f.cls-1][0]*PS()+14;el._w=dw}
-  const dw=el._w||120,y0=v.dir<0?0:v.door,y1=v.dir<0?v.door:H;
+  const dw=el._w||120,y0=v.dir<0?v.door-11:v.door,y1=v.dir<0?v.door:v.door+11;
   el.style.cssText=`left:${(v.x-dw/2)/W*100}%;width:${dw/W*100}%;top:${y0/H*100}%;height:${(y1-y0)/H*100}%`;
   el.classList.toggle('op',!!f)})}
 
