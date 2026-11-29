@@ -1141,7 +1141,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795984978';
+var APPV='1795985020';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2051,7 +2051,7 @@ function step(){
       const incoming=flights.some(o=>o.state==="arriving"&&(o.g||'A')===(f.g||'A')&&now<o.path.segs[1].t+o.path.segs[1].d);
       if(!incoming){f.path=takeoffPath(f,f.rwy);f.state="takeoff";if(pk('piloto')!=='off'&&!FAST&&Date.now()-(window.__pv||0)>9000){window.__pv=Date.now();loadSnd(pk('piloto'));play(pk('piloto'),{vol:.9})}runwayFree[f.g||'A']=now+2;dirty=true}
     }
-    if(f.state==="takeoff"&&!f.toSnd&&now>=f.path.segs[2].t){f.toSnd=true;jet("takeoff")}
+    if(f.state==="takeoff"&&!f.toSnd&&now>=f.path.segs[f.path.segs.length-2].t){f.toSnd=true;jet("takeoff")}
     if(f.state==="takeoff"&&now>=f.path.end){
       f.state="gone";f.tOff=now;f.path=null;score.departed++;linkNext(f);const late=Math.max(0,Math.round(nz(f.tPush,now)-Math.max(f.depSched,nz(f.tPark,0)+f.ground)));
       if(late<=15){score.onTime++;camp.rep=clamp(camp.rep+1,0,100);addSat(f.al,1)}else{score.lateMin+=late;camp.rep=clamp(camp.rep-(late>40?2:1),0,100);addSat(f.al,late>40?-3:-2)}
