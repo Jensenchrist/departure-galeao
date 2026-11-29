@@ -100,3 +100,4 @@ Atualizado em 29/11/2026.
 - Botão do portão: se o voo está pronto, libera na hora (`depart`) e 1 s depois sobe o cartão; se não está pronto, só abre o cartão.
 - Acordos: campo de busca `#dlQ` (fora da lista, não perde o foco). Busca por código, cidade ou companhia (sem acento); até 40 cartões com o nome da companhia em cima.
 - Fotos: filtro também pelas categorias do Commons (hangar, interior, manutenção, museu, acidente…), bônus para foto em aeroporto/voo; buscas extras "companhia aircraft" e "companhia airport"; cache |4. Paranair com A319/A320.
+- Paranair: frota real CRJ-200/CRJ-900 (provisório com o desenho do Fokker 100 em escala). `mdlFix` também corrige voos ainda não chegados com modelo fora da frota.
