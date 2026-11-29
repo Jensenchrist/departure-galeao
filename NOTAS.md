@@ -83,3 +83,8 @@ Atualizado em 29/11/2026.
 ## Botão de partida nas posições (29/nov)
 - `gateBtns()` (chamado no fim de `drawPlanes`): botão redondo `.gb` com o ícone de decolagem ao lado do nariz de cada posição ocupada (x = s.x + sg·10, y = s.y − 27/30). Cinza (`has`) com avião parado; verde pulsando (`rdy`) quando `isReady(f)`; some (`off`) sem avião. Contra-rotacionado no mapa girado.
 - Toque → `openCardUp(f)`: abre o painel de Partidas no cartão do voo subindo de baixo (`.side.fromB`); o × fecha descendo.
+
+## Kit 3 (29/nov) — 15 desenhos
+- 707-320B, DC-8, A310, MD-80, Concorde, Caravelle, L-188 Electra, Constellation, Fokker 50, DC-6, Convair 340, Tu-134, Tu-154, Il-62, Il-86 (`k_*.png`). Todos os 32 da lista agora existem.
+- Frotas clássicas ampliadas (Varig com Electra/Caravelle/Constellation/707; Pan Am com DC-6/Constellation/707/A310) e novas: Panair, Real, Aeroflot, Cubana, Interflug, Malév, CSA, LOT, CAAC, JAT, Swissair, SAS, Sabena, UTA, Air Inter, BCal, Olympic, Viasa, Mexicana, Austral, LAB, Pluna, Air Afrique, Nigeria Airways, Continental, Western, US Airways, America West, Wardair, Ansett.
+- Concorde ainda sem companhia (AF/BA são atuais): entra quando existir a escolha frota atual × clássica.
