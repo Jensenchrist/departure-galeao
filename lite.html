@@ -48,9 +48,9 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .pl .nl.on .nr,.pl .nl.on .ng{opacity:calc(.55 + .45*var(--nt,.2))}
 .pl .nl .nr{left:var(--lx,3%);top:var(--ly,57%);background:#ff3326;box-shadow:0 0 3px 1.5px rgba(255,40,30,.8),0 0 9px 3px rgba(255,40,30,calc(.25*var(--nt,.2)))}
 .pl .nl .ng{left:var(--rx,97%);top:var(--ry,57%);background:#3dff6e;box-shadow:0 0 3px 1.5px rgba(50,255,110,.8),0 0 9px 3px rgba(50,255,110,calc(.25*var(--nt,.2)))}
-.pl .nl .sl,.pl .nl .sr,.pl .nl .stl{background:#fff;box-shadow:0 0 5px 3px rgba(255,255,255,.95),0 0 14px 6px rgba(220,235,255,.6)}
-.pl .nl .sl{left:var(--lx,4%);top:var(--ly,59%)}.pl .nl .sr{left:var(--rx,96%);top:var(--ry,59%)}.pl .nl .stl{left:50%;top:var(--ty,99%)}
-.pl .nl.st .sl,.pl .nl.st .sr{animation:plStb 1.3s linear infinite}.pl .nl.st .stl{animation:plStb 1.3s linear .15s infinite}
+.pl .nl .zsl,.pl .nl .sr,.pl .nl .stl{background:#fff;box-shadow:0 0 5px 3px rgba(255,255,255,.95),0 0 14px 6px rgba(220,235,255,.6)}
+.pl .nl .zsl{left:var(--lx,4%);top:var(--ly,59%)}.pl .nl .sr{left:var(--rx,96%);top:var(--ry,59%)}.pl .nl .stl{left:50%;top:var(--ty,99%)}
+.pl .nl.st .zsl,.pl .nl.st .sr{animation:plStb 1.3s linear infinite}.pl .nl.st .stl{animation:plStb 1.3s linear .15s infinite}
 @keyframes plStb{0%,5%{opacity:1}6%,12%{opacity:0}13%,17%{opacity:1}18%,100%{opacity:0}}
 .pl .nl .bk{left:50%;top:44%;width:3.6%;background:#ff2a1f;box-shadow:0 0 4px 2px rgba(255,40,30,.9),0 0 12px 5px rgba(255,40,30,.45)}
 .pl .nl.bc .bk{animation:plBk 1.1s ease-in-out infinite}@keyframes plBk{0%,100%{opacity:0}12%,30%{opacity:1}45%{opacity:0}}
@@ -1137,7 +1137,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795954252';
+var APPV='1795954362';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2191,7 +2191,7 @@ function drawPlanes(){
     if(!p||f.state==="gone")continue;
     live.add(f.i);
     let el=planeEls.get(f.i);
-    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div><i class="nl"><b class="nr"></b><b class="ng"></b><b class="sl"></b><b class="sr"></b><b class="stl"></b><b class="bk"></b></i>`;planesEl.appendChild(el);planeEls.set(f.i,el)}
+    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div><i class="nl"><b class="nr"></b><b class="ng"></b><b class="zsl"></b><b class="sr"></b><b class="stl"></b><b class="bk"></b></i>`;planesEl.appendChild(el);planeEls.set(f.i,el)}
     const wpx=spr(f)[f.cls-1][0]*PS();
     el.style.left=(p.x/W*100)+'%';el.style.top=(p.y/H*100)+'%';el.style.width=(wpx/W*100)+'%';
     el.style.zIndex=p.al>0?8:3;
