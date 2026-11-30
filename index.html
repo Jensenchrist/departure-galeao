@@ -1147,7 +1147,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1795996460';
+var APPV='1795996960';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2046,7 +2046,7 @@ function step(){
       else{f.rwy=r;f.path=landingPath(f,r,STANDS[f.stand-1]);f.state="arriving";runwayFree[f.g]=f.path.offRwy+.2;jet("approach");dirty=true}
     }
     if(f.state==="arriving"&&!f.tdSnd&&now>=f.path.segs[1].t){f.tdSnd=true;if(pk('pneu')!=='off'){loadSnd(pk('pneu'));play(pk('pneu'),{vol:.95,rate:.95+Math.random()*.1})}jet("touchdown");jet("brake");smoke(f)}
-    if(f.state==="arriving"&&now>=f.path.end){mxWear(f);if(pk('estaciona')!=='off')play('turbina_desliga',{vol:.6,dur:14});f.state="parked";f.tPark=now;f.path=null;score.landed++;initSvc(f);chargeFine(f);
+    if(f.state==="arriving"&&now>=f.path.end){mxWear(f);if(pk('chegada')!=='off'&&!FAST&&Date.now()-(window.__pc||0)>12000){window.__pc=Date.now();loadSnd('piloto_chegada');setTimeout(()=>play('piloto_chegada',{vol:.85}),1200)}if(pk('estaciona')!=='off')play('turbina_desliga',{vol:.6,dur:14});f.state="parked";f.tPark=now;f.path=null;score.landed++;initSvc(f);chargeFine(f);
       if(f.emerg){camp.rep=clamp(camp.rep+2,0,100);toast(`${f.arrNo} pousou em segurança · emergência resolvida`)}dirty=true}
     if(f.state==="toHg"&&now>=f.path.end){f.state='hangar';f.path=null;f.mnt.s=now;f.hgT=now;dirty=true}
     if(f.state==="fromHg"&&now>=f.path.end){f.state='parked';f.path=null;f.tPark=now;f.hg=null;f.hgWarn=0;initSvc(f);toast(`${f.depNo} de volta ao portão ${sn(f.stand)} · serviços liberados`);dirty=true}
@@ -2517,7 +2517,7 @@ function musicSync(){const a=MUS.el;if(!a)return;const on=soundOn&&MIX.music>0;i
 var SFX={pouso_2:'engine',pouso_3:'engine',frenagem_2:'brake',frenagem_3:'brake',decolagem_2:'engine',decolagem_3:'engine',decolagem_4:'engine',ding_2:'ui',clique_2:'ui',terminal_2:'amb',
   pouso:'engine',frenagem:'brake',decolagem:'engine',patio_turbina:'engine',turbina_desliga:'engine',motor_partida:'engine',passagem:'engine',
   ambiente_patio:'amb',terminal:'amb',tempestade:'amb',trovao_longe:'amb',bagagem:'amb',combustivel:'amb',
-  pneu:'brake',pneu_real:'brake',menu_bing:'ui',portao_chime:'ui',cabine_ambiente:'ui',piloto_decolagem:'ui',cintos_voz:'ui',ding:'ui',mayday:'ui',bipe:'ui',clique:'ui',plaquinha:'flap'};
+  pneu:'brake',pneu_real:'brake',menu_bing:'ui',portao_chime:'ui',cabine_ambiente:'ui',piloto_decolagem:'ui',piloto_chegada:'ui',taxi_pista:'amb',cabine_voo:'amb',cintos_voz:'ui',ding:'ui',mayday:'ui',bipe:'ui',clique:'ui',plaquinha:'flap'};
 var SB={},LOOPS={};
 function loadSnd(k){if(SB[k]||!SFX[k]||loadSnd[k])return;loadSnd[k]=1;fetch(`sons/${k}.mp3?v=${typeof APPV!=='undefined'?APPV:1}`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>{const r=AC.decodeAudioData(b,ok,no);if(r&&r.then)r.then(ok,no)})).then(buf=>{SB[k]=buf;if(k===pk('ambiente'))ambStart()}).catch(()=>{loadSnd[k]=0})}
 function loadSounds(){const need=new Set(['bipe']);SLOTS.forEach(x=>need.add(PICK[x.k]));need.forEach(loadSnd)}
@@ -2563,6 +2563,9 @@ function play(k,o={}){
   if(o.dur){g.gain.setValueAtTime(vv,t+Math.max(0,o.dur-1.2));g.gain.linearRampToValueAtTime(0,t+o.dur)}
   src.connect(g).connect(BUS[SFX[k]]);src.start(t,o.off||0,o.dur);return true;
 }
+// som de táxi: liga enquanto algum avião anda no pátio (fora da pista e fora do pushback)
+var taxiOn=false;setInterval(()=>{if(!AC||FAST)return;const want=pk('taxi')!=='off'&&soundOn&&started&&speed>0&&flights.some(f=>{if(!['departing','arriving','moving','toHg','fromHg'].includes(f.state))return false;if(f.state==='departing'&&f.path&&now<(f.path.pbEnd||0))return false;const q=pose(f);return q&&Math.abs(q.x-gid(f.g).rx)>45});
+  if(want&&!SB.taxi_pista){loadSnd('taxi_pista');return}if(want!==taxiOn){taxiOn=want;loop('taxi_pista',want,.55)}},700);
 function loop(k,on,vol=1){
   if(FAST||!AC||!SB[k])return;
   if(on&&!LOOPS[k]){const src=AC.createBufferSource();src.buffer=SB[k];src.loop=true;const g=AC.createGain();g.gain.value=0;
@@ -2581,6 +2584,9 @@ var SLOTS=[
   {k:'ambiente',n:'Ambiente de fundo',o:[['ambiente_patio','Pátio com turbinas'],['terminal','Saguão movimentado'],['terminal_2','Saguão grande, murmúrio'],['off','Desligado']]},
   {k:'aviso',n:'Aviso (voo pronto)',o:[['ding','Ding dong'],['ding_2','Carrilhão suave'],['off','Desligado']]},
   {k:'cabine',n:'Botões da cabine',o:[['ding','Ding dong (voo pronto)'],['ding_2','Carrilhão suave'],['cinto','Sino sintetizado'],['off','Desligado']]},
+  {k:'chegada',n:'Piloto ao parar no portão',o:[['piloto_chegada','Aviso do piloto'],['off','Desligado']]},
+  {k:'taxi',n:'Avião taxiando no pátio',o:[['taxi_pista','Pista com avião'],['off','Desligado']]},
+  {k:'mapa',n:'Mapa de voos (cabine em voo)',o:[['cabine_voo','Cabine em voo, calma'],['off','Desligado']]},
   {k:'piloto',n:'Piloto no rádio (decolagem)',o:[['piloto_decolagem','Autorizado para decolagem'],['off','Desligado']]},
   {k:'portao',n:'Escolha de portão',o:[['cabine_ambiente','Cabine por dentro'],['portao_chime','Chime de comissária'],['off','Desligado']]},
   {k:'clique',n:'Clique dos botões',o:[['menu_bing','Bing (menus)'],['clique','Clique digital'],['clique_2','Clique macio'],['off','Desligado']]},
@@ -2954,11 +2960,11 @@ function drawFMPanel(){
     <div class="trk"><i class="ln"></i><i class="dn" id="trkDone"></i><span class="ep l">${o.from}</span><span class="ep r">${o.to}</span><svg id="trkPl" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>`;
 }
 function openMap(f){lastClk='';
-  audioInit();ensureWorld();mapOpen=true;fmap.hidden=false;
+  audioInit();if(pk('mapa')!=='off'){loadSnd('cabine_voo');setTimeout(()=>mapOpen&&loop('cabine_voo',true,.7),SB.cabine_voo?0:900)}ensureWorld();mapOpen=true;fmap.hidden=false;
   fmMob();fmDet(false);if(f)mapSelId=f.i;baseKey="";drawFMPanel();
   if(mobile())side.classList.remove('open'),setTabs();
 }
-function closeMap(){mapOpen=false;fmap.hidden=true;fmDet(false)}
+function closeMap(){loop('cabine_voo',false);mapOpen=false;fmap.hidden=true;fmDet(false)}
 function fmMob(){fmap.classList.toggle('mob',mobile())}
 function fmDet(on){fmap.classList.toggle('det',!!on);baseKey="";}
 $('fmBack').addEventListener('click',()=>fmDet(false));
