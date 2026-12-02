@@ -106,3 +106,4 @@ Atualizado em 29/11/2026.
 - Sons novos (freesound/Pixabay, mono 96k): `piloto_chegada` (toca 1,2 s depois de estacionar, no máx. a cada 12 s), `taxi_pista` (loop enquanto algum avião anda no pátio fora da pista e do pushback), `cabine_voo` (loop enquanto o Mapa de voos está aberto). Cada um tem linha no mixer: "Piloto ao parar no portão", "Avião taxiando no pátio", "Mapa de voos".
 - Foto própria: o input de arquivo agora fica no DOM (iOS não dispara `change` em input solto) e a troca é aplicada na hora (`phSwap`).
 - Fotos: além do Wikimedia Commons, busca no Openverse (Flickr e outros acervos de licença livre, `api.openverse.org`), junta e ordena por pontuação; até 8 opções no ↻; crédito mostra a fonte. Cache |5.
+- Novas cidades (CITY/DUR/APT, duração estimada pela distância): BER, HAM, DUS, STR, EDI, ORD, BOS, DTW, SLC, PHL. 33 rotas novas em XINT para Lufthansa, KLM, British, American e Delta (país de origem + mundo).
