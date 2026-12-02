@@ -61,12 +61,12 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .dkl u{position:absolute;left:0;top:0;width:calc(var(--mk,1)*2.6px);height:calc(var(--mk,1)*2.6px);border-radius:50%;transform:translate(-50%,-50%);margin-top:calc(var(--mk,1)*-4.4px)}
 .dkl u+u{margin-top:calc(var(--mk,1)*4.4px)}
 .dkl.h u{margin-top:0;margin-left:calc(var(--mk,1)*-4.6px)}.dkl.h u+u{margin-left:calc(var(--mk,1)*4.6px)}
-.dkl.go u{animation:dkL 1s steps(1) infinite}.dkl.go u+u{animation-delay:.5s}
-.dkl.on u{background:#ffa02a;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.9px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*7px) calc(var(--mk,1)*2.4px) rgba(255,140,20,calc(.3 + .5*var(--nt,0)))}
+.dkl.dgo u{animation:dkL 1s steps(1) infinite}.dkl.dgo u+u{animation-delay:.5s}
+.dkl.don u{background:#ffa02a;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.9px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*7px) calc(var(--mk,1)*2.4px) rgba(255,140,20,calc(.3 + .5*var(--nt,0)))}
 @keyframes dkL{0%{background:#ffa02a;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.9px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*7px) calc(var(--mk,1)*2.4px) rgba(255,140,20,calc(.3 + .5*var(--nt,0)))}50%{background:transparent;box-shadow:none}}
 .dkb u{display:block;width:calc(var(--mk,1)*2.2px);height:calc(var(--mk,1)*2.2px);border-radius:50%;background:#5a3510;box-shadow:inset 0 0 calc(var(--mk,1)*.5px) rgba(0,0,0,.7)}
-.dkb.go u{animation:dkW 1s steps(1) infinite}.dkb.go u+u{animation-delay:.5s}
-.dkb.on u{background:#ff9a1f;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.8px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*6px) calc(var(--mk,1)*2px) rgba(255,140,20,calc(.25 + .5*var(--nt,0)))}
+.dkb.dgo u{animation:dkW 1s steps(1) infinite}.dkb.dgo u+u{animation-delay:.5s}
+.dkb.don u{background:#ff9a1f;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.8px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*6px) calc(var(--mk,1)*2px) rgba(255,140,20,calc(.25 + .5*var(--nt,0)))}
 @keyframes dkW{0%{background:#ff9a1f;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.8px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*6px) calc(var(--mk,1)*2px) rgba(255,140,20,calc(.25 + .5*var(--nt,0)))}50%{background:#5a3510;box-shadow:none}}
 .pl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}
 .pl img{display:block;width:100%;transform-origin:50% 50%;position:relative;z-index:1}.pl .nl{z-index:2}.pl .tag{z-index:3}
@@ -1176,7 +1176,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796246403';
+var APPV='1796246811';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2466,7 +2466,7 @@ function dockBar(s,f){const B=LAY.land?dkbOf(s):null;let el=dbEls.get(s.n);if(!e
     if(B){el.innerHTML='<u></u><u></u>';el.style.left=(B[0]/W*100)+'%';el.style.top=(B[1]/H*100)+'%'}
     else{el.innerHTML='<u></u><u></u>';const sg=sgOf(s);el.style.left=((s.x+sg*(s.remote?14:26))/W*100)+'%';el.style.top=(s.y/H*100)+'%';el.style.width=(14/W*100)+'%'}}
   // luzes pintadas no mapa: piscam enquanto o avião vem para a posição e ficam acesas alguns minutos quando ele para
-  const g=flights&&flights.find(x=>x.stand===s.n&&['arriving','moving','fromHg'].includes(x.state)),pk=f&&f.state==='parked'&&now-(f.tPark||f.eta||0)<4,c=(B?'dkl'+(B[2]?' h':''):'dkb'+(ROTM?' rot':''))+(g?' go':pk?' on':'');
+  const g=flights&&flights.find(x=>x.stand===s.n&&['arriving','moving','fromHg'].includes(x.state)),pk=f&&f.state==='parked'&&now-(f.tPark||f.eta||0)<4,c=(B?'dkl'+(B[2]?' h':''):'dkb'+(ROTM?' rot':''))+(g?' dgo':pk?' don':'');
   if(el._c!==c){el._c=c;el.className=c}}
 function gateBtns(){if(!STANDS)return;for(const s of STANDS){let el=gbEls.get(s.n);
   if(!el){el=document.createElement('button');el.className='gb';el.type='button';el.setAttribute('aria-label','Partida '+sn(s.n));el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.dep}</svg>`;
