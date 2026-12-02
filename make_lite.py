@@ -2,7 +2,7 @@
 import re,sys
 from PIL import Image
 D='/home/claude/site2/'
-s=open(D+'index.html').read().replace('?v=20261202a','')
+s=open(D+'index.html').read().replace('?v=20261202b','')
 def R(a,b,n=1):
     global s
     assert s.count(a)>=1,(a[:60]); s=s.replace(a,b)
@@ -36,6 +36,6 @@ R("</style>","""/* LITE */
 .lite-tag{position:fixed;left:8px;bottom:6px;z-index:5;font:700 10px sans-serif;color:#FDE934;background:#000;padding:2px 6px;border-radius:4px;opacity:.7;pointer-events:none}
 </style>""")
 R("<div class=\"app\">","<div class=\"lite-tag\">LITE</div>\n<div class=\"app\">")
-s=re.sub(r"url\(((?:lite_)?map[^)?]*\.jpg)\)",r"url(\1?v=20261202a)",s)
+s=re.sub(r"url\(((?:lite_)?map[^)?]*\.jpg)\)",r"url(\1?v=20261202b)",s)
 open(D+'lite.html','w').write(s)
 print('ok')
