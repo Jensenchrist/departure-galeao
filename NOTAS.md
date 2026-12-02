@@ -113,3 +113,5 @@ Atualizado em 29/11/2026.
 - Escala curta: solo = 65% do normal (45–80 min), serviços proporcionais. Saída = chegada + solo.
 - `f.to`/`f.durD`; helpers `dA(f)` (destino da partida) e `durD(f)`; painéis, cartão, LED, mapa de voos, combustível e receita usam o destino real. Cartão mostra "Voo com escala no Rio".
 - Rotas: KLM AMS–EZE/SCL/LIM, Lufthansa FRA–EZE, British LHR–EZE/SCL, Air France CDG–EZE, Iberia MAD–EZE, TAP LIS–EZE, ITA FCO–EZE, Delta ATL–EZE, American MIA–MVD. Saíram as rotas soltas KLM EZE/SCL/LIM/PTY, Lufthansa EZE, British EZE/SCL.
+- Placas de terminal desenhadas no jogo (`TSIGNS`, `.tsg`): bloco preto "T1" + faixa amarela "TERMINAL 1 ↓"; de noite acendem (usa `--nt`). Hoje nas duas entradas do pátio (x 362, y 168 e 1066). T2 ("T2 · TERMINAL 2") entra quando o terminal 2 estiver no mapa.
+- Barra de estacionamento (`dockBar`, `.dkb`): 2 luzes laranja na frente de cada posição (26 px à frente do nariz, 14 nas remotas). Pisca alternado quando um avião vem para a posição, fica acesa fixa por 4 min ao parar, apagada no resto.
