@@ -2,23 +2,23 @@
 import re,sys
 from PIL import Image
 D='/home/claude/site2/'
-s=open(D+'index.html').read()
+s=open(D+'index.html').read().replace('?v=20261202a','')
 def R(a,b,n=1):
     global s
     assert s.count(a)>=1,(a[:60]); s=s.replace(a,b)
 # imagens menores (60%) e sem "fim de tarde" separado
-for src,dst in [('map.jpg','lite_map.jpg'),('map_noite.jpg','lite_map_noite.jpg'),('maph_dia.jpg','lite_maph.jpg'),('maph_noite.jpg','lite_maph_noite.jpg'),('map2_dia.jpg','lite_map2.jpg'),('map2_noite.jpg','lite_map2_noite.jpg')]:
+for src,dst in [('map.jpg','lite_map.jpg'),('map_noite.jpg','lite_map_noite.jpg'),('maph_dia.jpg','lite_maph.jpg'),('maph_noite.jpg','lite_maph_noite.jpg'),('map2_dia.jpg','lite_map2.jpg'),('map2_noite.jpg','lite_map2_noite.jpg'),('map3_dia.jpg','lite_map3.jpg'),('map3_noite.jpg','lite_map3_noite.jpg')]:
     im=Image.open(D+src).convert('RGB');im.resize((round(im.width*.6),round(im.height*.6)),Image.LANCZOS).save(D+dst,quality=72)
 R("url(map.jpg)","url(lite_map.jpg)");R("url(maph_dia.jpg)","url(lite_maph.jpg)")
 R("url(maph_tarde.jpg)","url(lite_maph.jpg)");R("url(maph_noite.jpg)","url(lite_maph_noite.jpg)")
 R("url(map_tarde.jpg)","url(lite_map.jpg)");R("url(map_noite.jpg)","url(lite_map_noite.jpg)")
-R("url(map2_dia.jpg)","url(lite_map2.jpg)");R("url(map2_tarde.jpg)","url(lite_map2.jpg)");R("url(map2_noite.jpg)","url(lite_map2_noite.jpg)")
+R("url(map2_dia.jpg)","url(lite_map2.jpg)");R("url(map3_dia.jpg)","url(lite_map3.jpg)");R("url(map3_tarde.jpg)","url(lite_map3.jpg)");R("url(map3_noite.jpg)","url(lite_map3_noite.jpg)");R("url(map2_tarde.jpg)","url(lite_map2.jpg)");R("url(map2_noite.jpg)","url(lite_map2_noite.jpg)")
 R("<title>Departure · Galeão</title>","<title>Departure Lite · Galeão</title>")
 R('<span class="apt">GIG · Galeão</span></h1>','<span class="apt">LITE · GIG · Galeão</span></h1>')
 # sem sombras/filtros pesados nos aviões
-R("el.style.filter=`drop-shadow(${-4-34*p.al}px ${5+46*p.al}px ${3+9*p.al}px rgba(0,0,0,${.45-.25*p.al})) brightness(${PB})`;","")
+R("{const k=Math.max(.7,Math.min(1.5,wpx/90));el.style.filter=`drop-shadow(${(-3.5-46*p.al)*k}px ${(4.5+58*p.al)*k}px ${(1.6+9*p.al)*k}px rgba(0,0,0,${.62-.3*p.al})) drop-shadow(0 1px 1.5px rgba(0,0,0,${.4*(1-p.al)})) ${MOODF}`}","el.style.filter=MOODF;")
 # desenha aviões a ~30 fps
-R("  drawPlanes();\n","  if((liteF=(liteF+1)%2)===0)drawPlanes();\n")
+R("  drawPlanes();drawVeh();hrStep();edgeDot();\n","  if((liteF=(liteF+1)%2)===0){drawPlanes();drawVeh();edgeDot()}\n")
 R("var PICK={};","var liteF=0;var PICK={};")
 # mapa de voos sem retina
 R("dpr=Math.min(2,window.devicePixelRatio||1)","dpr=1")
@@ -36,5 +36,6 @@ R("</style>","""/* LITE */
 .lite-tag{position:fixed;left:8px;bottom:6px;z-index:5;font:700 10px sans-serif;color:#FDE934;background:#000;padding:2px 6px;border-radius:4px;opacity:.7;pointer-events:none}
 </style>""")
 R("<div class=\"app\">","<div class=\"lite-tag\">LITE</div>\n<div class=\"app\">")
+s=re.sub(r"url\(((?:lite_)?map[^)?]*\.jpg)\)",r"url(\1?v=20261202a)",s)
 open(D+'lite.html','w').write(s)
 print('ok')

@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .zreset[hidden]{display:none}
 .flrB{position:absolute;left:10px;top:calc(var(--barh,0px) + 10px);z-index:12;width:40px;height:40px;border-radius:12px;background:var(--k);border:1.5px solid var(--y);color:var(--y);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}.flrB[hidden]{display:none}.flrB svg{width:24px;height:24px;fill:currentColor}.flrB .in,.flrB.all svg:first-child{display:none}.flrB.all .in{display:block}
 .zhint{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-weight:700;z-index:12;background:rgba(0,0,0,.7);color:var(--g);font-size:11px;border-radius:12px;padding:4px 10px;pointer-events:none;transition:opacity .6s}
-.map{position:absolute;left:0;top:0;transform-origin:0 0;background:url(map.jpg?v=20261128a) center/100% 100% no-repeat;overflow:hidden;will-change:transform}
+.map{position:absolute;left:0;top:0;transform-origin:0 0;background:url(map.jpg?v=20261202a) center/100% 100% no-repeat;overflow:hidden;will-change:transform}
 
 /* aviões */
 .hgd{position:absolute;z-index:2;pointer-events:none;display:block}.hgd b{position:absolute;inset:0;background:linear-gradient(var(--gd,180deg),#000 55%,#0b0b0d);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);transform:scaleX(0);transition:transform 1.1s ease-in-out}.hgd.op b{transform:scaleX(1)}
@@ -57,6 +57,13 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .tsg-d i{font-style:normal;font-size:1.15em}
 .dkb{position:absolute;z-index:4;pointer-events:none;display:flex;justify-content:space-around;align-items:center;transform:translate(-50%,-50%) rotate(90deg);height:calc(var(--mk,1)*3.4px);background:linear-gradient(#2b2d31,#16171a);border:calc(var(--mk,1)*.4px) solid #4a4d52;border-radius:calc(var(--mk,1)*1px);box-shadow:0 calc(var(--mk,1)*.6px) calc(var(--mk,1)*1.2px) rgba(0,0,0,.6)}
 .dkb.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.dkl{position:absolute;z-index:4;pointer-events:none;width:0;height:0}
+.dkl u{position:absolute;left:0;top:0;width:calc(var(--mk,1)*2.6px);height:calc(var(--mk,1)*2.6px);border-radius:50%;transform:translate(-50%,-50%);margin-top:calc(var(--mk,1)*-4.4px)}
+.dkl u+u{margin-top:calc(var(--mk,1)*4.4px)}
+.dkl.h u{margin-top:0;margin-left:calc(var(--mk,1)*-4.6px)}.dkl.h u+u{margin-left:calc(var(--mk,1)*4.6px)}
+.dkl.go u{animation:dkL 1s steps(1) infinite}.dkl.go u+u{animation-delay:.5s}
+.dkl.on u{background:#ffa02a;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.9px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*7px) calc(var(--mk,1)*2.4px) rgba(255,140,20,calc(.3 + .5*var(--nt,0)))}
+@keyframes dkL{0%{background:#ffa02a;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.9px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*7px) calc(var(--mk,1)*2.4px) rgba(255,140,20,calc(.3 + .5*var(--nt,0)))}50%{background:transparent;box-shadow:none}}
 .dkb u{display:block;width:calc(var(--mk,1)*2.2px);height:calc(var(--mk,1)*2.2px);border-radius:50%;background:#5a3510;box-shadow:inset 0 0 calc(var(--mk,1)*.5px) rgba(0,0,0,.7)}
 .dkb.go u{animation:dkW 1s steps(1) infinite}.dkb.go u+u{animation-delay:.5s}
 .dkb.on u{background:#ff9a1f;box-shadow:0 0 calc(var(--mk,1)*2px) calc(var(--mk,1)*.8px) rgba(255,150,30,.95),0 0 calc(var(--mk,1)*6px) calc(var(--mk,1)*2px) rgba(255,140,20,calc(.25 + .5*var(--nt,0)))}
@@ -118,6 +125,7 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .lt.w{background:#fff;box-shadow:0 0 8px 3px #fff;opacity:0;animation:rabbit 1.2s infinite}
 .lt.reil{width:calc(var(--mk,1)*10px);height:calc(var(--mk,1)*10px);background:#fff;box-shadow:0 0 10px 4px #fff;opacity:0;animation:strobe 1s infinite}
 @keyframes rabbit{0%,12%{opacity:1}20%,100%{opacity:0}}
+.lt.w2{background:#fff;box-shadow:0 0 8px 3px #fff,0 0 18px 6px rgba(255,255,255,.35);opacity:0}.ap2.on .lt.w2{animation:rabbit 1.2s infinite}
 @keyframes strobe{0%,8%{opacity:1}14%,100%{opacity:0}}
 .rwy{position:absolute;transform:translate(-50%,-50%);z-index:3;font-weight:800;font-size:max(9px,min(1.2vh,13px));padding:2px 5px;border-radius:3px;white-space:nowrap;text-align:center;line-height:1.1}
 .rwy.on{background:#0d3d1c;color:#5dff8f;border:1px solid #5dff8f}
@@ -237,23 +245,23 @@ body.rot .map{background:none}
 body.rot .sky{display:none}
 body.rot .sign,body.rot .rwy{transform:translate(-50%,-50%) rotate(90deg)}
 body.land .mobileBar{top:50%;transform:translateY(-50%)}
-#bgH{position:absolute;left:0;top:0;transform-origin:0 0;background:url(maph_dia.jpg?v=20261128a) center/100% 100% no-repeat;display:none;pointer-events:none}
+#bgH{position:absolute;left:0;top:0;transform-origin:0 0;background:url(maph_dia.jpg?v=20261202a) center/100% 100% no-repeat;display:none;pointer-events:none}
 #bgH i{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:center/100% 100% no-repeat}
-#skyTh{background-image:url(maph_tarde.jpg?v=20261128a)!important}#skyNh{background-image:url(maph_noite.jpg?v=20261128a)!important}
+#skyTh{background-image:url(maph_tarde.jpg?v=20261202a)!important}#skyNh{background-image:url(maph_noite.jpg?v=20261202a)!important}
 body.rot #bgH{display:block}
-body.l2 #bgH{background-image:url(maph2_dia.jpg?v=20261128a)}body.l2 #skyTh{background-image:url(maph2_tarde.jpg?v=20261128a)!important}body.l2 #skyNh{background-image:url(maph2_noite.jpg?v=20261128a)!important}
-body.l3 #bgH{background-image:url(maph3_dia.jpg?v=20261128a)}body.l3 #skyTh{background-image:url(maph3_tarde.jpg?v=20261128a)!important}body.l3 #skyNh{background-image:url(maph3_noite.jpg?v=20261128a)!important}
-body.rot.l2 .stage::before{background-image:url(maph2_dia.jpg?v=20261128a)}body.rot.l3 .stage::before{background-image:url(maph3_dia.jpg?v=20261128a)}
+body.l2 #bgH{background-image:url(maph2_dia.jpg?v=20261202a)}body.l2 #skyTh{background-image:url(maph2_tarde.jpg?v=20261202a)!important}body.l2 #skyNh{background-image:url(maph2_noite.jpg?v=20261202a)!important}
+body.l3 #bgH{background-image:url(maph3_dia.jpg?v=20261202a)}body.l3 #skyTh{background-image:url(maph3_tarde.jpg?v=20261202a)!important}body.l3 #skyNh{background-image:url(maph3_noite.jpg?v=20261202a)!important}
+body.rot.l2 .stage::before{background-image:url(maph2_dia.jpg?v=20261202a)}body.rot.l3 .stage::before{background-image:url(maph3_dia.jpg?v=20261202a)}
 body.land .rail{top:84px}
 
 @media(max-height:520px){body.land .mobileBar{gap:4px}body.land .mobileBar .tab,body.land .mobileBar .mb{width:40px;height:40px;border-radius:9px}body.land .mobileBar .tab .ico,body.land .mobileBar .mb .ico{width:24px;height:24px}body.land .mobileBar .mb.clockb .clock{font-size:11px}body.land .mobileBar .mb.clockb small{display:none}body.land .rail{top:70px}}
 
 .sky{position:absolute;top:0;right:0;bottom:0;left:0;background:center/100% 100% no-repeat;opacity:0;pointer-events:none}
-#skyT{background-image:url(map_tarde.jpg?v=20261128a)}#skyF{background-image:url(map_fechado.jpg?v=20261128a);transition:opacity 2.5s}#skyFh{background-image:url(maph_fechado.jpg?v=20261128a)!important;transition:opacity 2.5s}body.l2 #skyF{background-image:url(map2_fechado.jpg?v=20261128a)}body.l3 #skyF{background-image:url(map3_fechado.jpg?v=20261128a)}body.l2 #skyFh{background-image:url(maph2_fechado.jpg?v=20261128a)!important}body.l3 #skyFh{background-image:url(maph3_fechado.jpg?v=20261128a)!important}body.closed #lights{opacity:0;transition:opacity 2s}#skyN{background-image:url(map_noite.jpg?v=20261128a)}
-body.l2 .map{background-image:url(map2_dia.jpg?v=20261128a)}body.l2 #skyT{background-image:url(map2_tarde.jpg?v=20261128a)}body.l2 #skyN{background-image:url(map2_noite.jpg?v=20261128a)}
-body.l2 .stage::before{background-image:url(map2_dia.jpg?v=20261128a)}
-body.l3 .map{background-image:url(map3_dia.jpg?v=20261128a)}body.l3 #skyT{background-image:url(map3_tarde.jpg?v=20261128a)}body.l3 #skyN{background-image:url(map3_noite.jpg?v=20261128a)}
-body.l3 .stage::before{background-image:url(map3_dia.jpg?v=20261128a)}body.l3 #glow{display:none}
+#skyT{background-image:url(map_tarde.jpg?v=20261202a)}#skyF{background-image:url(map_fechado.jpg?v=20261202a);transition:opacity 2.5s}#skyFh{background-image:url(maph_fechado.jpg?v=20261202a)!important;transition:opacity 2.5s}body.l2 #skyF{background-image:url(map2_fechado.jpg?v=20261202a)}body.l3 #skyF{background-image:url(map3_fechado.jpg?v=20261202a)}body.l2 #skyFh{background-image:url(maph2_fechado.jpg?v=20261202a)!important}body.l3 #skyFh{background-image:url(maph3_fechado.jpg?v=20261202a)!important}body.closed #lights{opacity:0;transition:opacity 2s}#skyN{background-image:url(map_noite.jpg?v=20261202a)}
+body.l2 .map{background-image:url(map2_dia.jpg?v=20261202a)}body.l2 #skyT{background-image:url(map2_tarde.jpg?v=20261202a)}body.l2 #skyN{background-image:url(map2_noite.jpg?v=20261202a)}
+body.l2 .stage::before{background-image:url(map2_dia.jpg?v=20261202a)}
+body.l3 .map{background-image:url(map3_dia.jpg?v=20261202a)}body.l3 #skyT{background-image:url(map3_tarde.jpg?v=20261202a)}body.l3 #skyN{background-image:url(map3_noite.jpg?v=20261202a)}
+body.l3 .stage::before{background-image:url(map3_dia.jpg?v=20261202a)}body.l3 #glow{display:none}
 .dl.apt .dl-r{font-size:13px;color:#bbb}.dl-go{margin-top:8px}
 #glow{position:absolute;top:0;right:0;bottom:0;left:0;background:url(glow1.png) center/100% 100% no-repeat;opacity:var(--nt,.2);pointer-events:none;mix-blend-mode:screen;z-index:1}
 body.l2 #glow{background-image:url(glow2.png)}#glow{display:none!important}body.rot #glow{display:none}
@@ -577,8 +585,8 @@ body.neo .aq-t:empty{background:#1d1e21;box-shadow:inset 3px 3px 6px rgba(0,0,0,
   .toast{position:fixed;top:auto;bottom:18px;max-width:calc(100% - 150px);left:calc(50% - 30px)}
 }
 @media(prefers-reduced-motion:reduce){.sign.ok .plate{animation:none!important}}
-.stage::before{content:"";position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background:url(map.jpg?v=20261128a) center/cover no-repeat;filter:blur(22px) brightness(.75)}
-body.rot .stage::before{background-image:url(maph_dia.jpg?v=20261128a)}
+.stage::before{content:"";position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background:url(map.jpg?v=20261202a) center/cover no-repeat;filter:blur(22px) brightness(.75)}
+body.rot .stage::before{background-image:url(maph_dia.jpg?v=20261202a)}
 /* capa: compatível com Safari antigo (sem gap em flex, altura explícita) */
 .cover{height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
 .signs>*+*{margin-top:8px}.sgn>*+*{margin-left:12px}.cv-act>*+*{margin-top:8px}
@@ -1159,7 +1167,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796241661';
+var APPV='1796245458';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1280,10 +1288,14 @@ var TH={"10":60,"28":1590};
 // layouts: 1 = Galeão original (1 pista), 2 = expansão (2 pistas, Terminal 1 e 2)
 var CN2=[224,584,1197,1595,1920];
 var LAYS={
- 1:{id:1,W:703,H:1267,ps:1.35,land:1,cmp:1,pick:1,nosign:1,lts:4,endOnly:1,hg:[0,1],hgV:[{x:329,door:26,dir:-1},{x:329,door:1210,dir:1}],G:[{lp:{"edge":[[675.5,82],[675.5,115],[675.5,146.2],[675.5,176.5],[675.5,205.9],[675.5,236.1],[675.5,266],[675.5,296.8],[675.5,326.5],[675.5,358.5],[675.5,394.6],[675.5,429],[675.5,464.2],[675.5,498.2],[675.5,532.5],[675.5,568.8],[675.5,603.4],[675.5,637.2],[675.5,673],[675.5,707.6],[675.5,742],[675.5,776.2],[675.5,811.1],[675.5,846.5],[675.5,881.1],[675.5,915.4],[675.5,937.1],[675.5,968.9],[675.5,998.4],[675.5,1028.9],[675.5,1058.1],[675.5,1088.2],[675.5,1119.2],[675.5,1150],[580,82],[580,146.2],[580,176.5],[580,205.9],[580,236.1],[580,266],[580,296.8],[580,326.5],[580,358.5],[580,394.6],[580,429],[580,464.2],[580,498.2],[580,532.5],[580,568.8],[580,603.4],[580,637.2],[580,673],[580,707.6],[580,742],[580,776.2],[580,811.1],[580,846.5],[580,881.1],[580,915.4],[580,937.1],[580,968.9],[580,998.4],[580,1028.9],[580,1058.1],[580,1088.2],[580,1150]],"th":{"10":[176.5,[666.1,651.8,636.4,618.5,604,589.5]],"28":[1058.1,[665.1,651,636.2,618.5,602.8,589.4]]},"ap":{"10":[[56.4,[649.5,636.5,623.5,610.4,597.2]]],"28":[[1189.6,[653.2,640.2,627.1,614.1,601]]]},"obs":[[629.1,23.8],[626.9,1224.9]],"blue":[[563,96.1],[537.1,96.1],[512.2,96.1],[486.2,96.1],[563,135.4],[537.1,135.4],[512.2,135.4],[486.2,135.4],[563,1100.2],[537.1,1100.2],[512.2,1100.2],[486.2,1100.2],[563,1139.2],[537.1,1139.2],[512.2,1139.2],[486.2,1139.2]]},id:'A',rx:629,twy:329,lane:329,sg:-1,conn:[116,1119],entry:null,th:{"10":176.5,"28":1058},nm:{"10":"28","28":"10"},lt:[590,17,6],reil:[575,684],lbx:690,ap:{"10":[56],"28":[1190]},edge:[580,675.5]}],
+ 1:{id:1,W:703,H:1765,ps:1.35,land:1,cmp:1,pick:1,nosign:1,lts:4,endOnly:1,hg:[0],hgV:[{x:329,door:26,dir:-1}],G:[{lp:{"edge":[[675.5,82],[675.5,115],[675.5,146.2],[675.5,176.5],[675.5,205.9],[675.5,236.1],[675.5,266],[675.5,296.8],[675.5,326.5],[675.5,358.5],[675.5,394.6],[675.5,429],[675.5,464.2],[675.5,498.2],[675.5,532.5],[675.5,568.8],[675.5,603.4],[675.5,637.2],[675.5,673],[675.5,707.6],[675.5,742],[675.5,776.2],[675.5,811.1],[675.5,846.5],[675.5,881.1],[675.5,915.4],[675.5,937.1],[675.5,968.9],[675.5,998.4],[675.5,1028.9],[675.5,1058.1],[675.5,1088.2],[675.5,1119.2],[675.5,1150],[580,82],[580,146.2],[580,176.5],[580,205.9],[580,236.1],[580,266],[580,296.8],[580,326.5],[580,358.5],[580,394.6],[580,429],[580,464.2],[580,498.2],[580,532.5],[580,568.8],[580,603.4],[580,637.2],[580,673],[580,707.6],[580,742],[580,776.2],[580,811.1],[580,846.5],[580,881.1],[580,915.4],[580,937.1],[580,968.9],[580,998.4],[580,1028.9],[580,1058.1],[580,1088.2],[580,1150]],"th":{"10":[176.5,[666.1,651.8,636.4,618.5,604,589.5]],"28":[1058.1,[665.1,651,636.2,618.5,602.8,589.4]]},"ap":{"10":[[56.4,[649.5,636.5,623.5,610.4,597.2]]],"28":[[1189.6,[653.2,640.2,627.1,614.1,601]]]},"ap2":{"28":[[627.6,1298.4],[627.6,1358.7],[627.6,1419.0],[627.6,1480.0],[627.6,1540.3],[627.6,1601.3],[627.6,1662.3],[627.6,1723.3]]},"obs":[[629.1,23.8],[626.9,1224.9]],"blue":[[563,96.1],[537.1,96.1],[512.2,96.1],[486.2,96.1],[563,135.4],[537.1,135.4],[512.2,135.4],[486.2,135.4],[563,1100.2],[537.1,1100.2],[512.2,1100.2],[486.2,1100.2],[563,1139.2],[537.1,1139.2],[512.2,1139.2],[486.2,1139.2]]},id:'A',rx:629,twy:329,lane:329,sg:-1,conn:[116,1119],entry:null,th:{"10":176.5,"28":1058},nm:{"10":"28","28":"10"},lt:[590,17,6],reil:[575,684],lbx:690,ap:{"10":[56],"28":[1190]},edge:[580,675.5]}],
    labels:[],
    // P01–P10 no terminal (bico para o terminal) + R01–R06 remotas (bico para a pista); números já pintados no mapa
-   mk:()=>[{"n":1,"x":215.3,"y":148.3,"max":7,"lab":"P01","lamp":[267.6,111.3],"fuel":[221.3,180.3],"fs":1,"tug":[207.3,135.3]},{"n":2,"x":134.7,"y":242.7,"max":6,"lab":"P02","lamp":[185,197.4],"fuel":[139.7,204.7],"fs":-1,"tug":[124.7,262.2]},{"n":3,"x":135,"y":350,"max":6,"lab":"P03","lamp":[184.6,311.1],"fuel":[139.5,327.5],"fs":-1,"tug":[118.0,364.5]},{"n":4,"x":135,"y":455,"max":6,"lab":"P04","lamp":[184.5,418],"fuel":[140.5,423.0],"fs":-1,"tug":[127.0,469.0]},{"n":5,"x":186.3,"y":565.7,"max":4,"lab":"P05","lamp":[225.2,519],"fuel":[182.3,528.7],"fs":-1,"tug":[172.8,581.7]},{"n":6,"x":186.3,"y":661.7,"max":4,"lab":"P06","lamp":[224.9,622.1],"fuel":[182.8,627.2],"fs":-1,"tug":[172.8,678.2]},{"n":7,"x":140.3,"y":785.7,"max":6,"lab":"P07","lamp":[184.9,744.9],"fuel":[139.8,758.2],"fs":-1,"tug":[129.3,796.7]},{"n":8,"x":140.3,"y":881.7,"max":6,"lab":"P08","lamp":[185,844.1],"fuel":[141.3,849.7],"fs":-1,"tug":[129.3,891.7]},{"n":9,"x":138.7,"y":984.3,"max":6,"lab":"P09","lamp":[185.1,946.5],"fuel":[141.2,951.8],"fs":-1,"tug":[127.7,997.3]},{"n":10,"x":219.7,"y":1114.3,"max":7,"lab":"P10","lamp":[267.4,1079],"fuel":[225.7,1083.3],"fs":-1,"tug":[208.7,1126.8]},{"n":11,"x":480.3,"y":892,"max":6,"lab":"R01","remote":1,"sg":1,"lamp":[478.8,909.2],"fuel":[441.0,952.0],"fs":1,"tug":[487.5,872.0]},{"n":12,"x":480.3,"y":786,"max":6,"lab":"R02","remote":1,"sg":1,"lamp":[478.8,803.6],"fuel":[434.0,838.0],"fs":1,"tug":[487.5,766.0]},{"n":13,"x":480.3,"y":661,"max":6,"lab":"R03","remote":1,"sg":1,"lamp":[478.8,676.5],"fuel":[441.0,721.0],"fs":1,"tug":[487.0,641.0]},{"n":14,"x":480.3,"y":565,"max":5,"lab":"R04","remote":1,"sg":1,"lamp":[478.8,578.9],"fuel":[441.0,625.0],"fs":1,"tug":[487.5,545.0]},{"n":15,"x":480.3,"y":453.3,"max":6,"lab":"R05","remote":1,"sg":1,"lamp":[478.6,467.2],"fuel":[441.0,513.3],"fs":1,"tug":[487.5,433.3]},{"n":16,"x":480.3,"y":349.3,"max":5,"lab":"R06","remote":1,"sg":1,"lamp":[478.8,363.4],"fuel":[441.0,409.3],"fs":1,"tug":[491.0,329.3]}].map(s=>Object.assign(s,{bd:0,g:'A',min:1,sx:s.lamp[0],sy:s.lamp[1]}))},
+   mk:()=>[{"n":1,"x":215.3,"y":148.3,"max":7,"lab":"P01","lamp":[267.6,111.3],"fuel":[221.3,180.3],"fs":1,"tug":[207.3,135.3]},{"n":2,"x":134.7,"y":242.7,"max":6,"lab":"P02","lamp":[185,197.4],"fuel":[139.7,204.7],"fs":-1,"tug":[124.7,262.2]},{"n":3,"x":135,"y":350,"max":6,"lab":"P03","lamp":[184.6,311.1],"fuel":[139.5,327.5],"fs":-1,"tug":[118.0,364.5]},{"n":4,"x":135,"y":455,"max":6,"lab":"P04","lamp":[184.5,418],"fuel":[140.5,423.0],"fs":-1,"tug":[127.0,469.0]},{"n":5,"x":186.3,"y":565.7,"max":4,"lab":"P05","lamp":[225.2,519],"fuel":[182.3,528.7],"fs":-1,"tug":[172.8,581.7]},{"n":6,"x":186.3,"y":661.7,"max":4,"lab":"P06","lamp":[224.9,622.1],"fuel":[182.8,627.2],"fs":-1,"tug":[172.8,678.2]},{"n":7,"x":140.3,"y":785.7,"max":6,"lab":"P07","lamp":[184.9,744.9],"fuel":[139.8,758.2],"fs":-1,"tug":[129.3,796.7]},{"n":8,"x":140.3,"y":881.7,"max":6,"lab":"P08","lamp":[185,844.1],"fuel":[141.3,849.7],"fs":-1,"tug":[129.3,891.7]},{"n":9,"x":138.7,"y":984.3,"max":6,"lab":"P09","lamp":[185.1,946.5],"fuel":[141.2,951.8],"fs":-1,"tug":[127.7,997.3]},{"n":10,"x":219.7,"y":1114.3,"max":7,"lab":"P10","lamp":[267.4,1079],"fuel":[225.7,1083.3],"fs":-1,"tug":[208.7,1126.8]},{"n":11,"x":480.3,"y":892,"max":6,"lab":"R01","remote":1,"sg":1,"lamp":[478.8,909.2],"fuel":[441.0,952.0],"fs":1,"tug":[487.5,872.0]},{"n":12,"x":480.3,"y":786,"max":6,"lab":"R02","remote":1,"sg":1,"lamp":[478.8,803.6],"fuel":[434.0,838.0],"fs":1,"tug":[487.5,766.0]},{"n":13,"x":480.3,"y":661,"max":6,"lab":"R03","remote":1,"sg":1,"lamp":[478.8,676.5],"fuel":[441.0,721.0],"fs":1,"tug":[487.0,641.0]},{"n":14,"x":480.3,"y":565,"max":5,"lab":"R04","remote":1,"sg":1,"lamp":[478.8,578.9],"fuel":[441.0,625.0],"fs":1,"tug":[487.5,545.0]},{"n":15,"x":480.3,"y":453.3,"max":6,"lab":"R05","remote":1,"sg":1,"lamp":[478.6,467.2],"fuel":[441.0,513.3],"fs":1,"tug":[487.5,433.3]},{"n":16,"x":480.3,"y":349.3,"max":5,"lab":"R06","remote":1,"sg":1,"lamp":[478.8,363.4],"fuel":[441.0,409.3],"fs":1,"tug":[491.0,329.3]},
+     {"n":17,"x":125.8,"y":1286,"max":7,"lab":"B01","t2":1,"lamp":[184.3,1301],"fuel":[131.8,1255],"fs":-1,"tug":[115,1298.5]},
+     {"n":18,"x":178.4,"y":1608.8,"max":7,"lab":"B02","t2":1,"ax":"y","br":1411.5,"sd":-1,"lamp":[216.5,1564],"tug":[200,1600]},
+     {"n":19,"x":328.8,"y":1608.8,"max":6,"lab":"B03","t2":1,"ax":"y","br":1440,"sd":1,"lamp":[365.9,1564],"tug":[350,1600]},
+     {"n":20,"x":465,"y":1608.8,"max":6,"lab":"B04","t2":1,"ax":"y","br":1320.4,"sd":1,"lamp":[495.4,1564],"tug":[443,1600]}].map(s=>Object.assign(s,{bd:0,g:'A',min:1,sx:s.lamp[0],sy:s.lamp[1]}))},
  2:{id:2,W:941,H:1672,ps:1.44,G:[
    {id:'A',rx:84,twy:355,lane:397,sg:1,conn:[255,256,1399,1400],entry:null,th:{"10":168,"28":1489},nm:{"10":"10L","28":"28R"},lt:[58,6.5,9],reil:[50,118],lbx:30,ap:{"10":[100,117,134,151],"28":[1505,1520,1535,1550,1565]},edge:[57,111]},
    {id:'B',rx:266,twy:355,lane:397,sg:1,conn:[240,480,838,1248,1500],entry:null,th:{"10":93,"28":1489},nm:{"10":"10R","28":"28L"},lt:[234,8,9],reil:[226,306],lbx:325,ap:{"10":[25,42,59,76],"28":[1505,1520,1535,1550,1565]},edge:[233,299]}],
@@ -1297,11 +1309,17 @@ var LAYS={
    mk:()=>{const Y=[534,648,762,876],M=[5,6,6,5];
      return Y.map((y,i)=>({n:i+1,x:350,y,max:M[i],g:'A',bd:1,sx:432,sy:y})).concat(Y.map((y,i)=>({n:i+5,x:591,y,max:M[i],g:'B',bd:1,sx:509,sy:y})))}}};
 var LAY=LAYS[1],ROTM=false,FLOOR=2,CBH=80;
+// barras de estacionamento pintadas no mapa (2 luzes laranja): centro da barra; h = barra deitada (portões do T2 de frente para o terminal)
+var DKB={P01:[196.3,148.3],P02:[120.2,244.3],P03:[120.2,349.1],P04:[120.2,455.6],P05:[170.3,566.3],P06:[170.3,661.5],P07:[119.9,786.6],P08:[120.2,882.9],P09:[120.2,985],P10:[204.5,1114.5],B01:[111.3,1287.1],B02:[178.1,1623.2,1],B03:[326.8,1623.2,1],B04:[463.6,1623.2,1]};
+var dkbOf=s=>DKB[s.lab]||(s.remote?[491.5,s.y+1]:null);
+// regra dos terminais: T2 (B) só internacional; internacional vai para o T2 e, se lotado, para a remota; nunca para o T1
+var isIntl=f=>!!f&&(!DOMAP.has(f.ap)||(!!f.to&&!DOMAP.has(f.to)));
+var okT=(s,f)=>!f||LAY.id!==1||(s.t2?isIntl(f):s.remote?true:!isIntl(f));
 var STANDS=LAY.mk();
 var grpOf=s=>LAY.G.find(g=>g.id===(s&&s.g))||LAY.G[0];
 var gid=id=>LAY.G.find(g=>g.id===id)||LAY.G[0];
 var sgOf=s=>(s&&s.sg)||grpOf(s).sg;
-var headOf=s=>sgOf(s)>0?90:270;
+var headOf=s=>s&&s.ax==='y'?180:sgOf(s)>0?90:270;
 var rwLbl=d=>(LAY.G.length>1?'Pistas ':'Pista ')+LAY.G.map(g=>g.nm[d]).join(' / ');
 var rwOf=f=>{const s=f.stand?STANDS[f.stand-1]:null;return (s?grpOf(s):LAY.G[0]).nm[activeRwy()]};
 var SPR=[[215,220],[242,240],[257,313],[305,308],[396,390],[409,403],[537,478]];
@@ -1717,7 +1735,7 @@ function reset(t0){
   // estado inicial: quem já partiu está voando; quem já chegou está no pátio (pernoite)
   for(const f of flights){
     if(f.depSched<=now){f.state="gone";f.tOff=f.depSched;continue}
-    if(f.eta<=now+2){const st=STANDS.filter(x=>x.res==null&&fits(x,f.cls)).sort((a,b)=>a.max-b.max||(a.remote?1:0)-(b.remote?1:0))[0];
+    if(f.eta<=now+2){const st=STANDS.filter(x=>x.res==null&&fits(x,f)).sort((a,b)=>(a.remote?1:0)-(b.remote?1:0)||a.max-b.max)[0];
       if(!st){f.state="gone";f.tOff=now-f.dur-1;continue}
       st.res=f.i;f.stand=st.n;f.state="parked";f.tPark=now;f.pre=1;f.fuelArr=8+Math.round(Math.random()*10);initSvc(f)}
   }
@@ -1749,7 +1767,7 @@ function rescalePaths(kn){for(const f of flights||[]){const P=f.path;if(!P||!P.s
   if(P.end>now)P.end=now+(P.end-now)*r;P.k=kn}}
 var dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 var sn=n=>n==null?'--':((STANDS[n-1]&&STANDS[n-1].lab)||pad(n));
-var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*L/2,s.y]};
+var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();if(s.ax==='y')return [s.x,s.y-L/2];return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*L/2,s.y]};
 
 /* rede de pistas de táxi, seguindo as linhas amarelas do mapa */
 var TWY=318;                                  // taxiway paralela (entre a grama e o pátio)
@@ -1782,6 +1800,20 @@ function pushArc(f,s,dirY,R){const g=grpOf(s),sg=sgOf(s),hd=headOf(s),Q=[g.lane+
   let prev=Q;const a0=Math.atan2(Q[1]-C[1],Q[0]-C[0]),a1=Math.atan2(0,-sg);let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
   for(let k=1;k<=8;k++){const a=a0+da*k/8,q=[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R],h=Math.atan2(q[0]-prev[0],-(q[1]-prev[1]))*180/Math.PI+180;segs.push({b:q,d:Math.max(.05,dist(prev,q)/60),h,e:k===8?'out':'lin'});prev=q}
   return {segs,end:prev,n:segs.length}}
+// portões do T2 (B02–B04): o avião estaciona de bico para o terminal (eixo y).
+// Pushback: ré reta até a altura da ligação, curva de ré jogando a cauda para o lado sd; depois segue de frente e entra na faixa do pátio em curva
+var arcPts=(C,R,a0,a1,n=8)=>{let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;const o=[];for(let k=1;k<=n;k++){const a=a0+da*k/n;o.push([C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R])}return o};
+var BR=40;
+function pushB(f,s){const p=parkPos(f,s),sd=s.sd,R=BR,Q=[s.x,s.br+R],C=[s.x+sd*R,s.br+R],segs=[];
+  if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.4,dist(p,Q)/90),e:'io',h:180});
+  let prev=Q;const A=arcPts(C,R,Math.atan2(0,-sd),-Math.PI/2);
+  A.forEach((q,k)=>{segs.push({b:q,d:Math.max(.05,dist(prev,q)/60),h:angTo(prev,q)+180,e:k===7?'out':'lin'});prev=q});
+  segs[segs.length-1].h=sd>0?270:90;return {segs,end:prev,n:segs.length}}
+// de frente, do fim do pushback até a faixa do pátio (sentido norte)
+function bFwd(s){const g=grpOf(s),sd=s.sd,E=[s.x+sd*BR,s.br],S=[g.lane+sd*BR,s.br],C=[g.lane+sd*BR,s.br-BR];
+  return [E,...(Math.abs(E[0]-S[0])>1?[S]:[]),...arcPts(C,BR,Math.PI/2,Math.atan2(0,-sd))]}
+// da faixa do pátio (vindo do norte) até perto da vaga do T2
+function bIn(f,s){const g=grpOf(s),p=parkPos(f,s);if(Math.abs(s.x-g.lane)<2)return [[g.lane,p[1]-40]];return [[g.lane,s.br],[s.x,s.br],[s.x,s.br+(p[1]-s.br)*.6]]}
 var segsAlong=(pts,v,segs)=>{let prev=pts[0];for(const q of pts.slice(1)){const d=dist(prev,q);if(d>.5)segs.push({b:q,d:Math.max(.004,d/v)});prev=q}return segs};
 function landingPath(f,r,s){
   const g=grpOf(s),CONN=g.conn,RX=g.rx;
@@ -1791,10 +1823,10 @@ function landingPath(f,r,s){
   const endC=down?CONN[CONN.length-1]:CONN[0];
   const c=LAY.endOnly||f.cls>=5?endC:f.cls>=3?(down?CONN[2]:CONN[1]):(ok.length?ok.reduce((a,b)=>Math.abs(b-s.y)<Math.abs(a-s.y)?b:a):endC);
   const p=parkPos(f,s);
-  const raw=LAY.land?[[RX,c-dir*90],[RX,c],[g.twy,c],...viaApron(g,s,c)]:[[RX,c-dir*28],[RX+g.sg*45,c],[g.twy,c],...viaApron(g,s,c)];
-  if(LAY.land&&Math.abs(s.y-c)<20)raw.splice(2,raw.length-2,[g.lane,s.y]);   // vaga em frente ao conector: segue reto
+  const raw=LAY.land?[[RX,c-dir*90],[RX,c],[g.twy,c],...(s.ax?[]:viaApron(g,s,c))]:[[RX,c-dir*28],[RX+g.sg*45,c],[g.twy,c],...viaApron(g,s,c)];
+  if(LAY.land&&!s.ax&&Math.abs(s.y-c)<20)raw.splice(2,raw.length-2,[g.lane,s.y]);   // vaga em frente ao conector: segue reto
   const last=raw[raw.length-1],pre=[last[0]+(p[0]-last[0])*(LAY.land?.6:.35),last[1]];
-  const pts=fillet([...raw,pre],LAY.land?55:38);
+  const pts=fillet(s.ax?[...raw,...bIn(f,s)]:[...raw,pre],LAY.land?55:38);
   const segs=[{b:[RX,td],d:1.6,s0:1.9,s:1,a0:1,al:0},{b:pts[0],d:Math.max(.9,Math.abs(pts[0][1]-td)/480),e:'out'}];
   segsAlong(pts,280,segs);
   segs.push({b:p,d:Math.max(.2,dist(pts[pts.length-1],p)/150),e:'out'});
@@ -1811,9 +1843,9 @@ function taxiOutPath(f,r,s){
   const pts0=g.entry?(()=>{const e=bestEntry(g,s.y,c);return [[g.lane,s.y],[g.lane,e],[g.twy,e],[g.twy,c],[g.rx+g.sg*68,c]]})():[[g.lane,s.y],[g.twy,s.y],[g.twy,c],[g.rx+g.sg*68,c]];
   const qp=qPt(g,c,qk),pts=qk===0?pts0:Math.abs(qp[0]-g.twy)>.5?[...pts0.slice(0,-1),qp]:[[g.lane,s.y],qp];
   const nx=pts.find(q=>Math.abs(q[1]-s.y)>2)||[0,c],dirY=Math.abs(pts[1][1]-s.y)>=40?Math.sign(pts[1][1]-s.y):Math.sign(c-s.y)||1;
-  const pa=LAY.id===1&&!s.bd?pushArc(f,s,dirY,pbR(f)):{segs:[{b:pts[0],d:1,e:'io',h:hd}],end:pts[0],n:1},segs=pa.segs;
+  const pa=s.ax?pushB(f,s):LAY.id===1&&!s.bd?pushArc(f,s,dirY,pbR(f)):{segs:[{b:pts[0],d:1,e:'io',h:hd}],end:pts[0],n:1},segs=pa.segs;
   if(LAY.id===1)segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});   // espera o trator desengatar e sair
-  segsAlong(fillet([pa.end,...pts.slice(1)],40),260,segs);
+  segsAlong(s.ax?fillet([...bFwd(s),...pts0.slice(2)],40):fillet([pa.end,...pts.slice(1)],40),260,segs);
   const P=mkPath(p,segs,now,hd);P.pbEnd=P.segs[pa.n-1].t+P.segs[pa.n-1].d;pbMark(f,s,P,pa.n);return P;
 }
 function takeoffPath(f,r){
@@ -1912,6 +1944,19 @@ function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
           if(za>-B.L*.3&&za<A.L/2+B.L+60&&zl<(A.Wd+B.Wd)*.6)add(A,B)}}}
     // pushback ainda não começou: espera a faixa ficar livre antes de empurrar
     if(A.pb&&!A.pbGo&&A.Z)for(const B of G){if(B===A)continue;let d=Math.hypot(B.q.x-A.Z[0],B.q.y-A.Z[1]);if(B.pb&&B.Z)d=Math.min(d,Math.hypot(B.Z[0]-A.Z[0],B.Z[1]-A.Z[1]));let e=1e9;for(const P of A.P||[]){e=Math.min(e,Math.hypot(B.q.x-P[0],B.q.y-P[1]));if(B.pb&&B.P)for(const Q of B.P)e=Math.min(e,Math.hypot(Q[0]-P[0],Q[1]-P[1]))}if(d<A.L/2+B.L/2+90||e<A.L/2+B.L/2+30){add(A,B);break}}}
+  // T2: o trecho da faixa ao sul do conector (portões B) é mão única por vez — quem sai do T2 tem a vez até passar o cruzamento;
+  // quem vem para o cruzamento espera antes dele, e o pushback no T2 só começa sem ninguém entrando no trecho
+  if(LAY.id===1&&STANDS.some(s=>s.t2)){const g0=LAY.G[0],J=[g0.lane,g0.conn[g0.conn.length-1]],SP=J[1]+21,inS=s=>!!s&&s.y>SP+10;
+    const outSt=X=>(X.f.state==='departing'&&!(X.pb&&!X.pbGo))||X.f.state==='toHg'||(X.f.state==='moving'&&!inS(STANDS[X.f.stand-1]));
+    const inb=X=>['arriving','moving','fromHg'].includes(X.f.state)&&inS(STANDS[X.f.stand-1]);
+    for(const X of G){if(outSt(X)&&X.q.y>SP)X.f._spO=1;else if(!outSt(X)||dist([X.q.x,X.q.y],J)>X.L/2+90)X.f._spO=0}
+    const act=G.filter(X=>outSt(X)&&(X.q.y>SP||X.f._spO&&dist([X.q.x,X.q.y],J)<X.L/2+80));
+    for(const A of G){if(act.includes(A)||A.q.y>SP)continue;const q2=poseAt(A.f,now+.12);if(!q2)continue;const d0=dist([A.q.x,A.q.y],J),d1=dist([q2.x,q2.y],J);
+      if(d1<d0-.01&&d0<A.L/2+100&&act.length)add(A,act[0])}
+    for(const A of G){if(!(A.pb&&!A.pbGo&&inS(STANDS[A.f.stand-1])))continue;
+      for(const B of G){if(B===A)continue;let w=inb(B)&&B.q.y>J[1]-120;
+        if(!w&&B.q.y<=SP){const q2=poseAt(B.f,now+.12),d0=dist([B.q.x,B.q.y],J);if(q2&&dist([q2.x,q2.y],J)<d0-.01&&d0<B.L/2+220)w=true}
+        if(w){add(A,B);break}}}}
   for(const [A,Bs] of blk){// travamento mútuo: o pushback em andamento tem a vez; senão segue quem é mais antigo
     if(Bs.every(B=>blk.has(B)&&blk.get(B).includes(A)&&(A.pbGo&&!B.pbGo||A.pbGo===B.pbGo&&A.f.i<B.f.i)))continue;holdPath(A.f,dt);A.held=1}
   for(const A of G)if(A.pb&&!A.held)A.f._pbOK=1}
@@ -2130,7 +2175,7 @@ function depart(f){
   if(pk('partida')!=='off')play('motor_partida',{vol:.7,dur:16});f.tPush=now;f.rwy=activeRwy();f.state="departing";f.path=taxiOutPath(f,f.rwy,STANDS[f.stand-1]);
   toast(`${f.depNo} liberado · taxiando para a cabeceira ${gid(f.g).nm[f.rwy]}`);dirty=true;
 }
-var fits=(s,c)=>c<=s.max&&c>=(s.min||1);
+var fits=(s,c)=>{let f=null;if(typeof c==='object'){f=c;c=f.cls}return c<=s.max&&c>=(s.min||1)&&okT(s,f)};
 /* ---------- hangares de manutenção: o avião sai do portão, revisa no hangar e volta para um portão livre ---------- */
 var hgBusy=i=>flights.some(f=>f.hg===i&&['toHg','hangar','fromHg'].includes(f.state));
 // avião entra de bico no hangar: a ponta fica escondida sob o telhado e a cauda não invade a pista
@@ -2146,9 +2191,9 @@ function hgRoute(f,from,to,y0,y1){const g=LAY.G[0],c=nearest(g.conn,(y0+y1)/2);r
 function toHangarV(f){const s=STANDS[f.stand-1],g=grpOf(s);const fr=LAY.hgV.map((v,k)=>k).filter(k=>!hgBusy(k)).sort((a,b)=>Math.abs(LAY.hgV[a].door-s.y)-Math.abs(LAY.hgV[b].door-s.y));if(!fr.length)return false;
   const i=fr[0],v=LAY.hgV[i],a=parkPos(f,s),b=hgPos(f,i),hd=headOf(s);s.res=null;f.stand=null;f.hg=i;
   // empurra até a faixa do pátio, segue a linha amarela e entra de bico no hangar
-  const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=pushArc(f,s,v.dir<0?-1:1,pbR(f)),segs=pa.segs;
+  const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=s.ax?pushB(f,s):pushArc(f,s,v.dir<0?-1:1,pbR(f)),segs=pa.segs;
   segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});
-  segsAlong(fillet([pa.end,ap],40),260,segs);
+  segsAlong(fillet(s.ax?[...bFwd(s),ap]:[pa.end,ap],40),260,segs);
   segs.push({b,d:Math.max(.3,dist(ap,b)/110),e:'out'});f.path=mkPath(a,segs,now,hd);f.path.pbEnd=f.path.segs[pa.n-1].t+f.path.segs[pa.n-1].d;pbMark(f,s,f.path,pa.n);f.state='toHg';f.svs=null;dirty=true;return true}
 function toHangar(f){if(LAY.hgV)return toHangarV(f);const s=STANDS[f.stand-1],g=grpOf(s);let i=-1;for(let k=0;k<LAY.hg.length;k++)if(!hgBusy(k)){i=k;break}if(i<0)return false;
   const a=parkPos(f,s),b=hgPos(f,i),hy=LAY.hg[i],hd=headOf(s),e=hgEntry(g,hy),ap=[LAY.hgAp||b[0]+40,hy];s.res=null;f.stand=null;f.hg=i;
@@ -2156,7 +2201,7 @@ function toHangar(f){if(LAY.hgV)return toHangarV(f);const s=STANDS[f.stand-1],g=
   const segs=[{b:[g.lane,s.y],d:1,e:'io',h:hd}];let prev=[g.lane,s.y];
   for(const q of [[g.lane,e],[g.twy,e],[g.rx,e],[g.rx,hy],ap]){const d=dist(prev,q);if(d>1)segs.push({b:q,d:Math.max(.2,d/260)});prev=q}
   segs.push({b,d:Math.max(.3,dist(prev,b)/110),e:'out'});f.path=mkPath(a,segs,now,hd);rwyBlock(f,f.path,ap);f.state='toHg';f.svs=null;dirty=true;return true}
-function fromHangar(f){const fr=STANDS.filter(x=>x.res==null&&fits(x,f.cls)).sort((a,b)=>(a.remote?1:0)-(b.remote?1:0)||a.max-b.max);const s=fr[0];if(!s)return false;
+function fromHangar(f){const fr=STANDS.filter(x=>x.res==null&&fits(x,f)).sort((a,b)=>(a.remote?1:0)-(b.remote?1:0)||a.max-b.max);const s=fr[0];if(!s)return false;
   if(LAY.hgV){const g=grpOf(s),v=LAY.hgV[f.hg],a=hgPos(f,f.hg),L=spr(f)[f.cls-1][1]*PS(),hd=hgHd(f.hg),o=[v.x,v.door-v.dir*(L+40)];s.res=f.i;f.stand=s.n;
     // sai de ré do hangar e volta pela faixa do pátio
     const pp=parkPos(f,s);let segs,pts;
@@ -2168,7 +2213,7 @@ function fromHangar(f){const fr=STANDS.filter(x=>x.res==null&&fits(x,f.cls)).sor
       for(let k=1;k<=8;k++){const an=a0+da*k/8,q=[C[0]+Math.cos(an)*R,C[1]+Math.sin(an)*R];segs.push({b:q,d:Math.max(.05,dist(prev,q)/55),h:angTo(prev,q)+180,e:'lin'});prev=q}
       segs.push({b:B2,d:Math.max(.3,dist(B,B2)/60),h:kx>0?270:90,e:'out'});
       segs.push({b:B2,d:.35,h:kx>0?270:90});   // para, e agora vai de frente
-      pts=fillet([B2,[g.lane,J],[g.lane,s.y],[g.lane+(pp[0]-g.lane)*.35,s.y]],40)}
+      pts=fillet(s.ax?[B2,[g.lane,J],...bIn(f,s)]:[B2,[g.lane,J],[g.lane,s.y],[g.lane+(pp[0]-g.lane)*.35,s.y]],40)}
     else{segs=[{b:o,d:1.4,e:'io',h:hd}];pts=fillet([o,[g.lane,s.y],[g.lane+(pp[0]-g.lane)*.35,s.y]],40)}
     segsAlong(pts,260,segs);
     segs.push({b:pp,d:Math.max(.3,dist(pts[pts.length-1],pp)/150),e:'out'});f.path=mkPath(a,segs,now,hd);f.state='fromHg';dirty=true;
@@ -2182,6 +2227,7 @@ function fromHangar(f){const fr=STANDS.filter(x=>x.res==null&&fits(x,f.cls)).sor
 function assign(f,s){
   if(f.state==="parked"){return moveTo(f,s)}
   if(s.res!=null&&s.res!==f.i)return toast(`Posição ${sn(s.n)} está ocupada`);
+  if(!okT(s,f))return toast(tMsg(s,f));
   if(f.cls<(s.min||1))return toast(`Posição ${sn(s.n)} é só para classe ${s.min}–${s.max}`);
   if(s.max<f.cls){
     if(f.cls-s.max>2||s.remote)return toast(`Posição ${sn(s.n)} é pequena demais para ${f.arrNo} (classe ${f.cls})`);
@@ -2194,11 +2240,23 @@ function assign(f,s){
   toast(`${f.arrNo} vai desembarcar na posição ${sn(s.n)}`);if(pk('bipe')!=='off')play('bipe',{vol:.6});dirty=true;
 }
 
+var tMsg=(s,f)=>s.t2?`${sn(s.n)} é Terminal 2 · só voos internacionais`:`${f.arrNo||f.depNo} é internacional · vai para o Terminal 2 ou para uma remota`;
 function moveTo(f,s){
   if(s.n===f.stand){assignFor=null;dirty=true;return}
-  if(!fits(s,f.cls))return toast(`Posição ${sn(s.n)} não serve: ${f.depNo} é classe ${f.cls}`);
+  if(!okT(s,f))return toast(tMsg(s,f));if(!fits(s,f.cls))return toast(`Posição ${sn(s.n)} não serve: ${f.depNo} é classe ${f.cls}`);
   if(s.res!=null)return toast(`Posição ${sn(s.n)} está ocupada`);
-  const old=STANDS[f.stand-1];old.res=null;s.res=f.i;f.stand=s.n;f.blk=false;assignFor=null;
+  const old=STANDS[f.stand-1];
+  if(LAY.id===1&&(old.ax||s.ax)){const gO=grpOf(old),ex=old.ax?bFwd(old):null,ey=ex?ex[ex.length-1][1]:old.y,ty=s.ax?s.br:s.y;
+    if(old.ax&&!(ty<ey-10))return toast(`Do ${sn(old.n)} não dá para ir até ${sn(s.n)} pela linha amarela`);
+    old.res=null;s.res=f.i;f.stand=s.n;f.blk=false;assignFor=null;
+    const a=parkPos(f,old),b=parkPos(f,s),hd=headOf(old);let segs,pts,n=0;
+    if(old.ax){const pa=pushB(f,old);segs=pa.segs;n=pa.n;segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});pts=ex}
+    else{segs=[{b:[gO.lane,old.y],d:1,e:'io',h:hd}];pts=[[gO.lane,old.y]]}
+    pts=pts.concat(s.ax?bIn(f,s):[[gO.lane,s.y],[gO.lane+(b[0]-gO.lane)*.35,s.y]]);
+    segsAlong(fillet(pts,40),260,segs);segs.push({b,d:Math.max(.3,dist(segs[segs.length-1].b,b)/150),e:'out'});
+    f.path=mkPath(a,segs,now,hd);if(n){f.path.pbEnd=f.path.segs[n-1].t+f.path.segs[n-1].d;pbMark(f,old,f.path,n)}
+    f.state="moving";f.svs=null;toast(`${f.depNo} taxiando para a posição ${sn(s.n)}`);dirty=true;return}
+  old.res=null;s.res=f.i;f.stand=s.n;f.blk=false;assignFor=null;
   const a=parkPos(f,old),b=parkPos(f,s),gO=grpOf(old),gN=grpOf(s),hd=headOf(old);
   let pts;if(gO===gN)pts=[[gO.lane,s.y]];else{const c=nearest(gO.conn,old.y);pts=[[gO.lane,c],[gO.twy,c],[gN.twy,c],[gN.lane,c],[gN.lane,s.y]]}
   const segs=[{b:[gO.lane,old.y],d:1,e:'io',h:hd}];let prev=[gO.lane,old.y];
@@ -2261,6 +2319,8 @@ function drawLights(){
       for(const end of ["10","28"]){const on=end===r&&!stormNow(),[y,xs]=P.th[end];
         for(const x of xs)h+=`<i class="lt ${on?'g':'r'}" style="left:${x/W*100}%;top:${y/H*100}%"></i>`;
         if(on){const bars=[...P.ap[end]].reverse();bars.forEach(([yy,xx],k)=>xx.forEach(x=>h+=`<i class="lt w" style="left:${x/W*100}%;top:${yy/H*100}%;animation-delay:${(k*.15).toFixed(2)}s"></i>`))}}
+      // linha de luzes de aproximação da cabeceira 10: acende (em sequência, rumo à pista) durante pousos e decolagens
+      for(const end in P.ap2||{}){const L=[...P.ap2[end]].sort((a,b)=>end==="28"?b[1]-a[1]:a[1]-b[1]);h+=`<div class="ap2${apOn?' on':''}">`+L.map(([x,y],k)=>`<i class="lt w2" style="left:${x/W*100}%;top:${y/H*100}%;animation-delay:${(k*.1).toFixed(2)}s"></i>`).join('')+'</div>'}
       for(const [x,y] of P.blue||[])h+=`<i class="lt tb" style="left:${x/W*100}%;top:${y/H*100}%"></i>`;
       for(const [x,y] of P.obs||[])h+=`<i class="lt ob" style="left:${x/W*100}%;top:${y/H*100}%"></i>`;
       h+='</div>';continue}
@@ -2300,7 +2360,7 @@ function pickSync(){if(!LAY.pick)return;const dl=$('pickDlg');
   const parked=f.state==='parked';
   $('pkT').textContent=parked&&!f.blk?'Trocar vaga':'Escolher vaga';$('pkS').textContent=parked?f.depNo:f.arrNo;
   $('pkI').innerHTML=`<b>${AIRLINES[f.al]||f.al}</b> · ${model(f)} · classe ${f.cls}${f.stand?` · agora em <b>${sn(f.stand)}</b>`:''}`;
-  let h='';for(const s of STANDS){const o=s.res!=null&&s.res!==f.i?flights[s.res]:null,fit=fits(s,f.cls),tmp=!o&&!fit&&!parked&&!s.remote&&f.cls>s.max&&f.cls-s.max<=2;
+  let h='';for(const s of STANDS){const o=s.res!=null&&s.res!==f.i?flights[s.res]:null,fit=fits(s,f),tmp=!o&&!fit&&!parked&&!s.remote&&okT(s,f)&&f.cls>s.max&&f.cls-s.max<=2;
     const c=o?'occ':fit?'free':tmp?'tmpv':'nf',t=o?(o.state==='parked'?'ocupada':o.state==='departing'||o.state==='lineup'?'saindo':'reservada'):fit?'livre · até '+s.max:tmp?'provisória':'máx classe '+s.max;
     h+=`<button class="yc ${c}${f.stand===s.n?' cur':''}" data-n="${s.n}"${o||c==='nf'?' disabled':''}><span class="yc-n">${sn(s.n)}</span>${ic('plane')}<b>${o?(o.state==='parked'||o.state==='departing'?o.depNo:o.arrNo):f.stand===s.n?'atual':'—'}</b><small>${t}</small></button>`}
   $('pkM').innerHTML=h;dl.hidden=false}
@@ -2312,7 +2372,7 @@ function drawFixed(){
   STANDS.forEach(s=>{
     const f=s.res!=null?flights[s.res]:null;
     let c='';
-    if(af){const free=s.res==null||s.res===af.i;c=(fits(s,af.cls)&&free)?' ok':(af.state!=="parked"&&free&&!s.remote&&af.cls>s.max&&af.cls-s.max<=2)?' tmp':' no'}
+    if(af){const free=s.res==null||s.res===af.i;c=(fits(s,af)&&free)?' ok':(af.state!=="parked"&&free&&!s.remote&&okT(s,af)&&af.cls>s.max&&af.cls-s.max<=2)?' tmp':' no'}
     else if(f&&f.blk&&f.state==="parked")c=' blk';
     else if(sel&&sel.stand===s.n)c=' sel';
     else if(f&&isReady(f))c=' ready';
@@ -2379,27 +2439,31 @@ function drawPlanes(){
   }
   for(const [i,el] of planeEls)if(!live.has(i)){el.remove();planeEls.delete(i)}
   if(LAY.hgV)hgDoors();
-  gateBtns();termSigns();
+  gateBtns();termSigns();apLights();
 }
 // botão de partida em cada posição: apagado, verde quando o voo está pronto; toque abre o cartão
 var gbEls=new Map();
 // placas de terminal (desenhadas no jogo: de dia pintadas, de noite acesas) — T2 entra quando o terminal 2 estiver no mapa
-var TSIGNS=[{t:'T1',d:'TERMINAL 1',a:'↓',x:362,y:168},{t:'T1',d:'TERMINAL 1',a:'↓',x:362,y:1066}];
-var tsEls=[];
+var TSIGNS=[];   // placas T1/T2 agora pintadas no mapa
+var tsEls=[],apOn=false;
+function apLights(){if(!LAY.land||!flights)return;const on=flights.some(f=>(f.state==='arriving'&&f.path&&now<(f.path.offRwy||0))||f.state==='lineup'||f.state==='takeoff');
+  if(on!==apOn){apOn=on;document.querySelectorAll('#lights .ap2').forEach(e=>e.classList.toggle('on',on))}}
 function termSigns(){if(!LAY.land)return;TSIGNS.forEach((g,i)=>{let el=tsEls[i];if(!el){el=document.createElement('div');el.className='tsg'+(ROTM?' rot':'');
   el.innerHTML=`<b class="tsg-l">${g.t}</b><span class="tsg-d">${g.d} <i>${g.a}</i></span>`;el.style.left=(g.x/W*100)+'%';el.style.top=(g.y/H*100)+'%';planesEl.appendChild(el);tsEls[i]=el}})}
 // barra de estacionamento (2 luzes laranja) na frente de cada portão: pisca quando o avião está vindo para a posição, acesa fixa ao parar
 var dbEls=new Map();
-function dockBar(s,f){let el=dbEls.get(s.n);if(!el){el=document.createElement('i');el.className='dkb'+(ROTM?' rot':'');el.innerHTML='<u></u><u></u>';planesEl.appendChild(el);dbEls.set(s.n,el);
-    const sg=sgOf(s);el.style.left=((s.x+sg*(s.remote?14:26))/W*100)+'%';el.style.top=(s.y/H*100)+'%';el.style.width=(14/W*100)+'%'}
-  const g=flights&&flights.find(x=>x.stand===s.n&&['arriving','moving','fromHg'].includes(x.state)),pk=f&&f.state==='parked'&&now-(f.tPark||f.eta||0)<4,c='dkb'+(ROTM?' rot':'')+(g?' go':pk?' on':'');
+function dockBar(s,f){const B=LAY.land?dkbOf(s):null;let el=dbEls.get(s.n);if(!el){el=document.createElement('i');planesEl.appendChild(el);dbEls.set(s.n,el);
+    if(B){el.innerHTML='<u></u><u></u>';el.style.left=(B[0]/W*100)+'%';el.style.top=(B[1]/H*100)+'%'}
+    else{el.innerHTML='<u></u><u></u>';const sg=sgOf(s);el.style.left=((s.x+sg*(s.remote?14:26))/W*100)+'%';el.style.top=(s.y/H*100)+'%';el.style.width=(14/W*100)+'%'}}
+  // luzes pintadas no mapa: piscam enquanto o avião vem para a posição e ficam acesas alguns minutos quando ele para
+  const g=flights&&flights.find(x=>x.stand===s.n&&['arriving','moving','fromHg'].includes(x.state)),pk=f&&f.state==='parked'&&now-(f.tPark||f.eta||0)<4,c=(B?'dkl'+(B[2]?' h':''):'dkb'+(ROTM?' rot':''))+(g?' go':pk?' on':'');
   if(el._c!==c){el._c=c;el.className=c}}
 function gateBtns(){if(!STANDS)return;for(const s of STANDS){let el=gbEls.get(s.n);
   if(!el){el=document.createElement('button');el.className='gb';el.type='button';el.setAttribute('aria-label','Partida '+sn(s.n));el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.dep}</svg>`;
     const stop=e=>e.stopPropagation();['pointerdown','pointerup','touchstart','touchend','mousedown'].forEach(t=>el.addEventListener(t,stop,{passive:true}));
     el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const f=flights.find(f=>f.stand===s.n&&f.state==='parked');if(!f)return;if(isReady(f)){depart(f);dirty=true;setTimeout(()=>openCardUp(f),1000)}else openCardUp(f)});
     planesEl.appendChild(el);gbEls.set(s.n,el)}
-  const sg=sgOf(s),x=s.x+sg*10,y=s.y-(s.remote?30:27),f=flights&&flights.find(f=>f.stand===s.n&&f.state==='parked'),_d=dockBar(s,flights&&flights.find(f=>f.stand===s.n&&f.state==='parked')),c='gb'+(f?(isReady(f)?' rdy':' has'):' off')+(ROTM?' rot':'');
+  const sg=sgOf(s),x=s.ax?s.x-26:s.x+sg*10,y=s.ax?s.y-8:s.y-(s.remote?30:27),f=flights&&flights.find(f=>f.stand===s.n&&f.state==='parked'),_d=dockBar(s,flights&&flights.find(f=>f.stand===s.n&&f.state==='parked')),c='gb'+(f?(isReady(f)?' rdy':' has'):' off')+(ROTM?' rot':'');
   if(el._c!==c){el._c=c;el.className=c}const k=x+','+y;if(el._k!==k){el._k=k;el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%';el.style.width=(17/W*100)+'%'}}}
 function openCardUp(f){tab='dep';detailMode='data';sel=f;
   if(getComputedStyle(side).position==='fixed'&&!side.classList.contains('open')){side.style.transition='none';side.classList.add('fromB');void side.offsetWidth;side.style.transition='';requestAnimationFrame(()=>{side.classList.add('open');setTabs();dirty=true})}
@@ -3173,7 +3237,7 @@ function migrateLay(){STANDS.forEach(x=>x.res=null);
   for(const f of flights){
     if(f.hg!=null&&LAY.hg){f.hg=Math.min(f.hg,LAY.hg.length-1);if(f.state==='toHg'){f.state='hangar';f.path=null;f.hgT=now}else if(f.state==='fromHg'){f.path=null;f.state='parked';f.tPark=now;f.hg=null;initSvc(f)}}
     if(f.stand!=null&&f.stand>STANDS.length)f.stand=null;
-    if(f.stand==null&&f.state==="parked"){const st=STANDS.find(x=>x.res==null&&fits(x,f.cls))||STANDS.find(x=>x.res==null);if(st){f.stand=st.n;st.res=f.i}else{f.state="gone";f.tOff=now;linkNext(f)}}
+    if(f.stand==null&&f.state==="parked"){const st=STANDS.find(x=>x.res==null&&fits(x,f))||STANDS.find(x=>x.res==null&&fits(x,f.cls))||STANDS.find(x=>x.res==null);if(st){f.stand=st.n;st.res=f.i}else{f.state="gone";f.tOff=now;linkNext(f)}}
     if(f.state==="arriving"||f.state==="moving"){if(f.state==="arriving")score.landed++;f.path=null;f.state="parked";f.tPark=now;f.svs=null;initSvc(f)}
     if(["departing","lineup","takeoff"].includes(f.state)){f.path=null;f.state="gone";f.tOff=now;score.departed++;linkNext(f);f.stand=null}
     if(f.stand!=null&&["parked","approach","holding","inbound"].includes(f.state)){const st=STANDS[f.stand-1];st.res=f.i;f.blk=!fits(st,f.cls);if(f.state==="parked")f.g=st.g}
@@ -3687,9 +3751,9 @@ function mkFleet(){const F=[];
   return F.filter(v=>v.t==='combustivel'||(deco[v.s]&&(v.t==='trem_bagagem'||v.t==='esteira')))}
 function drawVeh(){
   for(const el of vehEls.values())el._live=0;
-  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.map(s=>({t:'combustivel',x:s.fuel[0],y:s.fuel[1],h:headOf(s)+180,s:s.n})):mkFleet();const seen={},used={};
+  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.filter(s=>s.fuel).map(s=>({t:'combustivel',x:s.fuel[0],y:s.fuel[1],h:headOf(s)+180,s:s.n})):mkFleet();const seen={},used={};
   if(LAY.id===1&&flights)for(const f of flights){if(!f.cls||f.stand==null)continue;const s=STANDS[f.stand-1];if(!s)continue;
-    const remPre=s.remote&&f.tAsg!=null&&PRE.has(f.state)&&!f.blk;
+    if(LAY.land&&!s.fuel)continue;const remPre=s.remote&&f.tAsg!=null&&PRE.has(f.state)&&!f.blk;
     if(!remPre&&(f.state!=='parked'||!f.svs))continue;
     const C=parkPos(f,s),h=headOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS(),fw=Wd*.055,g=grpOf(s);
     const at=(fd,rt)=>{const d=hv(h,fd,rt);return [C[0]+d[0],C[1]+d[1]]};
@@ -3799,7 +3863,7 @@ function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:
     // ré em curva: o trator gira 90° para o lado da caixa enquanto se afasta do bico
     const sd=(()=>{const v=hv(hT+90,1,0);return v[0]*(Q[0]-D[0])+v[1]*(Q[1]-D[1])>0?1:-1})(),R=14,arc=[D];let hx=hT,px=D;
     for(let i=0;i<8;i++){const hm=hT+sd*90*(i+.5)/8,st=hv(hm,-R*Math.PI/2/8,0);px=[px[0]+st[0],px[1]+st[1]];arc.push(px)}
-    const D1=px,hD=hT+sd*90,f1=hv(hD,10,0),T=tugPath(LAY.land?[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y],[B[0],s.y],B]:[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y+bs*30],[B[0],s.y+bs*30],B]),back=.45*k,dur=Math.max(.4,T.tot/160)*k,u=now-b.end;
+    const D1=px,hD=hT+sd*90,f1=hv(hD,10,0),T=tugPath(s.ax?[D1,[D1[0]+f1[0],D1[1]+f1[1]],[B[0],B[1]-34],B]:LAY.land?[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y],[B[0],s.y],B]:[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y+bs*30],[B[0],s.y+bs*30],B]),back=.45*k,dur=Math.max(.4,T.tot/160)*k,u=now-b.end;
     if(u<back){const v=EASE.io(u/back),fi=v*8,ii=Math.min(7,Math.floor(fi)),w=fi-ii;q={x:lerp(arc[ii][0],arc[ii+1][0],w),y:lerp(arc[ii][1],arc[ii+1][1],w),h:hT+sd*90*v}}
     else if(u<back+dur){const v=EASE.io((u-back)/dur),z=T.at(v*T.tot);q=v>=1?{x:B[0],y:B[1],h:hPark}:z}
     if(u<back+dur)busy=true}
@@ -3826,7 +3890,7 @@ function hrStep(){
     const have=new Set([...box.children].map(im=>im.dataset.k));
     for(const k of want){if(have.has(k))continue;const [tx,ty]=k.split('_').map(Number),w=Math.min(HR_T,W-tx*HR_T),h=Math.min(HR_T,H-ty*HR_T),im=new Image();
       im.dataset.k=k;im.decoding='async';im.alt='';im.style.cssText=`left:${tx*HR_T/W*100}%;top:${ty*HR_T/H*100}%;width:${(w+.4)/W*100}%;height:${(h+.4)/H*100}%;opacity:0;transition:opacity .25s`;
-      im.onload=()=>{im.style.opacity=1};im.src=`hr/${v}/${k}.jpg?v=3`;box.appendChild(im)}}
+      im.onload=()=>{im.style.opacity=1};im.src=`hr/${v}/${k}.jpg?v=4`;box.appendChild(im)}}
 }
 
 // círculo que desliza até a aba aberta na barra de baixo
@@ -4044,9 +4108,9 @@ function autoStep(){
     if(!camp.closed&&(f.state==="inbound"||f.state==="approach"||f.state==="holding")&&f.stand==null&&now>=f.eta-25){
       const fr=STANDS.filter(x=>x.res==null);
       const pref=LAY.id>=2?(DOMAP.has(f.ap)?'A':'B'):null;
-      const s=fr.filter(x=>fits(x,f.cls)).sort((a,b)=>(pref?(a.g===pref?0:1)-(b.g===pref?0:1):0)||(a.remote?1:0)-(b.remote?1:0)||a.max-b.max)[0]||fr.filter(x=>!x.remote&&fits(x,f.cls)-2&&f.cls>=(x.min||1)).sort((a,b)=>b.max-a.max)[0];
+      const s=fr.filter(x=>fits(x,f)).sort((a,b)=>(pref?(a.g===pref?0:1)-(b.g===pref?0:1):0)||(a.remote?1:0)-(b.remote?1:0)||a.max-b.max)[0]||fr.filter(x=>!x.remote&&okT(x,f)&&f.cls>=(x.min||1)).sort((a,b)=>b.max-a.max)[0];
       if(s)assign(f,s)}
-    if(f.state==="parked"&&f.blk){const s=STANDS.filter(x=>x.res==null&&fits(x,f.cls)).sort((a,b)=>a.max-b.max)[0];if(s)moveTo(f,s)}
+    if(f.state==="parked"&&f.blk){const s=STANDS.filter(x=>x.res==null&&fits(x,f)).sort((a,b)=>a.max-b.max)[0];if(s)moveTo(f,s)}
     if(f.state==="parked"&&f.svs&&!f.blk){if(RECOV()&&!f.prio&&(f.extLate||0)>20&&flights.filter(o=>o.prio&&o.state==="parked").length<2){FAST0=FAST;FAST=true;togglePrio(f);FAST=FAST0}f.svs.forEach(v=>{if(v.s==null)v.q=true});if(canX(f)&&depEst(f)>f.depSched+10){const b=crewBusy();for(const i of [4,2,3]){const v=f.svs[i],c=CREW[i];if(!v.x&&!v.skip&&!svDone(f,i)&&v.s!=null&&b[c]<crewCap()[c]-1){toggleX(f,i);b[c]++}}}}
     if(isReady(f)&&!f.blk)depart(f);
   }

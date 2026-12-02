@@ -115,3 +115,14 @@ Atualizado em 29/11/2026.
 - Rotas: KLM AMS–EZE/SCL/LIM, Lufthansa FRA–EZE, British LHR–EZE/SCL, Air France CDG–EZE, Iberia MAD–EZE, TAP LIS–EZE, ITA FCO–EZE, Delta ATL–EZE, American MIA–MVD. Saíram as rotas soltas KLM EZE/SCL/LIM/PTY, Lufthansa EZE, British EZE/SCL.
 - Placas de terminal desenhadas no jogo (`TSIGNS`, `.tsg`): bloco preto "T1" + faixa amarela "TERMINAL 1 ↓"; de noite acendem (usa `--nt`). Hoje nas duas entradas do pátio (x 362, y 168 e 1066). T2 ("T2 · TERMINAL 2") entra quando o terminal 2 estiver no mapa.
 - Barra de estacionamento (`dockBar`, `.dkb`): 2 luzes laranja na frente de cada posição (26 px à frente do nariz, 14 nas remotas). Pisca alternado quando um avião vem para a posição, fica acesa fixa por 4 min ao parar, apagada no resto.
+
+## Novo aeroporto: Terminal 2 (2/dez)
+- Mapa novo do usuário (dia/noite, 2576×1026): o mapa antigo ficou idêntico (escala 1,4595 px/unidade), só cresceu: H 1267 → 1765.
+  Tarde e fechado saem do dia por transformação de cor ajustada nos mapas antigos. Tiles HR (hr/d,n,t, 6×14): mapa antigo nítido onde nada mudou + mapa novo ampliado onde mudou (luzes, prédios).
+- Hangar 2 removido (hg:[0], só a porta 26).
+- Portões B: B01 (de lado, como os P, nariz para oeste) e B02–B04 (de bico para o terminal, eixo y, campos ax:'y', br = altura da ligação, sd = lado da cauda no pushback).
+  Pushback do T2 (pushB): ré reta, curva de ré jogando a cauda para sd, depois de frente (bFwd) e curva para a faixa rumo norte. Chegada: bIn.
+- Regra: T2 só internacional; internacional vai para T2 e, se cheio, remota; nunca T1. Nacional nunca no T2 (okT, dentro de fits(s,f)).
+- Trecho da faixa ao sul do conector 1119 = mão única por vez (taxiSep): quem sai do T2 tem a vez até passar o cruzamento; o pushback no T2 espera quem está entrando.
+- Barras de estacionamento pintadas no mapa (DKB): as 2 luzes laranja piscam com o avião vindo e ficam acesas 4 min ao parar. Placas T1/T2 agora pintadas (TSIGNS vazio).
+- Luzes de aproximação novas da cabeceira 10 (ap2, x 627,6): sequência rumo à pista durante pousos e decolagens.
