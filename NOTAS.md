@@ -126,3 +126,7 @@ Atualizado em 29/11/2026.
 - Trecho da faixa ao sul do conector 1119 = mão única por vez (taxiSep): quem sai do T2 tem a vez até passar o cruzamento; o pushback no T2 espera quem está entrando.
 - Barras de estacionamento pintadas no mapa (DKB): as 2 luzes laranja piscam com o avião vindo e ficam acesas 4 min ao parar. Placas T1/T2 agora pintadas (TSIGNS vazio).
 - Luzes de aproximação novas da cabeceira 10 (ap2, x 627,6): sequência rumo à pista durante pousos e decolagens.
+
+## Escandinávia (2/dez)
+- Acordos novos: SAS Rio–Oslo (OSL) e Rio–Estocolmo (ARN), DC-8/DC-10-30; Finnair (AY) liberada sempre (como a AeroPerú) com Rio–Helsinque (frota DC-8/DC-10-30/MD-11).
+- Frota da SAS virou só longo curso (DC-8, DC-10-30): MD-80 e Caravelle não cruzam o Atlântico.
