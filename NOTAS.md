@@ -107,3 +107,9 @@ Atualizado em 29/11/2026.
 - Foto própria: o input de arquivo agora fica no DOM (iOS não dispara `change` em input solto) e a troca é aplicada na hora (`phSwap`).
 - Fotos: além do Wikimedia Commons, busca no Openverse (Flickr e outros acervos de licença livre, `api.openverse.org`), junta e ordena por pontuação; até 8 opções no ↻; crédito mostra a fonte. Cache |5.
 - Novas cidades (CITY/DUR/APT, duração estimada pela distância): BER, HAM, DUS, STR, EDI, ORD, BOS, DTW, SLC, PHL. 33 rotas novas em XINT para Lufthansa, KLM, British, American e Delta (país de origem + mundo).
+
+## Voos com escala no Rio (2/dez)
+- `XTAG=[cia,hub,destino,classes,dias,chega do hub,chega do destino]` → duas linhas por rota com `tag:1` e `to` (k = cia+hub+'-'+destino, um acordo só). Mesmo número de voo na chegada e na saída (KL595 AMS→GIG→EZE; KL597 EZE→GIG→AMS); mesmo modelo nos dois sentidos (maior classe).
+- Escala curta: solo = 65% do normal (45–80 min), serviços proporcionais. Saída = chegada + solo.
+- `f.to`/`f.durD`; helpers `dA(f)` (destino da partida) e `durD(f)`; painéis, cartão, LED, mapa de voos, combustível e receita usam o destino real. Cartão mostra "Voo com escala no Rio".
+- Rotas: KLM AMS–EZE/SCL/LIM, Lufthansa FRA–EZE, British LHR–EZE/SCL, Air France CDG–EZE, Iberia MAD–EZE, TAP LIS–EZE, ITA FCO–EZE, Delta ATL–EZE, American MIA–MVD. Saíram as rotas soltas KLM EZE/SCL/LIM/PTY, Lufthansa EZE, British EZE/SCL.

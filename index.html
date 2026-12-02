@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 @keyframes gbP{50%{box-shadow:0 0 12px rgba(62,224,143,.95)}}
 .side.fromB{transform:translateY(104%)}.side.fromB.open{transform:none}
 .dl-kit{display:flex;gap:8px;margin:10px 0 4px}.dl-kit button{flex:1;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#e8e8ea;border-radius:12px;padding:8px 10px;font:inherit}
-.dl-kit b{display:block;font-size:13px}.dl-kit small{display:block;font-size:10.5px;opacity:.7;line-height:1.3;margin-top:2px}.dl-kit .on{background:var(--y);color:#111;border-color:transparent}.dl-kit .on small{opacity:.8}
+.dl-kit b{display:block;font-size:13px}.dl-kit small{display:block;font-size:10.5px;opacity:.7;line-height:1.3;margin-top:2px}.dl-kit .on{background:var(--y);color:#111;border-color:transparent}.dl-kit .on b,.dl-kit .on small{color:#111}.dl-kit .on small{opacity:.75}
 #dlQ{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:11px 14px 11px 38px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbb' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px 50%/17px;color:#fff;font-size:16px;font-weight:500;font-family:inherit;outline:none}
 #dlQ:focus{border-color:var(--y)}#dlQ::placeholder{color:#8a8a90}
 .dl-qa{font-size:12px;font-weight:700;color:var(--y);margin-bottom:4px;letter-spacing:.02em}.dl-qa b{color:var(--gr)}
@@ -1147,7 +1147,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796173941';
+var APPV='1796216034';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1586,7 +1586,9 @@ var VPINT=[["MIA",[5,4],"1010101","06:25"],["JFK",[6,5],"0101010","07:45"]];
 // companhias que chegam ao mercado aos poucos: todo dia 1º do mês (no calendário do jogo) 10 são sorteadas
 var XNEW=[["JJ","CGH",[2],"1111111","08:20"],["RL","FLN",[1],"1111111","15:40"],["SL","CWB",[1],"1111111","17:00"],["JH","SSA",[1],"1111111","10:40"],["7R","FOR",[3],"1111111","16:40"],["WH","POA",[2],"1111111","13:40"],["O6","GRU",[2],"1111111","15:50"],["2Z","CNF",[1],"1111111","19:30"],["8M","MAO",[1],"1111111","19:40"],["AU","AEP",[2],"1100110","09:20"],["FO","COR",[2],"1001000","18:30"],["JA","LIM",[2],"0111000","13:20"],["LN","SCL",[4],"1010110","09:40"],["CF","LIM",[3],"0111000","18:50"],["PL","LIM",[4],"1010010","13:30"],["EU","GYE",[3],"1001110","09:30"],["VV","CCS",[5],"0011101","21:30"],["MX","CUN",[4],"0100100","10:00"],["Y4","GDL",[3],"0000110","14:30"],["B6","FLL",[4],"1101000","18:50"],["HA","HNL",[6],"0011110","21:30"],["NK","MCO",[3],"0000111","19:30"],["BN","DFW",[7],"0111100","17:00"],["EA","MIA",[5],"0001110","21:30"],["NW","MSP",[7],"0111000","20:40"],["NA","MIA",[5],"1001101","19:20"],["PI","CLT",[4],"1011001","15:10"],["HP","PHX",[4],"1001011","18:20"],["WS","YYC",[4],"1111000","10:30"],["CP","YVR",[6],"1000001","20:40"],["WD","YYZ",[6],"0100100","18:00"],["IZ","MXP",[5],"0000101","19:50"],["LX","GVA",[5],"1110000","22:40"],["UX","MAD",[6],"0100111","20:40"],["VS","MAN",[6],"0000111","19:00"],["EI","DUB",[5],"0110011","21:30"],["AY","HEL",[6],"0100111","20:00"],["OS","VIE",[5],"1001000","17:20"],["SN","BRU",[5],"1000011","21:30"],["LO","WAW",[6],"0011010","19:00"],["DE","MUC",[6],"0101110","18:40"],["FI","KEF",[4],"0011100","15:40"],["FR","OPO",[3],"1000011","16:30"],["U2","LGW",[3],"0100010","10:00"],["BC","LGW",[6],"0001010","18:30"],["SE","BRU",[6],"0100010","21:10"],["UT","CDG",[7],"0100011","20:20"],["IT","ORY",[5],"1001110","19:10"],["OA","ATH",[6],"0111000","20:30"],["IF","SXF",[6],"0111000","21:30"],["MA","BUD",[5],"1010110","17:10"],["JU","BEG",[5],"1001001","22:20"],["JK","BCN",[4],"1100110","13:10"],["OK","PRG",[5],"0000111","21:10"],["AB","TXL",[5],"0000110","19:40"],["TM","MPM",[5],"0010101","19:50"],["KQ","NBO",[6],"1010001","20:10"],["AH","ALG",[5],"1000010","19:50"],["TU","TUN",[5],"1000011","21:20"],["MK","MRU",[6],"1010100","19:10"],["WB","KGL",[6],"1010010","20:20"],["HC","DSS",[5],"1100011","17:20"],["HF","ABJ",[5],"1000010","21:40"],["TC","DAR",[6],"0011100","22:50"],["UR","EBB",[6],"0011000","21:10"],["RK","ABJ",[6],"1011010","21:50"],["WT","LOS",[6],"0011010","17:50"],["QC","FIH",[6],"1010110","22:00"],["SW","WDH",[5],"0011001","21:00"],["GN","LBV",[5],"1100100","22:00"],["EY","AUH",[7],"1000110","17:10"],["SV","JED",[7],"0010110","17:30"],["LY","TLV",[6],"0011010","20:10"],["RJ","AMM",[6],"0100111","21:00"],["ME","BEY",[6],"1110010","17:20"],["WY","MCT",[6],"0111010","22:40"],["GF","BAH",[6],"0100001","21:00"],["KU","KWI",[6],"0010110","22:20"],["IR","IKA",[6],"1000010","22:10"],["FZ","DXB",[4],"1100110","19:30"],["NH","HND",[7],"0100101","19:20"],["MU","PVG",[7],"0011001","22:30"],["CZ","CAN",[7],"0010111","18:10"],["HU","SZX",[6],"1111000","21:50"],["OZ","ICN",[7],"1100011","19:20"],["CI","TPE",[7],"1100010","17:40"],["GA","CGK",[7],"0000111","19:40"],["PR","MNL",[7],"0001001","21:40"],["VN","SGN",[6],"1000110","18:50"],["AI","DEL",[7],"0010111","17:50"],["6E","BOM",[5],"0110010","21:20"],["PK","KHI",[6],"0101001","22:50"],["UL","CMB",[6],"0000101","22:30"],["AK","KUL",[5],"1110100","18:20"],["HY","TAS",[6],"1100010","21:50"],["KC","ALA",[5],"0010001","17:20"],["CJ","PEK",[7],"0100101","21:40"],["KA","HKG",[5],"1110000","20:00"],["KF","BLR",[5],"0011000","21:20"],["JQ","MEL",[5],"0011000","20:00"],["AN","BNE",[6],"0011001","21:20"]];
 var NEWAL=new Set(XNEW.map(x=>x[0])),HASLOGO=new Set(['PL','OS']);
-var XINT=[["LH", "MUC", [6], "1111111", "06:20"],["LH", "BER", [5], "1010100", "07:40"],["LH", "HAM", [5], "0101001", "08:10"],["LH", "DUS", [5], "0010010", "05:50"],["LH", "STR", [5], "1000100", "07:05"],["LH", "EZE", [5, 6], "1010100", "10:30"],["LH", "JNB", [5], "0100100", "19:20"],["KL", "EZE", [5, 6], "0101010", "09:40"],["KL", "SCL", [5], "1000100", "11:20"],["KL", "LIM", [5], "0010010", "13:30"],["KL", "PTY", [5], "0100100", "15:10"],["KL", "JNB", [5], "0001001", "20:10"],["BA", "LGW", [6], "1010100", "06:50"],["BA", "MAN", [5], "0100100", "07:30"],["BA", "EDI", [5], "0010010", "08:40"],["BA", "EZE", [6], "0101001", "10:15"],["BA", "SCL", [5], "1000100", "12:40"],["BA", "JNB", [6], "0010010", "19:45"],["AA", "JFK", [5, 6], "1111111", "07:15"],["AA", "DFW", [6], "1111111", "08:25"],["AA", "CLT", [5], "1010101", "06:40"],["AA", "ORD", [6], "0101010", "09:05"],["AA", "LAX", [6], "0010101", "10:20"],["AA", "PHL", [5], "1001010", "06:10"],["AA", "MCO", [5], "0100101", "08:50"],["DL", "JFK", [5, 6], "1111111", "06:55"],["DL", "DTW", [5], "1010100", "07:50"],["DL", "MSP", [5], "0101010", "08:35"],["DL", "SEA", [6], "0010010", "10:45"],["DL", "LAX", [6], "1000101", "09:30"],["DL", "SLC", [5], "0100100", "11:10"],["DL", "BOS", [5], "0010101", "06:25"],["DL", "MCO", [5], "1001000", "07:20"],["RG","CGH",[1],"1111111","07:00"],["RG","CGH",[1],"1111111","12:30"],["RG","CGH",[1],"1111111","18:20"],["RG", "JFK", [5, 6], "1010100", "22:10"],["RG", "LAX", [6], "0100100", "21:00"],["RG", "CDG", [6], "1001010", "20:30"],["RG", "LHR", [6], "0101001", "21:40"],["RG", "FCO", [5, 6], "0010010", "19:50"],["RG", "MAD", [5], "1000100", "18:40"],["RG", "MXP", [5], "0100010", "19:10"],["RG", "ZRH", [5], "0001001", "20:00"],["RG", "CPH", [5, 6], "0010001", "17:50"],["RG", "OPO", [4, 5], "0100100", "22:40"],["RG", "EZE", [3, 4], "1111111", "09:20"],["RG", "SCL", [3, 4], "1010101", "11:10"],["RG", "MVD", [2, 3], "0101010", "13:40"],["RG", "ASU", [2, 3], "1001010", "15:20"],["RG", "LIM", [3, 4], "0100101", "08:10"],["RG", "BOG", [3, 4], "0010100", "12:50"],["RG", "CCS", [3, 4], "1000100", "14:30"],["RG", "MEX", [5], "0010010", "23:10"],["RG", "LAD", [5], "0100010", "21:20"],["RG", "LOS", [5], "0001000", "22:50"],["RG","CNF",[2],"1111111","06:40"],["RG","GRU",[2,3],"1111111","07:10"],["RG","BSB",[2,3],"1111111","08:30"],["RG","FLN",[2],"0110110","09:50"],["RG","SSA",[3],"1111111","10:40"],["RG","NAT",[2],"1001001","11:30"],["RG","REC",[3],"1111111","12:20"],["RG","SLZ",[2],"0100100","13:10"],["RG","FOR",[3],"1111111","14:50"],["RG","MAO",[3,4],"1010101","16:30"],["RG","BEL",[3],"0101010","18:10"],["RG","CWB",[2],"1111111","19:40"],["AV","SAL",[3,4],"0101010","11:50"],["AV","LIM",[2,3],"1001010","07:40"],["AV","SJO",[3],"0010101","10:20"],["CM","SJO",[3],"1010010","14:10"],["IB","BCN",[5,6],"0101001","21:30"]];
+// voos com escala no Rio: [cia, hub, destino depois do Rio, classes, dias, chega do hub, chega do destino]
+var XTAG=[["KL", "AMS", "EZE", [5, 6], "1010101", "07:10", "20:40"], ["KL", "AMS", "SCL", [5], "0101000", "08:20", "19:30"], ["KL", "AMS", "LIM", [5], "0000110", "09:00", "21:10"], ["LH", "FRA", "EZE", [6], "0101010", "06:40", "20:10"], ["BA", "LHR", "EZE", [6], "1010100", "07:50", "21:20"], ["BA", "LHR", "SCL", [5], "0001001", "08:30", "19:50"], ["AF", "CDG", "EZE", [6], "0100101", "07:30", "20:50"], ["IB", "MAD", "EZE", [5, 6], "1001010", "06:55", "19:40"], ["TP", "LIS", "EZE", [5], "0110010", "07:20", "20:30"], ["AZ", "FCO", "EZE", [5], "0010100", "08:10", "21:00"], ["DL", "ATL", "EZE", [5], "1010010", "07:00", "20:20"], ["AA", "MIA", "MVD", [5], "0101010", "06:30", "19:10"]];
+var XINT=[["LH", "MUC", [6], "1111111", "06:20"],["LH", "BER", [5], "1010100", "07:40"],["LH", "HAM", [5], "0101001", "08:10"],["LH", "DUS", [5], "0010010", "05:50"],["LH", "STR", [5], "1000100", "07:05"],["LH", "JNB", [5], "0100100", "19:20"],["KL", "JNB", [5], "0001001", "20:10"],["BA", "LGW", [6], "1010100", "06:50"],["BA", "MAN", [5], "0100100", "07:30"],["BA", "EDI", [5], "0010010", "08:40"],["BA", "JNB", [6], "0010010", "19:45"],["AA", "JFK", [5, 6], "1111111", "07:15"],["AA", "DFW", [6], "1111111", "08:25"],["AA", "CLT", [5], "1010101", "06:40"],["AA", "ORD", [6], "0101010", "09:05"],["AA", "LAX", [6], "0010101", "10:20"],["AA", "PHL", [5], "1001010", "06:10"],["AA", "MCO", [5], "0100101", "08:50"],["DL", "JFK", [5, 6], "1111111", "06:55"],["DL", "DTW", [5], "1010100", "07:50"],["DL", "MSP", [5], "0101010", "08:35"],["DL", "SEA", [6], "0010010", "10:45"],["DL", "LAX", [6], "1000101", "09:30"],["DL", "SLC", [5], "0100100", "11:10"],["DL", "BOS", [5], "0010101", "06:25"],["DL", "MCO", [5], "1001000", "07:20"],["RG","CGH",[1],"1111111","07:00"],["RG","CGH",[1],"1111111","12:30"],["RG","CGH",[1],"1111111","18:20"],["RG", "JFK", [5, 6], "1010100", "22:10"],["RG", "LAX", [6], "0100100", "21:00"],["RG", "CDG", [6], "1001010", "20:30"],["RG", "LHR", [6], "0101001", "21:40"],["RG", "FCO", [5, 6], "0010010", "19:50"],["RG", "MAD", [5], "1000100", "18:40"],["RG", "MXP", [5], "0100010", "19:10"],["RG", "ZRH", [5], "0001001", "20:00"],["RG", "CPH", [5, 6], "0010001", "17:50"],["RG", "OPO", [4, 5], "0100100", "22:40"],["RG", "EZE", [3, 4], "1111111", "09:20"],["RG", "SCL", [3, 4], "1010101", "11:10"],["RG", "MVD", [2, 3], "0101010", "13:40"],["RG", "ASU", [2, 3], "1001010", "15:20"],["RG", "LIM", [3, 4], "0100101", "08:10"],["RG", "BOG", [3, 4], "0010100", "12:50"],["RG", "CCS", [3, 4], "1000100", "14:30"],["RG", "MEX", [5], "0010010", "23:10"],["RG", "LAD", [5], "0100010", "21:20"],["RG", "LOS", [5], "0001000", "22:50"],["RG","CNF",[2],"1111111","06:40"],["RG","GRU",[2,3],"1111111","07:10"],["RG","BSB",[2,3],"1111111","08:30"],["RG","FLN",[2],"0110110","09:50"],["RG","SSA",[3],"1111111","10:40"],["RG","NAT",[2],"1001001","11:30"],["RG","REC",[3],"1111111","12:20"],["RG","SLZ",[2],"0100100","13:10"],["RG","FOR",[3],"1111111","14:50"],["RG","MAO",[3,4],"1010101","16:30"],["RG","BEL",[3],"0101010","18:10"],["RG","CWB",[2],"1111111","19:40"],["AV","SAL",[3,4],"0101010","11:50"],["AV","LIM",[2,3],"1001010","07:40"],["AV","SJO",[3],"0010101","10:20"],["CM","SJO",[3],"1010010","14:10"],["IB","BCN",[5,6],"0101001","21:30"]];
 var LINES=[];
 function buildLines(){
   const r=rng(camp.seed||1),K=D().keep||[1,1],used=new Set();let out=[];
@@ -1609,7 +1611,8 @@ function buildLines(){
      if(home){dep0=360+j;for(let a=dep0+2*dur+gA;a<=1395;a+=cyc)arrs.push(a)}else{for(let a=390+j;a+g<=1320;a+=cyc)arrs.push(a)}
      arrs.forEach((a,i)=>out.push({k:'VP'+apx,al:'VP',ap:apx,cls:[c],days:"1111111",arr:a,dep:home&&i===arrs.length-1?dep0:null,no:num('VP'),kp:false}))}
    for(const [ap,cls,days,t] of VPINT)out.push({k:'VP'+ap,al:'VP',ap,cls,days,arr:toMin(t),dep:null,no:num('VP'),kp:false});
-   for(const [al,ap,cls,days,t] of XINT)out.push({k:al+ap,al,ap,cls,days,arr:toMin(t),dep:null,no:num(al),kp:false})}
+   for(const [al,ap,cls,days,t] of XINT)out.push({k:al+ap,al,ap,cls,days,arr:toMin(t),dep:null,no:num(al),kp:false});
+   for(const [al,hub,tg,cls,days,t1,t2] of XTAG){const k=al+hub+'-'+tg,no=num(al);out.push({k,al,ap:hub,to:tg,cls,days,arr:toMin(t1),dep:null,no,kp:false,tag:1},{k,al,ap:tg,to:hub,cls,days,arr:toMin(t2),dep:null,no:no+2,kp:false,tag:1})}}
   // nacionais sorteadas (rng próprio para não mexer nos jogos salvos)
   {const rx=rng((camp.seed||1)+5555);for(const [ap,al,cls] of DOMX){if(HOME()==='GRU'&&(ap==='GRU'||ap==='CGH'))continue;
     const c=cls[Math.floor(rx()*cls.length)],g=GROUND[c-1],gA=Math.round(g*.9),dur=durA(ap),cyc=2*dur+gA+g,home=rx()<.5,j=Math.round(rx()*50),arrs=[];let dep0=null;
@@ -1637,13 +1640,15 @@ var runs=(ln,d)=>ln.days==='q3'?((d%3)+3)%3===0:ln.days[dateOf(d).getDay()]==='1
 // voo nacional que chega depois das 22h (ou de madrugada) dorme no Galeão e sai cedo, entre 6h e 7h30
 function pernoite(ln,sched,g){if(!DOMAP.has(ln.ap))return sched+g;const t=((sched%1440)+1440)%1440;if(t<1320&&t>=300)return sched+g;
   let h=0;for(const c of ln.k)h=(h*31+c.charCodeAt(0))%997;const sai=360+(h%7)*15;return sched-t+(t>=1320?1440:0)+sai}
+var dA=f=>f.to||f.ap,durD=f=>f.durD||f.dur;
 function mkRot(ln,d){
-  let cls=pick(ln.cls);const mdl=realMdl(ln.al,cls,ln.k,kitC(ln.k));if(mdl)cls=MCLS[mdl];const g=GROUND[cls-1],sched=d*1440+ln.arr;
+  let cls=ln.tag?Math.max(...ln.cls):pick(ln.cls);const mdl=realMdl(ln.al,cls,ln.k,kitC(ln.k));if(mdl)cls=MCLS[mdl];const g=GROUND[cls-1],sched=d*1440+ln.arr;
   let eta=sched+(Math.random()<.18?5+Math.floor(Math.random()*25):0);
   const pi=camp.pend.findIndex(p=>p.k===ln.k&&sched>=p.min);
   if(pi>=0){eta=Math.max(eta,camp.pend[pi].avail);camp.pend.splice(pi,1)}
   const i=flights.length;
-  flights.push({i,k:ln.k,al:ln.al,arrNo:ln.al+ln.no,depNo:ln.al+(ln.no+1),ap:ln.ap,cls,sched,eta,ground:g,depSched:ln.dep!=null?(d+1)*1440+ln.dep:pernoite(ln,sched,g),
+  const gT=ln.tag?clamp(Math.round(g*.65),45,80):g;
+  flights.push({i,k:ln.k,al:ln.al,arrNo:ln.al+ln.no,depNo:ln.al+(ln.tag?ln.no:ln.no+1),ap:ln.ap,to:ln.to||undefined,durD:ln.to?durA(ln.to):undefined,cls,sched,eta,ground:gT,depSched:ln.dep!=null?(d+1)*1440+ln.dep:ln.tag?sched+gT:pernoite(ln,sched,g),
     dur:durA(ln.ap),state:"inbound",stand:null,path:null,fuelPlan:D().fuel+5+Math.round(Math.random()*.12*durA(ln.ap)),mk:mdl?MSP(mdl).k:pickMk(ln.al,cls),mdl});
 }
 function genUpTo(dEnd){
@@ -1828,7 +1833,7 @@ var CREWNAME={fuel:"Combustível",cat:"Catering",clean:"Limpeza"};
 var CAPF=[330,380,450,720,1000,1450,1450],FULLT=[20,25,30,40,50,60,70];
 var SVF=[.22,.26,.30,.30,0,.32,.35];
 var SDEP={2:[0],3:[0],5:[1],6:[2,3]};
-var needF=f=>f.dur+45;
+var needF=f=>durD(f)+45;
 /* ---------- gestão: equipes com salário, satisfação das companhias, multas de atraso ---------- */
 var ECO=()=>D().eco||null;                       // Fácil: sem custos
 var crewCap=()=>{const d=D().crews;if(!ECO())return d;camp.crews=camp.crews||Object.assign({},d);return camp.crews};
@@ -1948,7 +1953,7 @@ function togglePrio(f){if(!RECOV())return;if(!f.prio&&flights.filter(o=>o.prio&&
 // turnaround rápido (Difícil)
 function quickSvc(f,kind){if(RECOV()<2||!f.svs)return;const e=ECO();
   if(kind==='clean'){const v=f.svs[2];if(v.quick||v.skip||svDone(f,2))return;v.quick=1;if(v.s==null)v.d*=.5;else{const r=v.s+v.d-now;v.d=(now-v.s)+r*.5}addSat(f.al,-1.5);toast('Limpeza rápida · a companhia nota a diferença')}
-  if(kind==='cat'){const v=f.svs[3];if(v.quick||v.skip||svDone(f,3)||f.dur>180)return;v.quick=1;if(v.s==null)v.d*=.5;else{const r=v.s+v.d-now;v.d=(now-v.s)+r*.5}addSat(f.al,-1);toast('Catering reduzido · só bebidas')}
+  if(kind==='cat'){const v=f.svs[3];if(v.quick||v.skip||svDone(f,3)||durD(f)>180)return;v.quick=1;if(v.s==null)v.d*=.5;else{const r=v.s+v.d-now;v.d=(now-v.s)+r*.5}addSat(f.al,-1);toast('Catering reduzido · só bebidas')}
   if(kind==='hot'){if(f.hot)return;f.hot=1;camp.money-=3000;score.pen=(score.pen||0)+3000;toast('Embarque com abastecimento · bombeiros de prontidão (R$ 3 mil)')}
   dirty=true}
 var XK=.62,canX=f=>f.cls>=4;   // 2ª equipe: ~38% mais rápido; só para aviões classe 4+
@@ -2091,7 +2096,7 @@ function step(){
     if(f.state==="takeoff"&&now>=f.path.end){
       f.state="gone";f.tOff=now;f.path=null;score.departed++;linkNext(f);const late=Math.max(0,Math.round(nz(f.tPush,now)-Math.max(f.depSched,nz(f.tPark,0)+f.ground)));
       if(late<=15){score.onTime++;camp.rep=clamp(camp.rep+1,0,100);addSat(f.al,1)}else{score.lateMin+=late;camp.rep=clamp(camp.rep-(late>40?2:1),0,100);addSat(f.al,late>40?-3:-2)}
-      {LEDTAG=f.depNo+' · '+(CITY[f.ap]||f.ap);let rv=Math.round(fareOf(f.cls,DOMAP.has(f.ap))*revMul(f.al))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
+      {LEDTAG=f.depNo+' · '+(CITY[f.ap]||f.ap);let rv=Math.round(fareOf(f.cls,DOMAP.has(dA(f)))*revMul(f.al))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
       if(RECOV()&&(f.extLate||0)>15){const real=Math.max(0,Math.round(nz(f.tPush,now)-f.depSched)),got=Math.round(Math.max(f.extLate,nz(f.tPark,f.sched)-f.sched)-real);
         if(real<=15||got>=Math.max(4,f.ground*.12)){const bonus=Math.min(f.cls*3000,Math.max(f.cls*800,f.cls*120*got));camp.money+=bonus;score.rev=(score.rev||0)+bonus;score.recN=(score.recN||0)+1;score.recMin=(score.recMin||0)+Math.max(0,got);
           if(ECO()){camp.sat=camp.sat||{};camp.sat[f.al]=clamp(satOf(f.al)+(RECOV()===2?4:3),0,100)}
@@ -2472,7 +2477,7 @@ function updateBoard(){
   let h=`<div class="fb fb-sd"><div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${arr?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>`;
   list.forEach((f,i)=>{const [st,c]=arr?arrStatus(f):depStatus(f),cc={bad:'r',hot:'y',ok:'g'}[c]||'',no=arr?f.arrNo:f.depNo;
     const past=arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15);
-    h+=`<button class="row fb-r${i%2?' alt':''}${past?' past':''}${sel&&sel.i===f.i?' x':''}" data-f="${f.i}"><span class="fb-t">${fmt(arr?f.sched:f.depSched)}</span><span class="fb-c">${CITY[f.ap]||f.ap}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${no.slice(0,2)}</i>`}<b>${no.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}</span></button>`});
+    h+=`<button class="row fb-r${i%2?' alt':''}${past?' past':''}${sel&&sel.i===f.i?' x':''}" data-f="${f.i}"><span class="fb-t">${fmt(arr?f.sched:f.depSched)}</span><span class="fb-c">${CITY[arr?f.ap:dA(f)]||(arr?f.ap:dA(f))}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${no.slice(0,2)}</i>`}<b>${no.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}</span></button>`});
   h+='</div>';if(h!==boardHTML){boardHTML=h;board.innerHTML=h}
 }
 
@@ -2685,10 +2690,10 @@ function drawSvcView(f){
   <button class="link ghost" id="svAll">Iniciar todos na ordem</button>
   ${RECOV()&&isLateF(f)?`<div class="rcv"><small>Voo atrasado${f.extLate>15?` · chegou +${Math.round(f.extLate)} min`:''} · recupere e ganhe bônus</small>
     <button data-rc="prio" class="${f.prio?'on':''}">⚡ ${f.prio?'Prioritário · equipes 15% mais rápidas':'Tornar prioritário'}</button>
-    ${RECOV()===2?`<div class="rcq"><button data-rc="clean" ${f.svs[2].quick||svDone(f,2)?'disabled':''}>Limpeza rápida${f.svs[2].quick?' ✓':''}</button><button data-rc="cat" ${f.svs[3].quick||svDone(f,3)||f.dur>180?'disabled':''}>Catering reduzido${f.svs[3].quick?' ✓':''}</button><button data-rc="hot" ${f.hot||svDone(f,6)?'disabled':''}>Embarcar abastecendo${f.hot?' ✓':' · R$ 3 mil'}</button></div><small>Rápido custa satisfação da companhia; embarcar abastecendo exige bombeiros.</small>`:''}</div>`:''}
+    ${RECOV()===2?`<div class="rcq"><button data-rc="clean" ${f.svs[2].quick||svDone(f,2)?'disabled':''}>Limpeza rápida${f.svs[2].quick?' ✓':''}</button><button data-rc="cat" ${f.svs[3].quick||svDone(f,3)||durD(f)>180?'disabled':''}>Catering reduzido${f.svs[3].quick?' ✓':''}</button><button data-rc="hot" ${f.hot||svDone(f,6)?'disabled':''}>Embarcar abastecendo${f.hot?' ✓':' · R$ 3 mil'}</button></div><small>Rápido custa satisfação da companhia; embarcar abastecendo exige bombeiros.</small>`:''}</div>`:''}
   ${canX(f)?`<div class="xrow"><small>Reforço · 2ª equipe (${Math.round((1-XK)*100)}% mais rápido)</small><div>${[2,3,4].map(i=>{const v=f.svs[i],dn=v.skip||svDone(f,i);return `<button data-x="${i}" class="${v.x?'on':''}" ${dn||(v.x&&v.s!=null)?'disabled':''}>${ic(SERV[i][3])}${CREWNAME[CREW[i]]}${v.x?' ×2':''}</button>`}).join('')}</div></div>`:''}
   <div class="crews">Equipes livres: ${Object.keys(CREWNAME).map(c=>`<span>${CREWNAME[c]} <b>${cap[c]>8?'∞':Math.max(0,cap[c]-busy[c])+'/'+cap[c]}</b></span>`).join('')}</div>
-  <div class="auto"><div class="auto-h"><span>Autonomia até ${f.ap}</span><b class="${fu>=need?'ok':'bad'}">${Math.round(fu)} / ${need} min</b></div>${fuelBar(f,true)}
+  <div class="auto"><div class="auto-h"><span>Autonomia até ${dA(f)}</span><b class="${fu>=need?'ok':'bad'}">${Math.round(fu)} / ${need} min</b></div>${fuelBar(f,true)}
     <small>${fu>=need?'Combustível suficiente para o voo + reserva':'Faltam '+Math.ceil(need-fu)+' min de voo · abasteça antes de partir'}</small></div>
   <button class="go" id="go" ${ready?'':'disabled'}>${ic('dep','dk')}${ready?'Partir · pista '+rwOf(f):'Aguardando serviços'}</button>`;
   side.classList.add('showDetail');
@@ -2725,7 +2730,7 @@ function drawDetail(){
     <div class="route">
       <div><small>${arr?'Origem':'Saída'}</small><span class="c">${arr?f.ap:HOME()}</span><small>${arr?CITY[f.ap]:APN().city+' · '+APN().n}</small></div>
       <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
-      <div class="r"><small>Destino</small><span class="c">${arr?HOME():f.ap}</span><small>${arr?APN().city+' · '+APN().n:CITY[f.ap]}</small></div>
+      <div class="r"><small>Destino</small><span class="c">${arr?HOME():dA(f)}</span><small>${arr?APN().city+' · '+APN().n:CITY[dA(f)]}</small></div>
     </div>
     <div class="prog"><i style="width:${p*100}%"></i></div>
     <div class="progl"><span>${pl}</span><span>${pr}</span></div>
@@ -2733,7 +2738,7 @@ function drawDetail(){
       <div><small>Previsto</small><b>${fmt(arr?f.sched:f.depSched)}</b></div>
       <div><small>Estimado</small><b>${fmt(arr?f.eta:depEst(f))}${arr&&f.eta>f.sched?` (+${Math.round(f.eta-f.sched)})`:''}</b></div>
       <div style="grid-column:1/-1"><small>Aeronave · ${mkName(f)} · classe ${f.cls} de 7</small><b>${model(f).startsWith(mkName(f))?model(f):mkName(f)+' '+model(f)}</b></div>
-      <div><small>Tempo de voo</small><b>${fmtDur(f.dur)}</b></div>
+      <div><small>Tempo de voo</small><b>${fmtDur(arr?f.dur:durD(f))}</b></div>${f.to&&f.to!==f.ap?`<div style="grid-column:1/-1"><small>Voo com escala no Rio</small><b>${CITY[f.ap]} → Rio → ${CITY[f.to]}</b></div>`:''}
       <div><small>Tempo em solo</small><b>${f.ground} min</b></div>
       ${fuelNow(f)!=null?`<div style="grid-column:1/-1"><small>Combustível no tanque · ${Math.round(fuelNow(f))} min de voo (${Math.round(fuelNow(f)/capF(f)*100)}%)</small>${fuelBar(f,false)}</div>`:''}
     </div>
@@ -2789,7 +2794,7 @@ function airborne(){
   const out=[];
   for(const f of flights){
     if(["inbound","approach","holding"].includes(f.state)){const s=f.eta-f.dur;if(now>=s)out.push({f,leg:"arr",from:f.ap,to:HOME(),dur:f.dur,p:clamp((now-s)/f.dur,0,1),rem:Math.max(0,f.eta-now)})}
-    if(f.state==="gone"&&now<f.tOff+f.dur)out.push({f,leg:"dep",from:HOME(),to:f.ap,dur:f.dur,p:clamp((now-f.tOff)/f.dur,0,1),rem:Math.max(0,f.tOff+f.dur-now)});
+    if(f.state==="gone"&&now<f.tOff+durD(f))out.push({f,leg:"dep",from:HOME(),to:dA(f),dur:durD(f),p:clamp((now-f.tOff)/durD(f),0,1),rem:Math.max(0,f.tOff+durD(f)-now)});
   }
   return out;
 }
@@ -3292,10 +3297,11 @@ function dealList(){
   return Object.values(by).map(ls=>{const l=ls[0],dom=DOMAP.has(l.ap),cat=dom?'nac':durA(l.ap)<=420?'reg':'long';
     const wk=ls.reduce((a,x)=>a+(x.days==='q3'?7/3:x.days.split('').filter(c=>c==='1').length),0);
     const ca=l.cls.reduce((a,b)=>a+b,0)/l.cls.length,rev=wk*fareOf(ca,dom);
-    return {k:l.k,al:l.al,ap:l.ap,ls,dom,cat,wk,cls:l.cls,rev,price:nice(Math.max(25000,rev*(cat==='nac'?.8:cat==='reg'?1.6:2.5)))}});
+    return {k:l.k,al:l.al,ap:l.ap,to:l.to,ls,dom,cat,wk,cls:l.cls,rev,price:nice(Math.max(25000,rev*(cat==='nac'?.8:cat==='reg'?1.6:2.5)))}});
 }
 var DIAS=['D','S','T','Q','Q','S','S'];
 function freqTxt(d){const l=d.ls[0];
+  if(l.tag){const n=l.days.split('').filter(c=>c==='1').length;return (n===7?'diário':n+'× por semana')+' · ida e volta com escala'}
   if(l.days==='q3')return 'a cada 3 dias';
   if(d.dom)return d.ls.length>1?`${d.ls.length}× por dia`:'diário';
   if(l.days==='1111111')return d.ls.length>1?`${d.ls.length}× por dia`:'diário';
@@ -3442,12 +3448,12 @@ function drawDeals(){
   const FC=freeCash().free,btn=(id,p)=>camp.money>=p?`<button class="dl-b" data-buy="${id}">${dealAsk===id?'Confirmar':'Fechar acordo'} · ${money(p)}</button>${p>FC&&String(id).length<12?'<small class="dl-w">⚠ usa a reserva do caixa</small>':''}`:`<span class="dl-p">${money(p)}<small>faltam ${money(p-camp.money)}</small></span>`;
   $('dlMoney').textContent=money(camp.money);
   {const F=freeCash();$('dlSub').innerHTML=`Livre para investir sem apertar o caixa: <b style="color:${F.free>0?'var(--gr)':'var(--r)'}">${money(F.free)}</b>`}
-    const card=d=>`<div class="dl">${dealQ&&!dealsAl?`<div class="dl-qa">${AIRLINES[d.al]}${own.has(d.k)?' · <b>sua</b>':''}</div>`:''}<div class="dl-r"><span class="dl-ap">${HOME()} ⇄ <b>${d.ap}</b> ${CITY[d.ap]}</span><em class="dl-c ${d.cat}">${d.cat==='nac'?'Nacional':d.cat==='reg'?'Américas':'Longa distância'}</em></div>
+    const card=d=>`<div class="dl">${dealQ&&!dealsAl?`<div class="dl-qa">${AIRLINES[d.al]}${own.has(d.k)?' · <b>sua</b>':''}</div>`:''}<div class="dl-r"><span class="dl-ap">${d.ls[0].tag?`<b>${d.ls[0].ap}</b> ⇄ ${HOME()} ⇄ <b>${d.ls[0].to}</b> ${CITY[d.ls[0].ap]} – ${CITY[d.ls[0].to]}`:`${HOME()} ⇄ <b>${d.ap}</b> ${CITY[d.ap]}`}</span><em class="dl-c ${d.cat}">${d.cat==='nac'?'Nacional':d.cat==='reg'?'Américas':'Longa distância'}</em></div>
       <div class="dl-i"><span>${freqTxt(d)}</span><span>classe ${Math.min(...d.cls)}${d.cls.length>1?'–'+Math.max(...d.cls):''}</span><span>~${money(Math.round(d.rev))}/sem</span></div>
       ${own.has(d.k)?(()=>{const fl=flights.find(x=>x.k===d.k);return fl?phHTML(fl.al,model(fl)):''})():''}${FLEETC[d.al]?`<div class="dl-kit">${[['a','Frota atual',FLEETR[d.al]],['c','Frota clássica',fleetFor(d.al,d.k,true)]].map(([v,t,L])=>`<button data-kit="${d.k}|${v}" class="${(kitC(d.k)?'c':'a')===v?'on':''}"><b>${t}</b><small>${L.join(' · ')}</small></button>`).join('')}</div>`:''}${own.has(d.k)?`<div class="dl-on">✓ Em operação · ${nPl(d.k)} avi${nPl(d.k)>1?'ões':'ão'}</div><button class="dl-b dl-cx" data-cx="${d.k}">${dealAsk==='cx'+d.k?'Confirmar desacordo':'Desacordo comercial'} · recebe ${money(refundOf(d.k))}</button>${camp.money>=d.price?`<button class="dl-b dl-more" data-buy="${d.k}+">${dealAsk===d.k+'+'?'Confirmar':'+ Mais um avião'} · ${money(d.price)}</button>`:`<span class="dl-p">+ avião ${money(d.price)}<small>faltam ${money(d.price-camp.money)}</small></span>`}`:btn(d.k,d.price)}</div>`;
   {const q=$('dlQ');if(q){q.hidden=!!dealsAl;if(!dealsAl&&q.value!==dealQ)q.value=dealQ}}
   if(!dealsAl&&dealQ){const n=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),t=n(dealQ).trim();
-    const R=L.filter(d=>[d.ap,CITY[d.ap],AIRLINES[d.al],d.al].some(v=>n(v).includes(t))).sort((a,b)=>(own.has(a.k)-own.has(b.k))||a.price-b.price).slice(0,40);
+    const R=L.filter(d=>[d.ap,CITY[d.ap],d.to,CITY[d.to],AIRLINES[d.al],d.al].some(v=>n(v).includes(t))).sort((a,b)=>(own.has(a.k)-own.has(b.k))||a.price-b.price).slice(0,40);
     $('dlList').innerHTML=`<div class="dl-sum">${R.length?R.length+(R.length===40?'+':'')+' rota'+(R.length>1?'s':'')+' para “'+dealQ.replace(/[<>&]/g,'')+'”':'Nenhuma rota para “'+dealQ.replace(/[<>&]/g,'')+'”'}</div>`+R.map(card).join('');return}
   if(dealsAl){
     const al=dealsAl,ds=L.filter(d=>d.al===al).sort((a,b)=>a.price-b.price),av=ds.filter(d=>!own.has(d.k)),mi=ds.filter(d=>own.has(d.k));
@@ -3962,7 +3968,7 @@ var started=false;
 var cvTitle=$('cvTitle'),cvSub=$('cvSub');
 cvTitle.innerHTML=flapRow(9);cvSub.innerHTML=flapRow(22);
 setTimeout(()=>setFlaps(cvTitle.firstChild,"DEPARTURE"),300);
-var promo=()=>{const l=(flights||[]).filter(f=>f.state==='inbound'||f.state==='parked').sort((a,b)=>a.depSched-b.depSched).slice(0,20).map(f=>norm(`${fmt(f.depSched)} ${(SHORTCITY[CITY[f.ap]]||CITY[f.ap])}`,16)+norm(f.depNo,6));return l.length?l:['DEPARTURE GALEAO']};
+var promo=()=>{const l=(flights||[]).filter(f=>f.state==='inbound'||f.state==='parked').sort((a,b)=>a.depSched-b.depSched).slice(0,20).map(f=>norm(`${fmt(f.depSched)} ${(SHORTCITY[CITY[dA(f)]]||CITY[dA(f)])}`,16)+norm(f.depNo,6));return l.length?l:['DEPARTURE GALEAO']};
 var pi=0;var cycle=()=>{if(started)return;{const P=promo();setFlaps(cvSub.firstChild,P[pi++%P.length])};setTimeout(cycle,3200)};setTimeout(cycle,900);
 var playedOnce=false;
 function startGame(){
