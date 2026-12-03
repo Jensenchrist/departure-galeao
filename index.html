@@ -1168,7 +1168,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796249716';
+var APPV='1796339335';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2476,7 +2476,8 @@ function openCardUp(f){tab='dep';detailMode='data';sel=f;
 side.addEventListener('transitionend',e=>{if(e.target===side&&!side.classList.contains('open')&&side.classList.contains('fromB')){side.style.transition='none';side.classList.remove('fromB');void side.offsetWidth;side.style.transition=''}});
 // portão do hangar: abre (fundo escuro) quando um avião está entrando, dentro ou saindo
 var hgDoorEls=[];
-function hgDoors(){const W=LAY.W,H=LAY.H;LAY.hgV.forEach((v,i)=>{let el=hgDoorEls[i];
+function hgDoors(){if(LAY.id===1){hgDoorEls.forEach(e=>e&&e.remove());hgDoorEls=[];return}   // portão já recortado no mapa
+  const W=LAY.W,H=LAY.H;LAY.hgV.forEach((v,i)=>{let el=hgDoorEls[i];
   if(!el){el=document.createElement('i');el.className='hgd';el.innerHTML='<b></b>';$('planes').prepend(el);hgDoorEls[i]=el}
   const f=flights&&flights.find(f=>f.hg===i&&(f.state==='hangar'||f.state==='toHg'||f.state==='fromHg'));
   if(f){const dw=spr(f)[f.cls-1][0]*PS()+14;el._w=dw}
