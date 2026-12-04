@@ -1181,7 +1181,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796341899';
+var APPV='1796347388';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1441,7 +1441,9 @@ var vOf=f=>{if(f.mdl&&MCLS[f.mdl]){const M=MSP(f.mdl),L=M.s;let h=0;for(const ch
 var spr=f=>{const t=(f.mk==='B'?SPRB:SPR).slice(),v=vOf(f);t[f.cls-1]=[v[1],v[2]];
   // mapa novo: tamanhos guiados pelos aviões pintados (747 ≈ 112,6 e classe 1 ≈ 72,6 de comprimento)
   if(LAY.cmp){const c=f.cls-1,L=t[c][1]*PS(),k=(72.6+(L-64)*.4)/L;t[c]=[t[c][0]*k,t[c][1]*k]}return t};
-var pimg=f=>{const n=vOf(f)[0];return n+'.png?v='+(n.startsWith('k_')?'k3':'4')};
+// pinturas próprias por companhia: arquivo k_xxx_AL.png (mesmo tamanho do kit branco); sem pintura usa o avião branco
+var LIV={AZ:['k_md80','k_dc8','k_d10','k_md11','k_742']};
+var pimg=f=>{let n=vOf(f)[0];if(f.al&&LIV[f.al]&&LIV[f.al].includes(n))n+='_'+f.al;return n+'.png?v='+(n.startsWith('k_')?'k3':'4')};
 var model=f=>vOf(f)[3]||(f.mk==='B'?MODB:MODA)[f.cls-1];
 // fotos reais das aeronaves (Wikimedia Commons, licença livre, com crédito); só para rotas compradas, buscadas na hora
 var PHOTO=(()=>{try{return JSON.parse(localStorage.getItem('departure_photos')||'{}')}catch(e){return {}}})(),PHQ={};

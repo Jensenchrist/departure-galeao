@@ -130,3 +130,8 @@ Atualizado em 29/11/2026.
 ## Escandinávia (2/dez)
 - Acordos novos: SAS Rio–Oslo (OSL) e Rio–Estocolmo (ARN), DC-8/DC-10-30; Finnair (AY) liberada sempre (como a AeroPerú) com Rio–Helsinque (frota DC-8/DC-10-30/MD-11).
 - Frota da SAS virou só longo curso (DC-8, DC-10-30): MD-80 e Caravelle não cruzam o Atlântico.
+
+## Pinturas por companhia (3/dez)
+- `LIV` no index: companhia → kits com pintura própria. Arquivo `k_xxx_AL.png`, mesmo tamanho em pixels do kit branco (o desenho é esticado para as proporções do kit). Sem pintura, usa o branco.
+- Só aparece com a frota **Clássica** escolhida no acordo (`camp.kit[k]='c'`); a Atual usa A330/A350 etc.
+- Alitalia (AZ) pronta: MD-80, DC-8, DC-10-30, MD-11, 747-200. Processo: fundo branco → transparente (flood a partir das bordas), recorte, redimensiona para o tamanho do kit, paleta 255 cores.
