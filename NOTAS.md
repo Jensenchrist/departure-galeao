@@ -135,3 +135,9 @@ Atualizado em 29/11/2026.
 - `LIV` no index: companhia → kits com pintura própria. Arquivo `k_xxx_AL.png`, mesmo tamanho em pixels do kit branco (o desenho é esticado para as proporções do kit). Sem pintura, usa o branco.
 - Só aparece com a frota **Clássica** escolhida no acordo (`camp.kit[k]='c'`); a Atual usa A330/A350 etc.
 - Alitalia (AZ) pronta: MD-80, DC-8, DC-10-30, MD-11, 747-200. Processo: fundo branco → transparente (flood a partir das bordas), recorte, redimensiona para o tamanho do kit, paleta 255 cores.
+
+## Bases brancas novas (5/dez)
+- Auditoria dos sprites: os 34 do `KIT` já eram brancos; nos genéricos, A330-900 (Airbus cls5), 737-700 (Boeing cls1), 737-800 (Boeing cls2) e 767-300 (Boeing cls4) só tinham versão colorida (cauda azul/vermelha/marinho).
+- Novos sprites brancos, mesmo estilo dos `n*`: `n12` 737-800, `n13` 737-700, `n14` 767-300, `n15` A330-900. `VARS` agora aponta para eles (um sprite por classe); `p5`, `p5_1`, `b1`, `b1_1`, `b2`, `b2_1`, `b4`, `b4_1` ficam no repositório mas sem uso.
+- Decisão: aviões todos brancos e a companhia é identificada pelo logo no fuselagem (em vez de pintura por IA). Os `_AZ` ficam como estão até o logo entrar.
+- Pendente: teste do logo no fuselagem (começar pelo 747 com `logos/AZ.png`); CRJ-200/900 ainda usam o desenho do Fokker 100; `n8` tem uma ponta de asa levemente avermelhada.
