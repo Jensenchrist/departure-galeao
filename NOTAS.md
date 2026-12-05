@@ -141,3 +141,13 @@ Atualizado em 29/11/2026.
 - Novos sprites brancos, mesmo estilo dos `n*`: `n12` 737-800, `n13` 737-700, `n14` 767-300, `n15` A330-900. `VARS` agora aponta para eles (um sprite por classe); `p5`, `p5_1`, `b1`, `b1_1`, `b2`, `b2_1`, `b4`, `b4_1` ficam no repositório mas sem uso.
 - Decisão: aviões todos brancos e a companhia é identificada pelo logo no fuselagem (em vez de pintura por IA). Os `_AZ` ficam como estão até o logo entrar.
 - Pendente: teste do logo no fuselagem (começar pelo 747 com `logos/AZ.png`); CRJ-200/900 ainda usam o desenho do Fokker 100; `n8` tem uma ponta de asa levemente avermelhada.
+
+## Logo no dorso do fuselagem (5/dez)
+- Regra: um logo só, centralizado no eixo, no meio do trecho reto do fuselagem, espessura ~46% da largura, lendo da cauda para a proa. Posição calculada da silhueta do sprite (`roofBuild`), sem número por modelo.
+- Montado por canvas na hora (cache `COMP`), sem arquivo novo por companhia. `ROOF = {AL:{roof:'#cor', crop:[x0,y0,x1,y1]}}`: companhias com logo no dorso. Hoje: AZ, LH e KL.
+- `roof` tinge só a faixa do fuselagem (mantém sombreado e deixa janelas/para-brisa escuros). KL = azul `#00A1DE`.
+- Regra de contraste: se a cor dominante do logo é parecida com o fundo (distância RGB < 110), o logo vira de uma cor só (branco sobre escuro, escuro sobre claro). KL sai com logo branco no dorso azul.
+- `crop` recorta o logo quando o arquivo tem mais do que a marca (KL: só o "KLM", sem coroa e sem "Royal Dutch Airlines").
+- `LIV` ficou vazio: os `_AZ` antigos (pintura por IA) não são mais usados. `pimgP(f)` = sprite simples; `pimg(f)` devolve o composto quando pronto. O elemento do avião troca o `src` sozinho quando o composto fica pronto (`el._ru`).
+- Para ligar outra companhia: incluir em `ROOF` (e `roof` se o dorso não for branco). O logo precisa estar carregado (`LOGO[al]`).
+- Limite: o texto do logo gira junto com o avião (de cabeça para baixo quando ele aponta para o oeste).
