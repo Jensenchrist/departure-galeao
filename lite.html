@@ -1190,7 +1190,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796507217';
+var APPV='1796508137';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1457,7 +1457,7 @@ var pimgP=f=>{let n=vOf(f)[0];if(f.al&&LIV[f.al]&&LIV[f.al].includes(n))n+='_'+f
 // ===== Logo no dorso do fuselagem (sprite branco + cor do dorso + logo) =====
 // Tudo por canvas na hora: nenhuma imagem nova por companhia. Posição e tamanho vêm da silhueta do sprite.
 // Regra de contraste: se o logo tem a cor do fundo onde cai, ele vira uma versão de uma cor só (branca sobre escuro, escura sobre claro).
-var ROOF={AZ:{},LH:{},KL:{roof:'#00A1DE',crop:[28,260,728,436]}};
+var ROOF={AZ:{},LH:{},KL:{roof:'#00A1DE',crop:[28,260,728,436]},AD:{},RG:{crop:[0,165,509,253]},G3:{},SC:{},VP:{},LA:{},H2:{},LB:{}};
 var COMP={},COMPB={};
 function roofRGB(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function roofBuild(base,lg,cfg){

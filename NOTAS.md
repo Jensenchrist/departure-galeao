@@ -151,3 +151,6 @@ Atualizado em 29/11/2026.
 - `LIV` ficou vazio: os `_AZ` antigos (pintura por IA) não são mais usados. `pimgP(f)` = sprite simples; `pimg(f)` devolve o composto quando pronto. O elemento do avião troca o `src` sozinho quando o composto fica pronto (`el._ru`).
 - Para ligar outra companhia: incluir em `ROOF` (e `roof` se o dorso não for branco). O logo precisa estar carregado (`LOGO[al]`).
 - Limite: o texto do logo gira junto com o avião (de cabeça para baixo quando ele aponta para o oeste).
+
+## Logo no dorso: companhias brasileiras e vizinhas (5/dez)
+Ligado em `ROOF`: AD Azul, RG Varig (recorte só da palavra), G3 GOL, SC Cruzeiro, VP Vasp, LA LATAM, H2 Sky Airline, LB Lloyd Aéreo Boliviano (além de AZ, LH, KL). Todas com dorso branco. TAM (JJ) não tem arquivo de logo em `logos/`.
