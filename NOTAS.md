@@ -157,3 +157,6 @@ Ligado em `ROOF`: AD Azul, RG Varig (recorte só da palavra), G3 GOL, SC Cruzeir
 
 ## Pinturas feitas à mão (6/dez)
 Jeferson pintou à mão: Alitalia em 737-300 (k_733), 747-200 (k_742), 767-300 (n14), A330-900 (n15), DC-10-30 (k_d10), DC-8 (k_dc8), MD-11 (k_md11), MD-80 (k_md80) e Lufthansa em 747-200 e DC-10-30. Arquivos `<base>_AZ.png` / `<base>_LH.png` (mesmo tamanho do sprite base, imagem encaixada e centrada). Ligados em `LIV` (AZ e LH); onde há pintura própria o logo no dorso (`ROOF`) é ignorado (`roofGet` devolve null para URL `_XX.png`). Outros modelos dessas companhias continuam com base branca + logo.
+
+## Lufthansa pintada à mão (6/dez)
+Pinturas do Jeferson ligadas em `LIV.LH`: 707-320B (k_703), 747-200 (k_742), 747-8 (n0, sprite genérico classe 7), A310 (k_a31), A330-300 (n8, sprite genérico classe 4), A340-300 (k_343), DC-10-30 (k_d10) e a imagem "Md_80" (formato 727) em k_722. A350-900 (n6) ainda usa base branca + logo.
