@@ -1190,7 +1190,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796583260';
+var APPV='1796583747';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3998,7 +3998,7 @@ function hrStep(){
     const have=new Set([...box.children].map(im=>im.dataset.k));
     for(const k of want){if(have.has(k))continue;const [tx,ty]=k.split('_').map(Number),w=Math.min(HR_T,W-tx*HR_T),h=Math.min(HR_T,H-ty*HR_T),im=new Image();
       im.dataset.k=k;im.decoding='async';im.alt='';im.style.cssText=`left:${tx*HR_T/W*100}%;top:${ty*HR_T/H*100}%;width:${(w+.4)/W*100}%;height:${(h+.4)/H*100}%;opacity:0;transition:opacity .25s`;
-      im.onload=()=>{im.style.opacity=1};im.src=`hr/${v}/${k}.jpg?v=5`;box.appendChild(im)}}
+      im.onload=()=>{im.style.opacity=1};im.src=`hr/${v}/${k}.jpg?v=6`;box.appendChild(im)}}
 }
 
 // círculo que desliza até a aba aberta na barra de baixo

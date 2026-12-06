@@ -164,3 +164,6 @@ A350-900 pintado (n6_LH.png) ligado em LIV.LH.
 
 ## GOL pintada à mão (6/dez)
 737-700 (n13_G3), 737-800 (n12_G3, também padrão do sprite n12) e 737 MAX 8 (n12_G3_737MAX8). LIV aceita chave 'sprite|modelo' para separar modelos que dividem o mesmo sprite.
+
+## Tiles HR sem o mapa velho (6/dez)
+- `tools/mapa_build.py` com `MIX=False`: os tiles HR saem só do mapa novo ampliado (Lanczos + nitidez). A mistura com o mapa velho deixava aparecer, de noite, o quartel de bombeiros e as portas de hangar antigas (o escuro escondia a diferença). Para ficar nítido de verdade, precisa de um export em alta do Jeferson (≈4× = 7060×2812 deitado).

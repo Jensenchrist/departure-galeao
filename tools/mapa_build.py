@@ -59,8 +59,10 @@ def oldcanvas(v):
   for f in os.listdir(O+'hr/'+v):
     tx,ty=map(int,f[:-4].split('_')); c.paste(Image.open(O+'hr/%s/%s'%(v,f)),(tx*512,ty*512))
   return c
+MIX=False   # True = usa o mapa velho nítido onde nada mudou (cuidado: no escuro da noite ele deixa passar coisa velha)
 def merge(v,newP,oldP):
-  up=newP.resize((CW,CH),Image.BICUBIC)
+  up=newP.resize((CW,CH),Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2.2,percent=70,threshold=2))
+  if not MIX: return up
   # change mask in portrait low-res space, old region only
   o=oldP.convert('RGB').resize((W*2,OH*2),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.5))
   n=newP.resize((W*2,round(H*2)),Image.LANCZOS).crop((0,0,W*2,OH*2)).filter(ImageFilter.GaussianBlur(1.5))
