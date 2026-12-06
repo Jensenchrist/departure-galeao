@@ -154,3 +154,6 @@ Atualizado em 29/11/2026.
 
 ## Logo no dorso: companhias brasileiras e vizinhas (5/dez)
 Ligado em `ROOF`: AD Azul, RG Varig (recorte só da palavra), G3 GOL, SC Cruzeiro, VP Vasp, LA LATAM, H2 Sky Airline, LB Lloyd Aéreo Boliviano (além de AZ, LH, KL). Todas com dorso branco. TAM (JJ) não tem arquivo de logo em `logos/`.
+
+## Pinturas feitas à mão (6/dez)
+Jeferson pintou à mão: Alitalia em 737-300 (k_733), 747-200 (k_742), 767-300 (n14), A330-900 (n15), DC-10-30 (k_d10), DC-8 (k_dc8), MD-11 (k_md11), MD-80 (k_md80) e Lufthansa em 747-200 e DC-10-30. Arquivos `<base>_AZ.png` / `<base>_LH.png` (mesmo tamanho do sprite base, imagem encaixada e centrada). Ligados em `LIV` (AZ e LH); onde há pintura própria o logo no dorso (`ROOF`) é ignorado (`roofGet` devolve null para URL `_XX.png`). Outros modelos dessas companhias continuam com base branca + logo.

@@ -1181,7 +1181,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796508137';
+var APPV='1796573280';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1442,7 +1442,7 @@ var spr=f=>{const t=(f.mk==='B'?SPRB:SPR).slice(),v=vOf(f);t[f.cls-1]=[v[1],v[2]
   // mapa novo: tamanhos guiados pelos aviões pintados (747 ≈ 112,6 e classe 1 ≈ 72,6 de comprimento)
   if(LAY.cmp){const c=f.cls-1,L=t[c][1]*PS(),k=(72.6+(L-64)*.4)/L;t[c]=[t[c][0]*k,t[c][1]*k]}return t};
 // pinturas próprias por companhia: arquivo k_xxx_AL.png (mesmo tamanho do kit branco); sem pintura usa o avião branco
-var LIV={};
+var LIV={AZ:['k_733','k_742','n14','n15','k_d10','k_dc8','k_md11','k_md80'],LH:['k_742','k_d10']};
 var pimgP=f=>{let n=vOf(f)[0];if(f.al&&LIV[f.al]&&LIV[f.al].includes(n))n+='_'+f.al;return n+'.png?v='+(n.startsWith('k_')?'k3':'4')};
 // ===== Logo no dorso do fuselagem (sprite branco + cor do dorso + logo) =====
 // Tudo por canvas na hora: nenhuma imagem nova por companhia. Posição e tamanho vêm da silhueta do sprite.
@@ -1502,7 +1502,7 @@ function roofTry(al,u,k){
   if(!lg||!b.complete||!b.naturalWidth)return;
   var r=null;try{r=roofBuild(b,lg,ROOF[al])}catch(e){}
   COMP[k]=r||u}
-function roofGet(al,u){if(!al||!ROOF[al])return null;var k=u+'|'+al;if(COMP[k])return COMP[k];roofTry(al,u,k);return COMP[k]||null}
+function roofGet(al,u){if(!al||!ROOF[al]||u.indexOf('_'+al+'.png')>0)return null;var k=u+'|'+al;if(COMP[k])return COMP[k];roofTry(al,u,k);return COMP[k]||null}
 var pimg=f=>{const u=pimgP(f);return roofGet(f.al,u)||u};
 var model=f=>vOf(f)[3]||(f.mk==='B'?MODB:MODA)[f.cls-1];
 // fotos reais das aeronaves (Wikimedia Commons, licença livre, com crédito); só para rotas compradas, buscadas na hora
@@ -2499,7 +2499,7 @@ function drawPlanes(){
     if(!p||f.state==="gone")continue;
     live.add(f.i);
     let el=planeEls.get(f.i);
-    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div><i class="nl"><b class="nr"></b><b class="ng"></b><b class="zsl"></b><b class="sr"></b><b class="stl"></b><b class="bk"></b></i>`;planesEl.appendChild(el);planeEls.set(f.i,el);{const u0=pimgP(f);if(ROOF[f.al]&&!COMP[u0+'|'+f.al])el._ru=u0}}
+    if(!el){el=document.createElement('div');el.className='pl';el.innerHTML=`<img src="${pimg(f)}" alt=""><i class="ll"></i><div class="tag" hidden></div><i class="nl"><b class="nr"></b><b class="ng"></b><b class="zsl"></b><b class="sr"></b><b class="stl"></b><b class="bk"></b></i>`;planesEl.appendChild(el);planeEls.set(f.i,el);{const u0=pimgP(f);if(ROOF[f.al]&&u0.indexOf('_'+f.al+'.png')<0&&!COMP[u0+'|'+f.al])el._ru=u0}}
     if(el._ru){const v=roofGet(f.al,el._ru);if(v){el.firstChild.src=v;el._ru=0}}
     const wpx=spr(f)[f.cls-1][0]*PS();
     el.style.left=(p.x/W*100)+'%';el.style.top=(p.y/H*100)+'%';el.style.width=(wpx/W*100)+'%';
