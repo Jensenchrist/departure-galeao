@@ -1190,7 +1190,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796583747';
+var APPV='1796587320';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2524,7 +2524,7 @@ function drawPlanes(){
     // luzes de navegação: vermelha na asa esquerda, verde na direita, beacon vermelho piscando com motor ligado, strobes brancos na pista
     {const nl=el.lastChild,g=gid(f.g),rw=Math.abs(p.x-g.rx)<60,mv=!!f.path&&!['parked','hangar','lineup'].includes(f.state)||f.state==='lineup',
       c='nl'+(f.state!=='hangar'?' on':'')+(mv?' bc':'')+((f.state==='takeoff'||f.state==='approach'||rw&&(f.state==='arriving'||f.state==='departing'||f.state==='lineup'))?' st':'');
-     if(nl.className!==c)nl.className=c;if(!nl._tp){const T=tipsOf(el.firstChild.getAttribute('src'));if(T){nl._tp=1;nl.style.cssText+=`;--lx:${T.lx.toFixed(1)}%;--ly:${T.ly.toFixed(1)}%;--rx:${T.rx.toFixed(1)}%;--ry:${T.ry.toFixed(1)}%;--ty:${T.ty.toFixed(1)}%`}}const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
+     if(nl.className!==c)nl.className=c;{const sr=el.firstChild.getAttribute('src');if(nl._tp!==sr){const T=tipsOf(sr);if(T){nl._tp=sr;nl.style.cssText+=`;--lx:${T.lx.toFixed(1)}%;--ly:${T.ly.toFixed(1)}%;--rx:${T.rx.toFixed(1)}%;--ry:${T.ry.toFixed(1)}%;--ty:${T.ty.toFixed(1)}%`}}}const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
     const tg=el.querySelector('.tag'),show=sel&&sel.i===f.i;
     tg.hidden=!show;if(show){tg.textContent=`${f.state==="arriving"?f.arrNo:f.depNo}`;const [sw,sl]=spr(f)[f.cls-1],hr=p.h*Math.PI/180,half=(Math.abs(Math.cos(hr))*sl+Math.abs(Math.sin(hr))*sw)/2*p.s;tg.style.cssText=ROTM?(()=>{const hx=(Math.abs(Math.sin(hr))*sl+Math.abs(Math.cos(hr))*sw)/2*p.s;return `left:${50-hx/sw*100-6}%;top:50%;transform:translate(-50%,-50%) rotate(90deg)`})():`left:50%;top:${50+half/sl*100+3}%`}
   }
@@ -3959,12 +3959,16 @@ function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:
   const pk=flights.find(f=>f.cls&&f.state==='parked'&&f.stand===s.n);
   let busy=false;
   if(pf&&now<pf._pb.end&&pf.path&&now>=pf.path.segs[0].t){busy=true;
-    // engatado, empurrando: o trator pivota no trem do nariz e abre para fora da curva
-    const p=pose(pf),L=spr(pf)[pf.cls-1][1]*PS(),P=pf.path;let ci=P.segs.findIndex(x=>now<x.t+x.d);if(ci<0)ci=0;
-    const nx=P.segs[Math.min(ci+1,P.segs.length-1)],dh=(((nx.h-P.segs[ci].h)%360)+540)%360-180;
-    const tgt=Math.abs(dh)>.5?-Math.sign(dh)*Math.min(32,Math.atan(.4*L/30)*180/Math.PI):0;
-    pf._phi=pf._phi==null?0:pf._phi+(tgt-pf._phi)*.12;
-    const hb=p.h+pf._phi,n=hv(p.h,L/2-1,0),d=hv(hb,tl/2,0);q={x:p.x+n[0]+d[0],y:p.y+n[1]+d[1],h:hb+180}}
+    // engatado, empurrando: o trator é como carreta presa no trem do nariz — o engate (H) arrasta o trator,
+    // que vai seguindo o rastro do bico (curva de perseguição), sem girar junto com o avião
+    const p=pose(pf),L=spr(pf)[pf.cls-1][1]*PS(),n=hv(p.h,L/2-2,0),H=[p.x+n[0],p.y+n[1]],dd=tl/2+2;
+    let T=pf._tqt!=null&&now-pf._tqt<1?pf._tq:null;pf._tqt=now;
+    if(!T||Math.abs(Math.hypot(T[0]-H[0],T[1]-H[1])-dd)>dd*2){const f=hv(p.h,dd,0);T=[H[0]+f[0],H[1]+f[1]]}
+    let vx=T[0]-H[0],vy=T[1]-H[1];const m=Math.hypot(vx,vy)||1;vx/=m;vy/=m;
+    // limite do engate: no máximo 70° de dobra entre o trator e o avião
+    let a=Math.atan2(vx,-vy)*180/Math.PI,rel=((a-p.h)%360+540)%360-180;if(Math.abs(rel)>70){a=p.h+Math.sign(rel)*70;const v=hv(a,1,0);vx=v[0];vy=v[1]}
+    T=[H[0]+vx*dd,H[1]+vy*dd];pf._tq=T;
+    q={x:T[0],y:T[1],h:a+180}}
   else if(pf&&now<pf._pb.end+3*k){
     // desengata: dá ré para longe do bico e volta andando para a caixa
     const L=spr(pf)[pf.cls-1][1]*PS(),b=pf._pb,n=hv(b.h,L/2-1+tl/2,0),D=[b.x+n[0],b.y+n[1]],Q=[B[0],B[1]+bs*24],hT=b.h+180;
