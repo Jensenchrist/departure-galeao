@@ -161,3 +161,6 @@ Jeferson pintou à mão: Alitalia em 737-300 (k_733), 747-200 (k_742), 767-300 (
 ## Lufthansa pintada à mão (6/dez)
 Pinturas do Jeferson ligadas em `LIV.LH`: 707-320B (k_703), 747-200 (k_742), 747-8 (n0, sprite genérico classe 7), A310 (k_a31), A330-300 (n8, sprite genérico classe 4), A340-300 (k_343), DC-10-30 (k_d10) e a imagem "Md_80" (formato 727) em k_722. A350-900 (n6) ainda usa base branca + logo.
 A350-900 pintado (n6_LH.png) ligado em LIV.LH.
+
+## GOL pintada à mão (6/dez)
+737-700 (n13_G3), 737-800 (n12_G3, também padrão do sprite n12) e 737 MAX 8 (n12_G3_737MAX8). LIV aceita chave 'sprite|modelo' para separar modelos que dividem o mesmo sprite.
