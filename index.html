@@ -1181,7 +1181,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796588108';
+var APPV='1796600801';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2278,8 +2278,10 @@ function toHangarV(f){const s=STANDS[f.stand-1],g=grpOf(s);const fr=LAY.hgV.map(
   // empurra até a faixa do pátio, segue a linha amarela e entra de bico no hangar
   const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=s.ax?pushB(f,s):pushArc(f,s,v.dir<0?-1:1,pbR(f)),segs=pa.segs;
   segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});
-  segsAlong(fillet(s.ax?[...bFwd(s),ap]:[pa.end,ap],40),260,segs);
-  segs.push({b,d:Math.max(.3,dist(ap,b)/110),e:'out'});f.path=mkPath(a,segs,now,hd);f.path.pbEnd=f.path.segs[pa.n-1].t+f.path.segs[pa.n-1].d;pbMark(f,s,f.path,pa.n);f.state='toHg';f.svs=null;dirty=true;return true}
+  // rebocado: o trator não solta depois do pushback — puxa o avião (motores e luzes apagados) até a porta do hangar
+  segsAlong(fillet(s.ax?[...bFwd(s),ap]:[pa.end,ap],40),140,segs);const nT=segs.length;
+  segs.push({b,d:Math.max(.5,dist(ap,b)/60),e:'out'});f.path=mkPath(a,segs,now,hd);f.path.pbEnd=f.path.segs[pa.n-1].t+f.path.segs[pa.n-1].d;
+  pbMark(f,s,f.path,nT);f._pb.tow=f.path.pbEnd;{const gT=f.path.segs[nT-1];f._pb.end=gT.t+gT.d}f.state='toHg';f.svs=null;dirty=true;return true}
 function toHangar(f){if(LAY.hgV)return toHangarV(f);const s=STANDS[f.stand-1],g=grpOf(s);let i=-1;for(let k=0;k<LAY.hg.length;k++)if(!hgBusy(k)){i=k;break}if(i<0)return false;
   const a=parkPos(f,s),b=hgPos(f,i),hy=LAY.hg[i],hd=headOf(s),e=hgEntry(g,hy),ap=[LAY.hgAp||b[0]+40,hy];s.res=null;f.stand=null;f.hg=i;
   // pátio → linha amarela até a entrada da pista → anda pela pista até o hangar → entra de bico
@@ -2521,7 +2523,7 @@ function drawPlanes(){
      const o=on?((rw?.5:.35)+(rw?.5:.4)*NT).toFixed(2):'0';if(ll.style.opacity!==o)ll.style.opacity=o;if(on)ll.style.transform=`rotate(${p.h}deg) scale(${p.s})`}
     // luzes de navegação: vermelha na asa esquerda, verde na direita, beacon vermelho piscando com motor ligado, strobes brancos na pista
     {const nl=el.lastChild,g=gid(f.g),rw=Math.abs(p.x-g.rx)<60,mv=!!f.path&&!['parked','hangar','lineup'].includes(f.state)||f.state==='lineup',
-      c='nl'+(f.state!=='hangar'?' on':'')+(mv?' bc':'')+((f.state==='takeoff'||f.state==='approach'||rw&&(f.state==='arriving'||f.state==='departing'||f.state==='lineup'))?' st':'');
+      c='nl'+(f.state!=='hangar'&&f.state!=='toHg'?' on':'')+(mv&&f.state!=='toHg'?' bc':'')+((f.state==='takeoff'||f.state==='approach'||rw&&(f.state==='arriving'||f.state==='departing'||f.state==='lineup'))?' st':'');
      if(nl.className!==c)nl.className=c;{const sr=el.firstChild.getAttribute('src');if(nl._tp!==sr){const T=tipsOf(sr);if(T){nl._tp=sr;nl.style.cssText+=`;--lx:${T.lx.toFixed(1)}%;--ly:${T.ly.toFixed(1)}%;--rx:${T.rx.toFixed(1)}%;--ry:${T.ry.toFixed(1)}%;--ty:${T.ty.toFixed(1)}%`}}}const tr=`rotate(${p.h}deg) scale(${p.s})`;if(nl._t!==tr){nl._t=tr;nl.style.transform=tr}}
     const tg=el.querySelector('.tag'),show=sel&&sel.i===f.i;
     tg.hidden=!show;if(show){tg.textContent=`${f.state==="arriving"?f.arrNo:f.depNo}`;const [sw,sl]=spr(f)[f.cls-1],hr=p.h*Math.PI/180,half=(Math.abs(Math.cos(hr))*sl+Math.abs(Math.sin(hr))*sw)/2*p.s;tg.style.cssText=ROTM?(()=>{const hx=(Math.abs(Math.sin(hr))*sl+Math.abs(Math.cos(hr))*sw)/2*p.s;return `left:${50-hx/sw*100-6}%;top:50%;transform:translate(-50%,-50%) rotate(90deg)`})():`left:50%;top:${50+half/sl*100+3}%`}
@@ -3960,19 +3962,25 @@ function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:
     // engatado, empurrando: o trator é como carreta presa no trem do nariz — o engate (H) arrasta o trator,
     // que vai seguindo o rastro do bico (curva de perseguição), sem girar junto com o avião
     const p=pose(pf),L=spr(pf)[pf.cls-1][1]*PS(),n=hv(p.h,L/2-2,0),H=[p.x+n[0],p.y+n[1]],dd=tl/2+2;
+    if(pf._pb.tow&&now>pf._pb.tow){
+      // rebocando de frente: o trator vai na frente do bico, apontado para onde o bico vai passar
+      const q2=poseAt(pf,now+.35),n2=hv(q2.h,L/2-2,0),H2=[q2.x+n2[0],q2.y+n2[1]];let vx=H2[0]-H[0],vy=H2[1]-H[1],m=Math.hypot(vx,vy);
+      if(m<.5){const v=hv(p.h,1,0);vx=v[0];vy=v[1];m=1}vx/=m;vy/=m;let a=Math.atan2(vx,-vy)*180/Math.PI,rel=dAng(p.h,a);if(Math.abs(rel)>70)a=p.h+Math.sign(rel)*70;
+      const u=clamp((now-pf._pb.tow)/.7,0,1),hh=a+180-180*EASE.io(u),v=hv(a,dd,0),Tt=[H[0]+v[0],H[1]+v[1]];pf._tq=Tt;pf._tqt=now;q={x:Tt[0],y:Tt[1],h:hh}}   // na parada, o trator gira para ficar de frente
+    else{
     let T=pf._tqt!=null&&now-pf._tqt<1?pf._tq:null;pf._tqt=now;
     if(!T||Math.abs(Math.hypot(T[0]-H[0],T[1]-H[1])-dd)>dd*2){const f=hv(p.h,dd,0);T=[H[0]+f[0],H[1]+f[1]]}
     let vx=T[0]-H[0],vy=T[1]-H[1];const m=Math.hypot(vx,vy)||1;vx/=m;vy/=m;
     // limite do engate: no máximo 70° de dobra entre o trator e o avião
     let a=Math.atan2(vx,-vy)*180/Math.PI,rel=((a-p.h)%360+540)%360-180;if(Math.abs(rel)>70){a=p.h+Math.sign(rel)*70;const v=hv(a,1,0);vx=v[0];vy=v[1]}
     T=[H[0]+vx*dd,H[1]+vy*dd];pf._tq=T;
-    q={x:T[0],y:T[1],h:a+180}}
+    q={x:T[0],y:T[1],h:a+180}}}
   else if(pf&&now<pf._pb.end+3*k){
     // desengata: dá ré para longe do bico e volta andando para a caixa
-    const L=spr(pf)[pf.cls-1][1]*PS(),b=pf._pb,n=hv(b.h,L/2-1+tl/2,0),D=[b.x+n[0],b.y+n[1]],Q=[B[0],B[1]+bs*24],hT=b.h+180;
+    const L=spr(pf)[pf.cls-1][1]*PS(),b=pf._pb,n=hv(b.h,L/2-1+tl/2,0),D=[b.x+n[0],b.y+n[1]],Q=[B[0],B[1]+bs*24],hT=b.h+(b.tow?0:180),dirS=b.tow?1:-1;
     // ré em curva: o trator gira 90° para o lado da caixa enquanto se afasta do bico
     const sd=(()=>{const v=hv(hT+90,1,0);return v[0]*(Q[0]-D[0])+v[1]*(Q[1]-D[1])>0?1:-1})(),R=14,arc=[D];let hx=hT,px=D;
-    for(let i=0;i<8;i++){const hm=hT+sd*90*(i+.5)/8,st=hv(hm,-R*Math.PI/2/8,0);px=[px[0]+st[0],px[1]+st[1]];arc.push(px)}
+    for(let i=0;i<8;i++){const hm=hT+sd*90*(i+.5)/8,st=hv(hm,dirS*R*Math.PI/2/8,0);px=[px[0]+st[0],px[1]+st[1]];arc.push(px)}
     const D1=px,hD=hT+sd*90,f1=hv(hD,10,0),T=tugPath(s.ax?[D1,[D1[0]+f1[0],D1[1]+f1[1]],[B[0],B[1]-34],B]:LAY.land?[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y],[B[0],s.y],B]:[D1,[D1[0]+f1[0],D1[1]+f1[1]],[s.x-sg*40,s.y+bs*30],[B[0],s.y+bs*30],B]),back=.45*k,dur=Math.max(.4,T.tot/160)*k,u=now-b.end;
     if(u<back){const v=EASE.io(u/back),fi=v*8,ii=Math.min(7,Math.floor(fi)),w=fi-ii;q={x:lerp(arc[ii][0],arc[ii+1][0],w),y:lerp(arc[ii][1],arc[ii+1][1],w),h:hT+sd*90*v}}
     else if(u<back+dur){const v=EASE.io((u-back)/dur),z=T.at(v*T.tot);q=v>=1?{x:B[0],y:B[1],h:hPark}:z}
