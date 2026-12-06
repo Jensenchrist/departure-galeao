@@ -1190,7 +1190,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1796587320';
+var APPV='1796588108';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1883,18 +1883,18 @@ function pbMark(f,s,P,n){const g=P.segs[n-1];f._pb={s:s.n,end:P.pbEnd,x:g.b[0],y
 // raio do pushback proporcional ao avião: o trem principal descreve a curva, sem o avião girar no lugar
 var pbR=f=>LAY.land?Math.max(50,Math.min(85,spr(f)[f.cls-1][1]*PS()*.75)):30;
 function pushArc(f,s,dirY,R){const g=grpOf(s),sg=sgOf(s),hd=headOf(s),Q=[g.lane+sg*R,s.y],C=[g.lane+sg*R,s.y-dirY*R],segs=[];
-  const p=parkPos(f,s);if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.4,dist(p,Q)/90),e:'io',h:hd});
+  const p=parkPos(f,s);if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.6,dist(p,Q)/30),e:'in',h:hd});
   let prev=Q;const a0=Math.atan2(Q[1]-C[1],Q[0]-C[0]),a1=Math.atan2(0,-sg);let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
-  for(let k=1;k<=8;k++){const a=a0+da*k/8,q=[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R],h=Math.atan2(q[0]-prev[0],-(q[1]-prev[1]))*180/Math.PI+180;segs.push({b:q,d:Math.max(.05,dist(prev,q)/60),h,e:k===8?'out':'lin'});prev=q}
+  for(let k=1;k<=8;k++){const a=a0+da*k/8,q=[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R],h=Math.atan2(q[0]-prev[0],-(q[1]-prev[1]))*180/Math.PI+180;segs.push({b:q,d:Math.max(.05,dist(prev,q)/60)*(k===8?2:1),h,e:k===8?'out':'lin'});prev=q}
   return {segs,end:prev,n:segs.length}}
 // portões do T2 (B02–B04): o avião estaciona de bico para o terminal (eixo y).
 // Pushback: ré reta até a altura da ligação, curva de ré jogando a cauda para o lado sd; depois segue de frente e entra na faixa do pátio em curva
 var arcPts=(C,R,a0,a1,n=8)=>{let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;const o=[];for(let k=1;k<=n;k++){const a=a0+da*k/n;o.push([C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R])}return o};
 var BR=40;
 function pushB(f,s){const p=parkPos(f,s),sd=s.sd,R=BR,Q=[s.x,s.br+R],C=[s.x+sd*R,s.br+R],segs=[];
-  if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.4,dist(p,Q)/90),e:'io',h:180});
+  if(dist(p,Q)>1)segs.push({b:Q,d:Math.max(.6,dist(p,Q)/30),e:'in',h:180});
   let prev=Q;const A=arcPts(C,R,Math.atan2(0,-sd),-Math.PI/2);
-  A.forEach((q,k)=>{segs.push({b:q,d:Math.max(.05,dist(prev,q)/60),h:angTo(prev,q)+180,e:k===7?'out':'lin'});prev=q});
+  A.forEach((q,k)=>{segs.push({b:q,d:Math.max(.05,dist(prev,q)/60)*(k===7?2:1),h:angTo(prev,q)+180,e:k===7?'out':'lin'});prev=q});
   segs[segs.length-1].h=sd>0?270:90;return {segs,end:prev,n:segs.length}}
 // de frente, do fim do pushback até a faixa do pátio (sentido norte)
 function bFwd(s){const g=grpOf(s),sd=s.sd,E=[s.x+sd*BR,s.br],S=[g.lane+sd*BR,s.br],C=[g.lane+sd*BR,s.br-BR];
@@ -1933,6 +1933,7 @@ function taxiOutPath(f,r,s){
   const pa=s.ax?pushB(f,s):LAY.id===1&&!s.bd?pushArc(f,s,dirY,pbR(f)):{segs:[{b:pts[0],d:1,e:'io',h:hd}],end:pts[0],n:1},segs=pa.segs;
   if(LAY.id===1)segs.push({b:pa.end,d:.7,h:segs[pa.n-1].h});   // espera o trator desengatar e sair
   segsAlong(s.ax?fillet([...bFwd(s),...pts0.slice(2)],40):fillet([pa.end,...pts.slice(1)],40),260,segs);
+  {const fi=pa.n+1;if(LAY.id===1&&segs[fi]&&!segs[fi].e){segs[fi].e='in';segs[fi].d*=2}}   // sai do lugar acelerando
   const P=mkPath(p,segs,now,hd);P.pbEnd=P.segs[pa.n-1].t+P.segs[pa.n-1].d;pbMark(f,s,P,pa.n);return P;
 }
 function takeoffPath(f,r){
@@ -1947,11 +1948,18 @@ function takeoffPath(f,r){
     {b:[RX,down?H+320:-320],d:LAY.id===1?1.1:.8,s:1.8,al:1}
   ],now,g.sg>0?270:90);
 }
+// rumo suave: dentro de cada trecho o nariz vai girando da média com o trecho anterior até a média com o próximo
+// (sem isso o avião dava "pulinhos" de 10° a cada pedaço da curva). Viradas grandes de propósito (>60°) continuam secas.
+var dAng=(a,b)=>((b-a)%360+540)%360-180;
+function segH(S,i,k){const g=S[i],pv=S[i-1],nx=S[i+1];let h0=g.h,h1=g.h;
+  if(pv&&Math.abs(dAng(pv.h,g.h))<60)h0=g.h+dAng(g.h,pv.h)/2;
+  if(nx&&Math.abs(dAng(g.h,nx.h))<60&&nx.t<=g.t+g.d+.001)h1=g.h+dAng(g.h,nx.h)/2;
+  return h0+dAng(h0,h1)*k}
 function pose(f){
   const P=f.path;if(!P)return null;
-  let g=P.segs.find(x=>now<x.t+x.d)||P.segs[P.segs.length-1];
+  let i=P.segs.findIndex(x=>now<x.t+x.d);if(i<0)i=P.segs.length-1;const g=P.segs[i];
   const k=clamp((now-g.t)/g.d,0,1),ke=EASE[g.e](k);
-  return {x:lerp(g.a[0],g.b[0],ke),y:lerp(g.a[1],g.b[1],ke),h:g.h,s:lerp(g.s0,g.s1,ke),al:lerp(g.a0,g.a1,ke)};
+  return {x:lerp(g.a[0],g.b[0],ke),y:lerp(g.a[1],g.b[1],ke),h:segH(P.segs,i,ke),s:lerp(g.s0,g.s1,ke),al:lerp(g.a0,g.a1,ke)};
 }
 
 /* ---------- simulação ---------- */
