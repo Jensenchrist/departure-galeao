@@ -170,3 +170,6 @@ A350-900 pintado (n6_LH.png) ligado em LIV.LH.
 
 ## SAS pintada (7/dez)
 - DC-10-30 (k_d10_SK) e DC-8 (k_dc8_SK) ligados em `LIV.SK`. Ferramenta nova: `tools/pintura.py <imagem> <sprite_base> <CIA>` (tira o fundo branco, recorta, encaixa centrado no tamanho do sprite base).
+
+## Sky Airline pintada à mão (7/dez)
+A320neo (n3_H2) e A321neo (n4_H2) em LIV.H2.
