@@ -179,3 +179,6 @@ A320neo (n3_H2) e A321neo (n4_H2) em LIV.H2.
 
 ## Paranair pintada à mão (7/dez)
 CRJ-200 e CRJ-900 agora têm sprite próprio pintado (k_crj2, k_crj9, KIT), em vez do Fokker 100 reduzido.
+
+## Aerolíneas Argentinas pintada à mão (7/dez)
+737-700 (n13_AR), 737-800 (n12_AR), 737 MAX 8 (n12_AR_737MAX8), A330-200 (n8_AR) e E190 (k_e19_AR) em LIV.AR.
