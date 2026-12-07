@@ -167,3 +167,6 @@ A350-900 pintado (n6_LH.png) ligado em LIV.LH.
 
 ## Tiles HR sem o mapa velho (6/dez)
 - `tools/mapa_build.py` com `MIX=False`: os tiles HR saem só do mapa novo ampliado (Lanczos + nitidez). A mistura com o mapa velho deixava aparecer, de noite, o quartel de bombeiros e as portas de hangar antigas (o escuro escondia a diferença). Para ficar nítido de verdade, precisa de um export em alta do Jeferson (≈4× = 7060×2812 deitado).
+
+## SAS pintada (7/dez)
+- DC-10-30 (k_d10_SK) e DC-8 (k_dc8_SK) ligados em `LIV.SK`. Ferramenta nova: `tools/pintura.py <imagem> <sprite_base> <CIA>` (tira o fundo branco, recorta, encaixa centrado no tamanho do sprite base).
