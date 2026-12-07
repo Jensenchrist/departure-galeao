@@ -173,3 +173,6 @@ A350-900 pintado (n6_LH.png) ligado em LIV.LH.
 
 ## Sky Airline pintada à mão (7/dez)
 A320neo (n3_H2) e A321neo (n4_H2) em LIV.H2.
+
+## Cruzeiro pintada (7/dez)
+- A300 (k_a30), 727-200 (k_722), 737-200 (k_732), Caravelle (k_crv), Convair 340 (k_cv340) em `LIV.SC` — frota toda da Cruzeiro.
