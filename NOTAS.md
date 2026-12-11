@@ -185,3 +185,6 @@ CRJ-200 e CRJ-900 agora têm sprite próprio pintado (k_crj2, k_crj9, KIT), em v
 
 ## Avianca pintada à mão (11/dez)
 A319, A320, A320neo (sprite n3) e A330-200, 787-8 (sprite n8) em LIV.AV e LIV.O6 (Avianca e Avianca Brasil usam as mesmas pinturas; arquivos n3_AV_A319.png etc.). Padrões sem modelo: n3 = A320; n8 = 787-8 (AV) / A330-200 (O6).
+
+## LATAM pintada à mão e correção Avianca 787-8 (11/dez)
+LATAM (LA): A320 e A320neo (n3), A321 e A321neo (n4), 787-8 (n14, sprite Boeing classe 4) e 787-9 (n5 e n11, sprites Boeing classe 5). Correção: o 787-8 da Avianca estava ligado ao sprite n8 (Airbus); o certo é n14 porque 787 é Boeing (MSP: /^7/ → VARS.b). Cuidado: modelos 7xx usam VARS.b.
