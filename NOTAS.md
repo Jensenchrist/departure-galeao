@@ -182,3 +182,6 @@ CRJ-200 e CRJ-900 agora têm sprite próprio pintado (k_crj2, k_crj9, KIT), em v
 
 ## Aerolíneas Argentinas pintada à mão (7/dez)
 737-700 (n13_AR), 737-800 (n12_AR), 737 MAX 8 (n12_AR_737MAX8), A330-200 (n8_AR) e E190 (k_e19_AR) em LIV.AR.
+
+## Avianca pintada à mão (11/dez)
+A319, A320, A320neo (sprite n3) e A330-200, 787-8 (sprite n8) em LIV.AV e LIV.O6 (Avianca e Avianca Brasil usam as mesmas pinturas; arquivos n3_AV_A319.png etc.). Padrões sem modelo: n3 = A320; n8 = 787-8 (AV) / A330-200 (O6).
