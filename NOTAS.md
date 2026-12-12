@@ -188,3 +188,6 @@ A319, A320, A320neo (sprite n3) e A330-200, 787-8 (sprite n8) em LIV.AV e LIV.O6
 
 ## LATAM pintada à mão e correção Avianca 787-8 (11/dez)
 LATAM (LA): A320 e A320neo (n3), A321 e A321neo (n4), 787-8 (n14, sprite Boeing classe 4) e 787-9 (n5 e n11, sprites Boeing classe 5). Correção: o 787-8 da Avianca estava ligado ao sprite n8 (Airbus); o certo é n14 porque 787 é Boeing (MSP: /^7/ → VARS.b). Cuidado: modelos 7xx usam VARS.b.
+
+## TWA pintada (12/12)
+Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`, `k_con_TW`, `k_l10_TW`; `LIV.TW` com esses 5 sprites. Antes disso os brancos da TWA foram regerados no Higgsfield com nariz/corcova corrigidos (asas e motores em metal polido). Referências de terminal/finger/hangar/bombeiros ficam em `tools/ref/`.
