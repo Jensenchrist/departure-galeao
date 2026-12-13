@@ -1265,6 +1265,20 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 #cdp .cd-b b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cdp .cd-b small{font-size:12px;color:#8a8c93;white-space:nowrap;margin-left:8px}
 #cdp .cd-e{color:#8a8c93;text-align:center;padding:40px 0}
+
+#sub{position:fixed;top:0;left:0;right:0;bottom:0;z-index:71;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;overflow-y:auto}
+#sub[hidden]{display:none}
+#sub .sb-top{display:flex;align-items:center;padding:0 4px 22px}
+#sub .sb-bk{width:42px;height:42px;border:0;border-radius:14px;background:#1d1e22;color:#f2f2f2;font-size:24px;cursor:pointer;flex:none}
+#sub .sb-top b{flex:1;text-align:center;font-size:20px;font-weight:700;margin-right:42px}
+#sub .sb-sec{font-size:13px;font-weight:700;color:#8a8c93;text-transform:uppercase;letter-spacing:.05em;padding:0 8px 10px}
+#sub .sb-g{display:flex;flex-wrap:wrap;margin-bottom:12px}
+#sub .lp-app{width:25%;padding:0 0 20px;margin:0;border:0;background:none;color:#f2f2f2;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+#sub .lp-ic{width:78px;height:78px;border-radius:20px;background:linear-gradient(180deg,#2b2c31,#16171b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:var(--y);font-weight:800;font-size:26px}
+#sub .lp-ic svg{width:44px;height:44px;fill:var(--y)}
+#sub .lp-app small{margin-top:7px;font-size:13px;font-weight:600;text-align:center;line-height:1.1}
+#sub .lp-app.on .lp-ic{background:var(--y);color:#000}
+#sub .lp-app.on .lp-ic svg{fill:#000}
 #lp .lp-x{margin-top:12px;align-self:center;background:none;border:0;color:#9a9ca3;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
 </style>
 <script>
@@ -1282,7 +1296,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797127848';
+var APPV='1797128003';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4422,7 +4436,7 @@ loadLogos();setInterval(loadLogos,60000);
     {n:'Manutenção',s:'#mxTab'}
   ];
   var DOCK=[
-    {n:'Ajustes',s:'#ovMore'},
+    {n:'Ajustes',s:'#ovMore',sub:'ajustes'},
     {n:'Piloto automático',s:'#ovAuto'},
     {n:'Pausa',s:'#ovPause'},
     {n:'Rádio',s:'#ovRad'}
@@ -4430,7 +4444,7 @@ loadLogos();setInterval(loadLogos,60000);
   var FULLM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   /* primeiro elemento com ícone (o botão de origem) */
   function src(s){var L=document.querySelectorAll(s);for(var i=0;i<L.length;i++){if(L[i].querySelector('svg'))return L[i]}return null}
-  function go(a){lpOpen(false);audioInit();chime();var t=src(a.s);if(t)t.click()}
+  function go(a){lpOpen(false);audioInit();chime();if(a.sub){subOpen(a.sub);return}var t=src(a.s);if(t)t.click()}
   function tile(a,dock){
     var b=document.createElement('button');b.type='button';b.className='lp-app';b.setAttribute('aria-label',a.n);
     b.innerHTML='<span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span>'+(dock?'':'<small>'+a.n+'</small>');
@@ -4524,6 +4538,43 @@ loadLogos();setInterval(loadLogos,60000);
     for(var k=0;k<6;k++)flap(D[k],x[k],anim!==false&&!lp.hidden);
     $('lpD').textContent=dateLbl(now)+' '+d.getFullYear()}
   function lpOpen(on){lp.hidden=!on;if(on){CM=0;cal();tick(false);sync()}}
+
+  /* submenus: cada função abre uma tela de apps própria */
+  var sub=document.createElement('div');sub.id='sub';sub.hidden=true;document.body.appendChild(sub);
+  var SUBS={
+    ajustes:{t:'Ajustes',sec:[
+      {h:'Velocidade',it:[{n:'Normal',s:'#ovOpt [data-sp="1"]',tx:'1×'},{n:'Rápido',s:'#ovOpt [data-sp="10"]',tx:'10×'},{n:'Turbo',s:'#ovOpt [data-sp="60"]',tx:'60×'}]},
+      {h:'Som',it:[{n:'Som',s:'#sndE'},{n:'Mixer',s:'#mixBtn2',x:1}]},
+      {h:'Jogo',it:[{n:'Salvar',s:'#saveBtn2',x:1},{n:'Carregar',s:'#loadBtn2',x:1},{n:'Reiniciar',s:'#rstE',x:1,sv:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'},{n:'Início',s:'#homeBtn2',x:1}]}
+    ]}
+  };
+  var SUBK=null;
+  function subOpen(k){
+    var S=SUBS[k];if(!S)return;SUBK=k;
+    var h='<div class="sb-top"><button class="sb-bk" id="sbBk" type="button" aria-label="Voltar">‹</button><b>'+S.t+'</b></div>';
+    S.sec.forEach(function(c,i){h+='<div class="sb-sec">'+c.h+'</div><div class="sb-g">'+c.it.map(function(a,j){return '<button type="button" class="lp-app" data-si="'+i+'.'+j+'"><span class="lp-ic"></span><small>'+a.n+'</small></button>'}).join('')+'</div>'});
+    sub.innerHTML=h;sub.hidden=false;subSync();
+  }
+  function subItem(id){var p=id.split('.');return SUBS[SUBK].sec[+p[0]].it[+p[1]]}
+  function subSync(){
+    if(sub.hidden||!SUBK)return;
+    sub.querySelectorAll('[data-si]').forEach(function(b){
+      var a=subItem(b.dataset.si),t=document.querySelector(a.s),ic=b.querySelector('.lp-ic');if(!t)return;
+      var sv=t.querySelector('svg');
+      if(a.sv){if(ic.innerHTML!==a.sv)ic.innerHTML=a.sv}
+      else if(a.tx||!sv){if(ic.textContent!==(a.tx||t.textContent.trim()))ic.textContent=a.tx||t.textContent.trim()}
+      else{var k=sv.outerHTML;if(ic._k!==k){ic._k=k;ic.innerHTML=k}}
+      b.classList.toggle('on',t.classList.contains('on'));
+    });
+  }
+  sub.addEventListener('click',function(e){
+    if(e.target.closest('#sbBk')){sub.hidden=true;SUBK=null;lpOpen(true);return}
+    var b=e.target.closest('[data-si]');if(!b)return;
+    var a=subItem(b.dataset.si),t=document.querySelector(a.s);audioInit();chime();
+    if(a.x){sub.hidden=true;SUBK=null}
+    if(t)t.click();setTimeout(subSync,60);
+  });
+  setInterval(subSync,500);
   lpBtn.addEventListener('click',function(){audioInit();lpOpen(true)});
   $('lpX').addEventListener('click',function(){lpOpen(false)});
   lp.addEventListener('click',function(e){if(e.target===lp)lpOpen(false)});
