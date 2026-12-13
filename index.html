@@ -1294,6 +1294,21 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+/* detalhe do voo: sem o título grande, logo e dados em destaque */
+body.lnch #side.showDetail .sgn,body.lnch #side.showDetail .top{display:none!important}
+body.lnch #side.showDetail #sdC{display:none!important}
+body.lnch #detail .back{margin-top:calc(env(safe-area-inset-top,0px) + 6px)}
+body.lnch #detail .svh{flex-direction:column;align-items:flex-start;gap:10px;margin:10px 0 6px}
+body.lnch #detail .svh span:first-child{flex-wrap:wrap;font-size:22px;gap:10px}
+body.lnch #detail .svh .hd-lg{height:52px;max-width:190px;margin-right:4px;border-radius:8px}
+body.lnch #detail .svh b{font-size:34px;font-weight:800;letter-spacing:-.01em}
+body.lnch #detail .svh span:last-child{font-size:17px;color:var(--g)}
+body.lnch #detail .svh span:last-child b{font-size:24px;color:var(--y)}
+body.lnch #detail .svh2{font-size:15px;margin:4px 0 14px}
+body.lnch #detail .svh2 b{font-size:22px}
+body.lnch #detail .pass .hd-lg{height:46px;max-width:180px}
+body.lnch #detail .pass .hd .code{font-size:30px}
+
 .ph-up .phi{width:20px;height:20px;fill:var(--y);vertical-align:-4px;margin-right:6px}
 .ph-c .phi{margin:0}
 #deals .rt-pv{display:flex;align-items:center;background:#1d1e22;border-radius:20px;padding:10px 14px;margin-bottom:10px}
@@ -1387,7 +1402,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797133401';
+var APPV='1797133651';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>

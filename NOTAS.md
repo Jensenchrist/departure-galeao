@@ -223,3 +223,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Folha da rota em operação: bloco "Aeronave da rota" (sprite + modelo + classe) e botão "Escolher aeronave" com ícone SVG; emojis 📷 trocados por SVG amarelo (`.phi`).
 - Frota clássica da LATAM (`FLEETC.LA`: 737-200, 707-320B, 767-300ER) = frota histórica da LAN Chile; aparece no hangar junto com a atual.
 - App Pátio no menu (clica no `#edYard` → `openYard`): serviços dos aviões por vaga, tela cheia; fechar volta ao menu.
+- Detalhe do voo (Chegadas/Partidas): some o título grande (`.sgn`, `.top`, `#sdC` com `showDetail`); logo maior (52 px), número do voo 34 px, posição em amarelo, horários maiores.
