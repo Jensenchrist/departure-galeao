@@ -1498,7 +1498,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797171391';
+var APPV='1797173796';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4174,7 +4174,11 @@ function vehRun(key,spr,v,g,T,hf,t0,t1){
   vehPut(el,q.x,q.y,q.h,1);return true}
 // mapa novo: o caminhão sai de frente da vaga dele, desliza em S até ficar paralelo ao avião sob a asa e volta de ré pelo mesmo caminho
 function fuelT(s,f){const Wd=spr(f)[f.cls-1][0]*PS(),lat=Math.max(Wd*.27,15),dx=hv(headOf(s)+180,1,0)[0],ty=s.y+s.fs*lat,mv=Math.max(30,Math.abs(ty-s.fuel[1])*1.6+10);return [s.fuel[0]+dx*mv,ty]}
-function vehRunL(key,spr,v,T,hf,t0,t1){const k=pathK(speed)||1,H=[v.x,v.y],u1=hv(hf,1,0),a=[H[0]+u1[0]*9,H[1]+u1[1]*9],b=[T[0]-u1[0]*9,T[1]-u1[1]*9];
+/* casa do caminhão de combustível: dentro do caixote listrado do mapa (nunca em cima de finger, lâmpada ou letreiro).
+   B01: abastece pelo lado sem finger. O ponto de serviço continua vindo de s.fuel. */
+var FHOME={P02:[180,167],P03:[140,294.8],P04:[144,395],P05:[119.8,503.8,28],P06:[182,613],P07:[121,710.5,28],P08:[132.5,831.2],P09:[133,925.5],P10:[133,1031.2],B01:[123,1162]};
+function fuelHomes(){for(const s of STANDS){const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
+function vehRunL(key,spr,v,T,hf,t0,t1){const k=pathK(speed)||1,H=[v.x,v.y],u1=hv(hf,1,0),ld=v.lead||9,a=[H[0]+u1[0]*ld,H[1]+u1[1]*ld],b=[T[0]-u1[0]*9,T[1]-u1[1]*9];
   const IN=legPts([{pts:[H,a,b,T],fillet:9}]),tin=Math.max(.25,IN.tot/120)*k;if(now<t0)return false;let q;
   if(now<t0+tin)q=IN.at(EASE.io((now-t0)/tin)*IN.tot);else if(now<=t1)q={x:T[0],y:T[1],h:hf};else{const u=(now-t1)/tin;if(u>=1)return 'done';q=IN.at((1-EASE.io(u))*IN.tot)}
   const el=vehEl(key,spr);if(el._h!=null){const d=((q.h-el._h)%360+540)%360-180;q.h=el._h+Math.max(-9,Math.min(9,d))}el._h=q.h;vehPut(el,q.x,q.y,q.h,1);return true}
@@ -4199,7 +4203,8 @@ function mkFleet(){const F=[];
   return F.filter(v=>v.t==='combustivel'||(deco[v.s]&&(v.t==='trem_bagagem'||v.t==='esteira')))}
 function drawVeh(){
   for(const el of vehEls.values())el._live=0;
-  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.filter(s=>s.fuel).map(s=>({t:'combustivel',x:s.fuel[0],y:s.fuel[1],h:headOf(s)+180,s:s.n})):mkFleet();const seen={},used={};
+  if(LAY.id===1&&!GSE&&LAY.land)fuelHomes();
+  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.filter(s=>s.fuel).map(s=>({t:'combustivel',x:(s.home||s.fuel)[0],y:(s.home||s.fuel)[1],h:headOf(s)+180,s:s.n,lead:(s.home&&s.home[2])||9})):mkFleet();const seen={},used={};
   if(LAY.id===1&&flights)for(const f of flights){if(!f.cls||f.stand==null)continue;const s=STANDS[f.stand-1];if(!s)continue;
     if(LAY.land&&!s.fuel)continue;const remPre=s.remote&&f.tAsg!=null&&PRE.has(f.state)&&!f.blk;
     if(!remPre&&(f.state!=='parked'||!f.svs))continue;
