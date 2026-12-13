@@ -258,3 +258,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Celular deitado (`body.land`): faixa LED fina em cima (`CBH=46`) com relógio, próxima chegada e os 3 botões; mapa inteiro embaixo (zoom 1). Menu: relógio e calendário lado a lado, 6 apps por linha; Acordos 6 por linha. Aviso fixo de piloto automático removido.
 - Terminal 2: porta no finger também no B01 (`DOORX`) e B02–B04 (`DOORY`, y da cabine).
 - Pendente (conversar antes): configuração de assentos na compra do avião, ajustável por rota.
+- Deitado: LED só com o tamanho da hora + data (data encostada no relógio); chegadas ganham o resto da faixa.

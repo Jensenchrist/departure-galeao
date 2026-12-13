@@ -1189,8 +1189,8 @@ body.land #lpGrid>.lp-fl,body.land #lpGrid>.lp-w{width:50%;padding:0 6px;margin-
 body.land #lp .lp-app{width:16.666%;padding-bottom:12px}
 body.land #lp .lp-dock{margin-top:8px;max-width:520px;align-self:center;width:100%;box-sizing:border-box}
 body.land #sub .ac-a{width:16.666%}
-body.land.cbar #cbar{flex-direction:row;padding-right:calc(env(safe-area-inset-right,0px) + 142px);padding-left:env(safe-area-inset-left,0px)}
-body.land.cbar #cbC{width:52%;height:100%}body.land.cbar #cbR{width:48%;height:100%;border-top:0;border-left:1px solid #1c1c1e}
+body:not(.land) #cbC{width:100%!important}body.land.cbar #cbar{flex-direction:row;padding-right:calc(env(safe-area-inset-right,0px) + 142px);padding-left:env(safe-area-inset-left,0px)}
+body.land.cbar #cbC{width:34%;height:100%}body.land.cbar #cbR{flex:1;width:auto;height:100%;border-top:0;border-left:1px solid #1c1c1e}
 body.land.cbar #hud,body.land.cbar #flrB{display:none!important}
 body.land.cbar #gtBtn,body.land.cbar #lpBtn,body.land.cbar #ydBtn{top:-8px;bottom:auto;left:auto;margin:0;transform:scale(.62)}
 body.land.cbar #ydBtn{right:calc(env(safe-area-inset-right,0px) - 4px)}body.land.cbar #lpBtn{right:calc(env(safe-area-inset-right,0px) + 40px)}body.land.cbar #gtBtn{right:calc(env(safe-area-inset-right,0px) + 84px)}
@@ -1513,7 +1513,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797184547';
+var APPV='1797184904';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1960,10 +1960,13 @@ function ledOne(cv,t,d,sp,nm){if(!cv)return;if(sp==='#')sp='###';
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#050505';c.fillRect(0,0,w,h);
   // células: hora · vazias · data encostada à direita (antes da velocidade) · vazias até a borda · velocidade
-  const base=[...t,'','',...d],need=base.length+sp.length,N=Math.max(need,nm||0,Math.floor((w-8)/16));
+  const TG=cv.id==='cbC'&&document.body.classList.contains('land')&&document.body.classList.contains('cbar'),base=[...t,'','',...d],need=base.length+sp.length,N=TG?need:Math.max(need,nm||0,Math.floor((w-8)/16));
   const cells=[...t].concat(Array(Math.max(2,N-t.length-d.length-sp.length)).fill(''),[...d],[...sp]);
   const AL=ledAlert(),blink=AL&&Math.floor(performance.now()/350)%2===0;
-  const wid=ch=>ch===':'?3:5,units=cells.reduce((a,ch)=>a+wid(ch)+1.4,0)-1.4,p=(w-8)/units,r=p*.34,ch7=7*p,y0=Math.round((h-ch7)/2);
+  const wid=ch=>ch===':'?3:5,units=cells.reduce((a,ch)=>a+wid(ch)+1.4,0)-1.4;
+  // deitado: a faixa LED só ocupa o que precisa (data logo depois da hora) e sobra espaço para as chegadas
+  if(TG){const want=Math.round(units*h*.44/7+8);if(Math.abs(w-want)>2&&!cv._rf){cv.style.width=want+'px';cv._rf=1;ledOne(cv,t,d,sp,nm);cv._rf=0;return}}
+  const p=(w-8)/units,r=p*.34,ch7=7*p,y0=Math.round((h-ch7)/2);
   let x=4;cells.forEach((ch,i)=>{const cw=wid(ch),g=DOT[ch]||null,lit=i<t.length?'#FDE934':i>=N-sp.length?'#bfbfbf':'#F2D530';
     c.fillStyle='#121212';c.fillRect(x-p*.35,y0-p*.35,cw*p+p*.7,ch7+p*.7);
     for(let yy=0;yy<7;yy++)for(let xx=0;xx<cw;xx++){if(ch==='#'){const on=blink;c.fillStyle=on?'#ff2a1f':'#3a1414';c.beginPath();c.arc(x+xx*p+p/2,y0+yy*p+p/2,on?r*1.12:r,0,6.2832);c.fill();continue}const on=g&&(cw===3?g[yy][xx+1]:g[yy][xx])==='1';
