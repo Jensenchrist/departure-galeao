@@ -1173,10 +1173,13 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{pointer-events:auto}
 body.lnch #ovDr{background:none!important;border:0!important;box-shadow:none!important;height:0!important;min-height:0!important;padding:0!important}
 body.lnch #ovDr::before,body.lnch #ovDr::after,body.lnch #gxH{display:none!important}
 body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!important}
-#lpBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:-68px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#lpBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:-31px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lpBtn svg{width:32px;height:32px;fill:var(--y)}
-#ydBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:6px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ydBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:43px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ydBtn svg{width:30px;height:30px;fill:var(--y)}
+#gtBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:-105px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible}
+#gtBtn svg{width:32px;height:32px;fill:var(--y)}
+body.lnch #cbar,body.lnch #cbar *{cursor:default!important}
 #lp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;display:flex;flex-direction:column;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 20px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif}
 #lp[hidden]{display:none}
 #lp .lp-w{display:flex;margin-bottom:20px}
@@ -1433,7 +1436,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797165826';
+var APPV='1797166142';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4579,6 +4582,13 @@ loadLogos();setInterval(loadLogos,60000);
   var ys=document.querySelector('#edYard svg');ydBtn.innerHTML=ys?ys.outerHTML:'P';
   ydBtn.addEventListener('click',function(){audioInit();chime();var t=$('edYard');if(t)t.click()});
   document.body.appendChild(ydBtn);
+  /* botão de escolher portão (chegadas) à esquerda do menu */
+  var gtBtn=document.createElement('button');gtBtn.id='gtBtn';gtBtn.type='button';gtBtn.setAttribute('aria-label','Escolher portão');
+  gtBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17h-2V5H5v16zm7-9.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM16 21v-2h3V8.83l-1.59 1.58L16 9l4-4 4 4-1.41 1.41L21 8.83V21z"/></svg>';
+  gtBtn.addEventListener('click',function(){audioInit();chime();FBT='arr';FBX=null;drawFlt();openFlt(true)});
+  document.body.appendChild(gtBtn);
+  /* a barra de chegadas sob o relógio fica só para acompanhar (sem clique) */
+  document.addEventListener('click',function(e){if(e.target.closest('#cbar')){e.stopPropagation();e.preventDefault()}},true);
   var APPS=[
     {n:'Chegadas',s:'[data-t="arr"]'},
     {n:'Partidas',s:'[data-t="dep"]'},
@@ -4613,6 +4623,8 @@ loadLogos();setInterval(loadLogos,60000);
     var n=mxCount(),t=n>99?'99+':String(n);
     var m=null;APPS.forEach(function(a){if(a.n==='Manutenção')m=a.el.querySelector('.lp-ic')});
     [m,lpBtn].forEach(function(h){if(!h)return;var b=badge(h);b.hidden=!n;if(b.textContent!==t)b.textContent=t});
+    var g=0;try{g=flights.filter(function(f){return !f.stand&&['approach','holding'].indexOf(f.state)>=0}).length}catch(e){}
+    var gb=badge(gtBtn),gt=String(g);gb.hidden=!g;if(gb.textContent!==gt)gb.textContent=gt;
   }
   setInterval(badges,1000);
 
@@ -4687,7 +4699,7 @@ loadLogos();setInterval(loadLogos,60000);
     if(!RET)return;
     if(e.target.closest('#dlX,#mxX,#closeSide,#wxX,#ydX,#mixClose,#slClose,#fmClose,#fpBack')){RET=0;lpOpen(true)}
   },true);
-  setInterval(function(){var hd=panelOpen()||!lp.hidden||!sub.hidden||!cdp.hidden;if(lpBtn._hd!==hd){lpBtn._hd=hd;lpBtn.style.display=hd?'none':'';ydBtn.style.display=hd?'none':''}},200);
+  setInterval(function(){var hd=panelOpen()||!lp.hidden||!sub.hidden||!cdp.hidden;if(lpBtn._hd!==hd){lpBtn._hd=hd;lpBtn.style.display=hd?'none':'';ydBtn.style.display=hd?'none':'';gtBtn.style.display=hd?'none':''}},200);
   setInterval(function(){if(!RET||Date.now()-RET<500)return;if(!panelOpen()){RET=0;if(lp.hidden&&sub.hidden&&cdp.hidden)lpOpen(true)}},250);
   function tile(a,dock){
     var b=document.createElement('button');b.type='button';b.className='lp-app';b.setAttribute('aria-label',a.n);
