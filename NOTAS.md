@@ -273,3 +273,13 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
   - Receita do aeroporto na partida = `fareOf` × `revMul` × (venda do voo ÷ venda padrão da rota, entre 0,25 e 2).
 - Hangar: cabine escolhida na compra (`hgCab`, `HG.cab`), salva em `camp.tix[k]` ao confirmar; deitado em duas colunas.
 - Menu: app novo entra no fim da ordem salva; durante o arrasto a tela não rola (touchmove com preventDefault).
+
+## 13/12/2026 — mapa novo em pé (2 pistas, 11 portões)
+- Mapa do Jeferson `Pista/Final/DIA.png` e `NOITE.png` (4680×10113, 6 px por unidade): `tools/mapa_build2.py` gera `map*.jpg` (1170×2528), `maph_*.jpg` e `hr/{d,t,n}` (512 px = 85,33 unidades, `LAY.hrT`).
+- `LAYS[1]` novo: W 780 × H 1685,5, `port:1` (em pé sem girar; deitado gira e as pistas ficam embaixo), `dual:1`, `anyT:1` (qualquer portão serve nacional e internacional), sem remotas e sem T2.
+- Pistas: A = decolagem, de dentro (x 258,8, 10L/28R, conectores 274,6 e 806,3); B = pouso, de fora (x 57,2, 10R/28L). Taxiway entre as pistas x 158,6; faixa do pátio x 446,5.
+- Pouso (`landingPathD`): vento 10 sai pelo conector de baixo (1383,6) direto para a faixa; vento 28 sai no conector do meio (791,1): portões ao sul do conector do meio vão pela taxiway entre pistas até o conector de baixo, os do norte sobem e cruzam a pista A no alto (y 262), esperando na linha de espera (`P.xk`, `xingBusy`, espera no `taxiSep`).
+- Portões P01–P11: bico em x 597,5 (+x), porta no finger (`DOORX` 590,5; P05 sem finger), lâmpadas e barras `DKB` medidas no mapa; classe máx. 6 (P04, P07 e P11 até 7).
+- Hangares embaixo: `hgV` x 446,5 e 548,3, porta y 1580, linha `hgJ` 1521,7; um avião por vez manobra na frente deles.
+- Luzes: bordas, cabeceiras, aproximação, obstáculo e azuis das taxiways lidas das lâmpadas pintadas (`G[0].lp`, `G[1].lp`).
+- Corrigido: o Hangar deitado cobria a tela (faltava `#hgr[hidden]`).

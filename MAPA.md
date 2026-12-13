@@ -15,6 +15,8 @@ O Playwright usa o Chrome em `/usr/bin/google-chrome`. Padrão de teste: abrir o
 Mapa de vez em mudança: troque `?v=AAAAMMDDx` no index . Tiles HR: `hr/${v}/${k}.jpg?v=N`.
 
 ## Coordenadas (mapa Pista/Final = `LAYS[1]`)
+> **13/12/2026: mapa novo em pé** (W 780 × H 1685,5, 2 pistas, P01–P11, `dual`/`port`). Os números abaixo são do mapa antigo; os novos estão no `NOTAS.md` (13/12) e no próprio `LAYS[1]`. Imagens: `tools/mapa_build2.py`.
+
 - Unidades: W 703 × H 1765. A imagem `map*.jpg` é retrato (1026×2576, 1,4595 px/unidade) e a `maph_*.jpg` é a mesma girada. Na tela aparece deitado (`ROTM`): **tela x = unidade y**, **tela para cima = unidade x maior**.
 - Heading: 0 = −y, 90 = +x, 180 = +y, 270 = −x.
 - Pista `rx` 629. Faixa do pátio `lane` = `twy` 329. Conectores y 116 e 1119. `nm` troca o nome 10↔28: a ponta interna "28" aparece como **cabeceira 10**.
