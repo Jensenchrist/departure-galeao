@@ -1499,7 +1499,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797179327';
+var APPV='1797180747';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1623,7 +1623,7 @@ var LAYS={
  1:{id:1,W:703,H:1765,ps:1.35,land:1,cmp:1,pick:1,nosign:1,lts:4,endOnly:1,hg:[0,1],hgV:[{x:329,door:26,dir:-1},{x:461,door:26,dir:-1}],G:[{lp:{"edge":[[675.5,82],[675.5,115],[675.5,146.2],[675.5,176.5],[675.5,205.9],[675.5,236.1],[675.5,266],[675.5,296.8],[675.5,326.5],[675.5,358.5],[675.5,394.6],[675.5,429],[675.5,464.2],[675.5,498.2],[675.5,532.5],[675.5,568.8],[675.5,603.4],[675.5,637.2],[675.5,673],[675.5,707.6],[675.5,742],[675.5,776.2],[675.5,811.1],[675.5,846.5],[675.5,881.1],[675.5,915.4],[675.5,937.1],[675.5,968.9],[675.5,998.4],[675.5,1028.9],[675.5,1058.1],[675.5,1088.2],[675.5,1119.2],[675.5,1150],[580,82],[580,146.2],[580,176.5],[580,205.9],[580,236.1],[580,266],[580,296.8],[580,326.5],[580,358.5],[580,394.6],[580,429],[580,464.2],[580,498.2],[580,532.5],[580,568.8],[580,603.4],[580,637.2],[580,673],[580,707.6],[580,742],[580,776.2],[580,811.1],[580,846.5],[580,881.1],[580,915.4],[580,937.1],[580,968.9],[580,998.4],[580,1028.9],[580,1058.1],[580,1088.2],[580,1150]],"th":{"10":[176.5,[666.1,651.8,636.4,618.5,604,589.5]],"28":[1058.1,[665.1,651,636.2,618.5,602.8,589.4]]},"ap":{"10":[[56.4,[649.5,636.5,623.5,610.4,597.2]]],"28":[[1189.6,[653.2,640.2,627.1,614.1,601]]]},"ap2":{"28":[[627.6,1298.4],[627.6,1358.7],[627.6,1419.0],[627.6,1480.0],[627.6,1540.3],[627.6,1601.3],[627.6,1662.3],[627.6,1723.3]]},"obs":[[629.1,23.8],[626.9,1224.9]],"blue":[[563,96.1],[537.1,96.1],[512.2,96.1],[486.2,96.1],[563,135.4],[537.1,135.4],[512.2,135.4],[486.2,135.4],[563,1100.2],[537.1,1100.2],[512.2,1100.2],[486.2,1100.2],[563,1139.2],[537.1,1139.2],[512.2,1139.2],[486.2,1139.2]]},id:'A',rx:629,twy:329,lane:329,sg:-1,conn:[116,1119],entry:null,th:{"10":176.5,"28":1058},nm:{"10":"28","28":"10"},lt:[590,17,6],reil:[575,684],lbx:690,ap:{"10":[56],"28":[1190]},edge:[580,675.5]}],
    labels:[],
    // P01–P10 no terminal (bico para o terminal) + R01–R06 remotas (bico para a pista); números já pintados no mapa
-   mk:()=>[{"n":1,"x":215.3,"y":148.3,"max":7,"lab":"P01","lamp":[245.3,90.4],"fuel":[221.3,180.3],"fs":1,"tug":[207.3,135.3]},{"n":2,"x":134.7,"y":242.7,"max":6,"lab":"P02","lamp":[134.3,196.0],"fuel":[139.7,204.7],"fs":-1,"tug":[124.7,262.2]},{"n":3,"x":135,"y":350,"max":6,"lab":"P03","lamp":[135.7,309.7],"fuel":[139.5,327.5],"fs":-1,"tug":[118.0,364.5]},{"n":4,"x":135,"y":455,"max":6,"lab":"P04","lamp":[135.0,416.6],"fuel":[140.5,423.0],"fs":-1,"tug":[127.0,469.0]},{"n":5,"x":143.2,"y":565.7,"max":4,"lab":"P05","lamp":[137.0,518.7],"fuel":[139.2,528.7],"fs":-1,"tug":[129.7,581.7]},{"n":6,"x":135,"y":661.7,"max":4,"lab":"P06","lamp":[135.7,626.9],"fuel":[131.5,627.2],"fs":-1,"tug":[121.5,678.2]},{"n":7,"x":140.3,"y":785.7,"max":6,"lab":"P07","lamp":[135.0,744.1],"fuel":[139.8,758.2],"fs":-1,"tug":[129.3,796.7]},{"n":8,"x":140.3,"y":881.7,"max":6,"lab":"P08","lamp":[135.0,843.4],"fuel":[141.3,849.7],"fs":-1,"tug":[129.3,891.7]},{"n":9,"x":138.7,"y":984.3,"max":6,"lab":"P09","lamp":[135.0,937.3],"fuel":[141.2,951.8],"fs":-1,"tug":[127.7,997.3]},{"n":10,"x":136.3,"y":1114.3,"max":7,"lab":"P10","lamp":[132.2,1078.5],"fuel":[142.3,1083.3],"fs":-1,"tug":[125.3,1126.8]},{"n":11,"x":480.3,"y":892,"max":6,"lab":"R01","remote":1,"sg":1,"lamp":[478.8,909.2],"fuel":[441.0,952.0],"fs":1,"tug":[487.5,872.0]},{"n":12,"x":480.3,"y":786,"max":6,"lab":"R02","remote":1,"sg":1,"lamp":[478.8,803.6],"fuel":[434.0,838.0],"fs":1,"tug":[487.5,766.0]},{"n":13,"x":480.3,"y":661,"max":6,"lab":"R03","remote":1,"sg":1,"lamp":[478.8,676.5],"fuel":[441.0,721.0],"fs":1,"tug":[487.0,641.0]},{"n":14,"x":480.3,"y":565,"max":5,"lab":"R04","remote":1,"sg":1,"lamp":[478.8,578.9],"fuel":[441.0,625.0],"fs":1,"tug":[487.5,545.0]},{"n":15,"x":480.3,"y":453.3,"max":6,"lab":"R05","remote":1,"sg":1,"lamp":[478.6,467.2],"fuel":[441.0,513.3],"fs":1,"tug":[487.5,433.3]},{"n":16,"x":480.3,"y":349.3,"max":5,"lab":"R06","remote":1,"sg":1,"lamp":[478.8,363.4],"fuel":[441.0,409.3],"fs":1,"tug":[491.0,329.3]},
+   mk:()=>[{"n":1,"x":215.3,"y":148.3,"max":7,"lab":"P01","lamp":[245.3,90.4],"fuel":[221.3,180.3],"fs":1,"tug":[207.3,135.3]},{"n":2,"x":134.7,"y":242.7,"max":6,"lab":"P02","lamp":[134.3,196.0],"fuel":[139.7,204.7],"fs":-1,"tug":[124.7,262.2]},{"n":3,"x":135,"y":350,"max":6,"lab":"P03","lamp":[135.7,309.7],"fuel":[139.5,327.5],"fs":-1,"tug":[118.0,364.5]},{"n":4,"x":135,"y":455,"max":6,"lab":"P04","lamp":[135.0,416.6],"fuel":[140.5,423.0],"fs":-1,"tug":[127.0,469.0]},{"n":5,"x":143.2,"y":565.7,"max":4,"lab":"P05","lamp":[137.0,518.7],"fuel":[139.2,528.7],"fs":-1,"tug":[129.7,581.7]},{"n":6,"x":135,"y":661.7,"max":4,"lab":"P06","lamp":[135.7,626.9],"fuel":[131.5,627.2],"fs":-1,"tug":[121.5,678.2]},{"n":7,"x":140.3,"y":785.7,"max":6,"lab":"P07","lamp":[135.0,744.1],"fuel":[139.8,758.2],"fs":-1,"tug":[129.3,796.7]},{"n":8,"x":140.3,"y":881.7,"max":6,"lab":"P08","lamp":[135.0,843.4],"fuel":[141.3,849.7],"fs":-1,"tug":[129.3,891.7]},{"n":9,"x":138.7,"y":975.5,"max":6,"lab":"P09","lamp":[135.0,937.3],"fuel":[141.2,951.8],"fs":-1,"tug":[127.7,997.3]},{"n":10,"x":136.3,"y":1114.3,"max":7,"lab":"P10","lamp":[132.2,1078.5],"fuel":[142.3,1083.3],"fs":-1,"tug":[125.3,1126.8]},{"n":11,"x":480.3,"y":892,"max":6,"lab":"R01","remote":1,"sg":1,"lamp":[478.8,909.2],"fuel":[441.0,952.0],"fs":1,"tug":[487.5,872.0]},{"n":12,"x":480.3,"y":786,"max":6,"lab":"R02","remote":1,"sg":1,"lamp":[478.8,803.6],"fuel":[434.0,838.0],"fs":1,"tug":[487.5,766.0]},{"n":13,"x":480.3,"y":661,"max":6,"lab":"R03","remote":1,"sg":1,"lamp":[478.8,676.5],"fuel":[441.0,721.0],"fs":1,"tug":[487.0,641.0]},{"n":14,"x":480.3,"y":565,"max":5,"lab":"R04","remote":1,"sg":1,"lamp":[478.8,578.9],"fuel":[441.0,625.0],"fs":1,"tug":[487.5,545.0]},{"n":15,"x":480.3,"y":453.3,"max":6,"lab":"R05","remote":1,"sg":1,"lamp":[478.6,467.2],"fuel":[441.0,513.3],"fs":1,"tug":[487.5,433.3]},{"n":16,"x":480.3,"y":349.3,"max":5,"lab":"R06","remote":1,"sg":1,"lamp":[478.8,363.4],"fuel":[441.0,409.3],"fs":1,"tug":[491.0,329.3]},
      {"n":17,"x":125.8,"y":1286,"max":7,"lab":"B01","t2":1,"lamp":[137.7,1240.8],"fuel":[142,1322],"fs":1,"tug":[114,1310]},
      {"n":18,"x":229.5,"y":1520.5,"max":7,"lab":"B02","t2":1,"ax":"y","br":1411.5,"sd":-1,"lamp":[146.6,1484.1],"tug":[275.1,1522.7]},
      {"n":19,"x":355.3,"y":1591.3,"max":6,"lab":"B03","t2":1,"ax":"y","br":1320.4,"sd":1,"lamp":[404.3,1484.1],"tug":[401.5,1593.5]},
@@ -2161,7 +2161,10 @@ function rescalePaths(kn){for(const f of flights||[]){const P=f.path;if(!P||!P.s
   if(P.end>now)P.end=now+(P.end-now)*r;P.k=kn}}
 var dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 var sn=n=>n==null?'--':((STANDS[n-1]&&STANDS[n-1].lab)||pad(n));
-var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();const K=LAY.land?PBK:0;if(s.ax==='y')return [s.x,s.y-L/2-K];return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*(L/2+K),s.y]};
+var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();const K=LAY.land?PBK:0;if(s.ax==='y')return [s.x,s.y-L/2-K];if(LAY.land&&DOORX[s.lab]&&!s.bd&&sg<0)return [DOORX[s.lab]+DOORF*L,s.y];return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*(L/2+K),s.y]};
+/* porta dianteira encosta no finger: x da cabine do finger desenhado no mapa (medido na arte) */
+var TUGDY={P04:2,P06:3,P08:2};   // trator um pouco de lado onde o número pintado encosta na linha
+var DOORX={P01:211.8,P02:139.6,P03:139.5,P04:139.4,P05:161,P06:138,P07:138,P08:138,P09:162.5,P10:140.4},DOORF=.33;
 var PBK=10;   // o avião para um pouco antes da barra, para o trator no bico não ficar em cima dela
 
 /* rede de pistas de táxi, seguindo as linhas amarelas do mapa */
@@ -3056,7 +3059,7 @@ function radNote(){const fix=!!(IOSR&&RADIO&&RADIO===RNORM&&!RADIO.paused);
 function radVol(v){if(!RADIO)return;if(RADIO===RCORS&&RGAIN){RCORS.muted=false;RCORS.volume=1;RGAIN.gain.setTargetAtTime(v,AC.currentTime,.05)}else{RADIO.volume=v;RADIO.muted=v<.03}}
 function radioUI(){radNote();document.querySelectorAll('.radB').forEach(b=>b.classList.toggle('on',!!(RADIO&&!RADIO.paused&&RST===b.dataset.st)))}
 function radioOff(){for(const A of [RCORS,RNORM])if(A){A.onerror=null;A.onplaying=null;A.onpause=null;A.pause();A.removeAttribute('src');A.load()}}
-function radioToggle(st){st=st||'jazz';if(RADIO&&!RADIO.paused&&RST===st){radioOff();RST=null;try{localStorage.setItem('departure_radio','0')}catch(e){}radioUI();toast('Rádio desligada');return}
+function radioToggle(st){st=st||'jazz';if(RADIO&&(!RADIO.paused||RADIO._ok)&&RST===st){radioOff();RST=null;try{localStorage.setItem('departure_radio','0')}catch(e){}radioUI();toast('Rádio desligada');return}
   radioOff();RST=st;const S=STATIONS[st],my=st;try{audioInit();if(AC&&AC.state!=='running')AC.resume()}catch(e){}
   if(!radioToggle.pr){radioToggle.pr=1;for(const A of [radEl(1),radEl(0)])if(A){A.src='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';const q=A.play();if(q)q.then(()=>{if(String(A.src).startsWith('data:'))A.pause()}).catch(()=>{})}}
   const tries=[];for(const u of S.urls){tries.push([u,1]);tries.push([u,0])}
@@ -3065,13 +3068,21 @@ function radioToggle(st){st=st||'jazz';if(RADIO&&!RADIO.paused&&RST===st){radioO
     while(++i<tries.length){const A=radEl(tries[i][1]);if(A)break}
     if(i>=tries.length){radioUI();toast('Não consegui conectar na rádio agora');return}
     const A=radEl(tries[i][1]);RADIO=A;radVol(RVOL);
-    A.onplaying=()=>{if(RST!==my||RADIO!==A)return;ok=true;clearTimeout(tm);radioUI();toast(S.lbl)};
-    A.onerror=()=>{if(RADIO===A)go()};A.onpause=radioUI;A.src=tries[i][0];
+    A.onplaying=()=>{if(RST!==my||RADIO!==A)return;const first=!ok;ok=true;clearTimeout(tm);A._ok=1;A._url=A._url||tries[i][0];A._my=my;A._rt=0;A._lt=-1;A._st=0;radioUI();if(first)toast(S.lbl)};
+    A._ok=0;A._url=null;A.onerror=()=>{if(RADIO!==A)return;if(ok)radRecon(A);else go()};A.onended=A.onstalled=()=>{if(RADIO===A&&ok)radRecon(A)};A.onpause=radioUI;A.src=tries[i][0];
     // play() direto no toque (exigência do iPhone)
     A.play().catch(e=>{if(e&&e.name==='NotAllowedError'){toast('Toque de novo para liberar o som')}});
     tm=setTimeout(()=>{if(!ok&&RADIO===A){A.onerror=null;A.pause();go()}},9000)};
   go();
   try{localStorage.setItem('departure_radio',st)}catch(e){}}
+/* rádio caiu (erro, fim do stream, travou ou parou sozinha): reconecta no mesmo endereço; depois de várias falhas tenta a próxima transmissão */
+function radRecon(A){if(!RST||RADIO!==A||A._my!==RST||A._busy)return;A._busy=1;A._rt=(A._rt||0)+1;
+  if(A._rt>4){A._busy=0;const st=RST;RADIO=null;radioOff();RST=null;radioToggle(st);return}
+  setTimeout(()=>{A._busy=0;if(RADIO!==A||A._my!==RST)return;A._lt=-1;A._st=0;try{A.src=A._url;A.load();const q=A.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}},Math.min(6000,800*A._rt))}
+setInterval(()=>{const A=RADIO;if(!RST||!A||!A._ok||A._busy)return;if(document.hidden&&A.paused)return;
+  if(A.paused){const q=A.play();if(q&&q.catch)q.catch(()=>radRecon(A));return}
+  if(A.currentTime===A._lt){if(++A._st>=2)radRecon(A)}else{A._st=0;A._lt=A.currentTime}},4000);
+document.addEventListener('visibilitychange',()=>{const A=RADIO;if(!document.hidden&&RST&&A&&A._ok&&A.paused){try{if(AC&&AC.state!=='running')AC.resume()}catch(e){}const q=A.play();if(q&&q.catch)q.catch(()=>radRecon(A))}});
 var radioDuckT=0;function radioDuck(){return;radVol(RVOL*.5);clearTimeout(radioDuckT);radioDuckT=setTimeout(()=>radVol(RVOL),3500)}
 function play(k,o={}){
   if(FAST||!soundOn||!AC||AC.state!=="running"||!SB[k])return false;if(!o.loop&&SFX[k]==='ui'&&SB[k].duration>2.5&&!/clique|bipe|ding|bing|plaquinha/.test(k))radioDuck();
@@ -4180,9 +4191,9 @@ function fuelT(s,f){const fx=TFIX[s.lab]&&TFIX[s.lab][f.cls];if(fx)return fx;con
    B01: abastece pelo lado sem finger. O ponto de serviço continua vindo de s.fuel. */
 var FHOME={P02:[180,167],P03:[140,294.8],P04:[144,395],P05:[119.8,503.8,28],P06:[182,613],P07:[121,710.5,28],P08:[132.5,831.2],P09:[133,925.5],P10:[133,1031.2],B01:[123,1162]};
 /* caixa do pushback: asfalto livre em pé na frente do bico (antes encostava em finger/listras/linha) */
-var TUGH={"P01":[208.3,152.3],"P05":[137.2,565.7],"P07":[133.3,782.7],"P08":[133.3,877.7],"P09":[131.7,984.3],"R01":[486.3,874.0],"R02":[486.3,767.0],"R03":[486.3,641.0],"R04":[486.3,545.0],"R05":[486.3,434.3],"B02":[244.5,1531.5],"B03":[354.3,1603.3],"B04":[471.8,1608.4]};
+var TUGH={"P01":[208.3,152.3],"P05":[137.2,565.7],"P07":[133.3,782.7],"P08":[133.3,877.7],"P09":[131.7,975.5],"R01":[486.3,874.0],"R02":[486.3,767.0],"R03":[486.3,641.0],"R04":[486.3,545.0],"R05":[486.3,434.3],"B02":[244.5,1531.5],"B03":[354.3,1603.3],"B04":[471.8,1608.4]};
 var FHD=0;
-function fuelHomes(){FHD=1;for(const s of STANDS){const tg=TUGH[s.lab];if(tg)s.tug=tg;const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
+function fuelHomes(){FHD=1;for(const s of STANDS){const tg=TUGH[s.lab];if(tg)s.tug=tg;if(DOORX[s.lab]){let L=0;try{L=spr({cls:s.max,al:'LA'})[s.max-1][1]*PS()}catch(e){}if(L)s.tug=[+(DOORX[s.lab]-(.5-DOORF)*L+1-VEH.pushback[1]/2).toFixed(1),s.y+(TUGDY[s.lab]||0)]}const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
 var TPATH={"P01":{"1":{"fx":150,"p":[[130,168],[157,168],[252.7,168.5]]},"2":{"fx":150,"p":[[130,168],[157,168],[251.4,168.5]]},"3":{"fx":150,"p":[[130,168],[157,168],[251.3,168.5]]},"4":{"fx":150,"p":[[130,168],[157,168],[251.3,168.5]]},"5":{"fx":150,"p":[[130,168],[157,168],[251.3,168.5]]},"6":{"fx":150,"p":[[130,168],[157,168],[251.3,168.5]]},"7":{"fx":150,"p":[[130,168],[157,168],[251.3,168.5]]}},"P02":{"1":{"fx":96,"p":[[76,224],[103,224],[180.7,224.0]]},"2":{"fx":96,"p":[[76,223],[103,223],[179.4,223.3]]},"3":{"fx":96,"p":[[76,222],[103,222],[176.6,221.5]]},"4":{"fx":96,"p":[[76,220],[103,220],[174.2,220.0]]},"5":{"fx":96,"p":[[76,217],[103,217],[169.7,217.1]]},"6":{"fx":96,"p":[[76,217],[103,217],[169.7,216.7]]}},"P03":{"1":{"fx":96,"p":[[76,331],[103,331],[169.5,331.3]]},"2":{"fx":96,"p":[[76,331],[103,331],[169.5,330.6]]},"3":{"fx":96,"p":[[76,329],[103,329],[169.5,328.8]]},"4":{"fx":96,"p":[[76,327],[103,327],[169.5,327.3]]},"5":{"fx":96,"p":[[76,324],[103,324],[169.5,324.4]]},"6":{"fx":96,"p":[[76,324],[103,324],[169.5,324.0]]}},"P04":{"1":{"fx":96,"p":[[76,436],[103,436],[171.9,436.3]]},"2":{"fx":96,"p":[[76,436],[103,436],[170.6,435.6]]},"3":{"fx":96,"p":[[76,434],[103,434],[170.5,433.8]]},"4":{"fx":96,"p":[[76,432],[103,432],[170.5,432.3]]},"5":{"fx":95,"p":[[75,429],[102,429],[170.5,429.4]]},"6":{"fx":95,"p":[[75,429],[102,429],[170.5,429.0]]}},"P05":{"1":{"fx":95,"p":[[75,547],[102,547],[178.6,547.0]]},"2":{"fx":95,"p":[[75,546],[102,546],[177.3,546.3]]},"3":{"fx":95,"p":[[75,545],[102,545],[174.5,544.5]]},"4":{"fx":97,"p":[[77,543],[104,543],[172.1,543.0]]}},"P06":{"1":{"fx":95,"p":[[75,646],[102,646],[174.4,645.5]]},"2":{"fx":95,"p":[[75,646],[102,646],[173.1,645.5]]},"3":{"fx":95,"p":[[75,646],[102,646],[170.3,645.5]]},"4":{"fx":95,"p":[[75,646],[102,646],[170,645.5]]}},"P07":{"1":{"fx":94,"p":[[74,767],[101,767],[169.8,767.0]]},"2":{"fx":94,"p":[[74,766],[101,766],[169.8,766.3]]},"3":{"fx":94,"p":[[74,765],[101,765],[169.8,764.5]]},"4":{"fx":94,"p":[[74,763],[101,763],[169.8,763.0]]},"5":{"fx":94,"p":[[74,760],[101,760],[169.8,760.1]]},"6":{"fx":94,"p":[[74,760],[101,760],[169.8,759.7]]}},"P08":{"1":{"fx":94,"p":[[74,863],[101,863],[172.7,863.0]]},"2":{"fx":94,"p":[[74,862],[101,862],[171.4,862.3]]},"3":{"fx":94,"p":[[74,861],[101,861],[171.3,860.5]]},"4":{"fx":94,"p":[[74,859],[101,859],[171.3,859.0]]},"5":{"fx":94,"p":[[74,856],[101,856],[171.3,856.1]]},"6":{"fx":94,"p":[[74,856],[101,856],[171.3,855.7]]}},"P09":{"1":{"fx":96,"p":[[76,966],[103,966],[173.4,965.6]]},"2":{"fx":96,"p":[[76,965],[103,965],[172.1,964.9]]},"3":{"fx":95,"p":[[75,963],[102,963],[171.2,963.1]]},"4":{"fx":94,"p":[[74,962],[101,962],[171.2,961.6]]},"5":{"fx":94,"p":[[74,959],[101,959],[171.2,958.7]]},"6":{"fx":94,"p":[[74,958],[101,958],[171.2,958.3]]}},"P10":{"1":{"fx":96,"p":[[76,1096],[103,1096],[172.3,1095.6]]},"2":{"fx":96,"p":[[76,1095],[103,1095],[172.3,1094.9]]},"3":{"fx":95,"p":[[75,1093],[102,1093],[172.3,1093.1]]},"4":{"fx":95,"p":[[75,1092],[102,1092],[172.3,1091.6]]},"5":{"fx":95,"p":[[75,1089],[102,1089],[172.3,1088.7]]},"6":{"fx":95,"p":[[75,1088],[102,1088],[172.3,1088.3]]},"7":{"fx":95,"p":[[75,1085],[102,1085],[172.3,1085.2]]}},"B01":{"1":{"fx":96,"p":[[76,1267],[103,1267],[179.8,1267.3]]},"2":{"fx":96,"p":[[76,1267],[103,1267],[178.5,1266.6]]},"3":{"fx":96,"p":[[76,1265],[103,1265],[175.7,1264.8]]},"4":{"fx":96,"p":[[76,1263],[103,1263],[173.3,1263.3]]},"5":{"fx":96,"p":[[76,1260],[103,1260],[172,1260.4]]},"6":{"fx":96,"p":[[76,1260],[103,1260],[172,1260.0]]},"7":{"fx":96,"p":[[76,1257],[103,1257],[172,1256.9]]}}};
 /* caminhão do terminal: sai de dentro do prédio (escondido atrás da fachada), vai pelo caminho livre até o avião e volta de ré */
 function vehTerm(key,spr,v,T,hf,t0,t1,J){const k=pathK(speed)||1;if(now<t0)return false;
@@ -4205,14 +4216,20 @@ function laneTrip(from,h0,to){const L=329,R=12,side=from[0]<L?-1:1,S=[L+side*R,f
 var MOVST=new Set(['arriving','departing','moving','lineup','takeoff']);
 function trkBlocked(q,A){if(!flights)return false;for(const f of flights){if(!f.cls||!MOVST.has(f.state))continue;let p;try{p=pose(f)}catch(e){continue}if(!p||p.x==null)continue;
   const r=spr(f)[f.cls-1][1]*PS()/2+20;if(Math.hypot(p.x-q.x,p.y-q.y)<r||Math.hypot(p.x-A.x,p.y-A.y)<r)return true}return false}
+/* caminhões das remotas: estacionados na grama entre a pista e a R01, de frente para o pátio; saem de frente e voltam de ré para a vaga */
+var GRASS={R01:952,R02:964,R03:976,R04:1000,R05:1011,R06:1022},GRX=522;
+function gOut(v,T){const L=329;if(Math.abs(T[1]-v.y)<20)return legPts([{pts:[[v.x,v.y],T]}]);return legPts([{pts:[[v.x,v.y],[L,v.y],[L,T[1]],T],fillet:12}])}
+function gBack(T,v){const L=329,R=12;if(Math.abs(T[1]-v.y)<20)return legPts([{pts:[T,[v.x,v.y]],rev:true}]);
+  const S=[L+R,T[1]],a1=revArc(S,90,1,R);legPts([a1]);const P1=[L,v.y+R],a2=revArc(P1,180,1,R);legPts([a2]);
+  return legPts([{pts:[T,S],rev:true},a1,{pts:[a1.end,P1]},a2,{pts:[a2.end,[v.x,v.y]],rev:true}])}
 function vehDepot(key,spr,v,T,hf,t0,t1,J){const k=pathK(speed)||1;if(now<t0)return false;
-  const hT=T[0]<329?270:90;if(!J.ph){J.ph='out';J.p=0;J.lt=now}
+  let hT=T[0]<329?270:90;if(v.g&&J._o)hT=J._o.at(J._o.tot).h;if(!J.ph){J.ph='out';J.p=0;J.lt=now}
   const dt=Math.max(0,now-J.lt);J.lt=now;let q;
   const step=(Pth)=>{const spd=Pth.tot/(Math.max(.3,Pth.tot/240)*k);const cur=Pth.at(J.p),ah=Pth.at(Math.min(Pth.tot,J.p+30));
     J.wait=trkBlocked(cur,ah);if(!J.wait)J.p=Math.min(Pth.tot,J.p+spd*dt);return Pth.at(J.p)};
-  if(J.ph==='out'){if(!J._o)J._o=laneTrip([v.x,v.y],v.h,T);q=step(J._o);if(J.p>=J._o.tot)J.ph='svc'}
+  if(J.ph==='out'){if(!J._o)J._o=v.g?gOut(v,T):laneTrip([v.x,v.y],v.h,T);hT=v.g?J._o.at(J._o.tot).h:hT;q=step(J._o);if(J.p>=J._o.tot)J.ph='svc'}
   if(J.ph==='svc'){q={x:T[0],y:T[1],h:hT};if(now>=t1){J.ph='back';J.p=0}}
-  if(J.ph==='back'){if(!J._b)J._b=laneTrip(T,hT,[v.x,v.y]);q=step(J._b);if(J.p>=J._b.tot){v.h=90;return 'done'}}
+  if(J.ph==='back'){if(!J._b)J._b=v.g?gBack(T,v):laneTrip(T,hT,[v.x,v.y]);q=step(J._b);if(J.p>=J._b.tot){v.h=v.g?270:90;return 'done'}}
   if(J.ph==='out'&&J.p===0&&J.wait){q={x:v.x,y:v.y,h:v.h}}
   const el=vehEl(key,spr);if(el._h!=null){const d=((q.h-el._h)%360+540)%360-180;q.h=el._h+Math.max(-9,Math.min(9,d))}el._h=q.h;vehPut(el,q.x,q.y,q.h,1);return true}
 function vehRunL(key,spr,v,T,hf,t0,t1){const k=pathK(speed)||1,H=[v.x,v.y],u1=hv(hf,1,0),ld=v.lead||9,a=[H[0]+u1[0]*ld,H[1]+u1[1]*ld],b=[T[0]-u1[0]*9,T[1]-u1[1]*9];
@@ -4243,7 +4260,7 @@ function drawVeh(){
   if(LAY.id===1&&!GSE&&LAY.land)fuelHomes();
   // pátio de combustível: os caminhões esperam numa coluna livre ao lado da faixa (abaixo da R01), virados para fora
   // caminhões do terminal ficam escondidos dentro do prédio e saem pela fachada; os das remotas esperam no pátio ao lado da faixa
-  if(LAY.id===1&&!GSE){let di=0;GSE=LAY.land?STANDS.filter(s=>s.fuel).sort((a,b)=>a.y-b.y).map(s=>TPATH[s.lab]?{t:'combustivel',x:0,y:0,h:90,s:s.n,lab:s.lab,term:1}:{t:'combustivel',x:362,y:DEPOT_Y[di++],h:90,s:s.n,dep:1}):mkFleet()}const seen={},used={};
+  if(LAY.id===1&&!GSE){let di=0;GSE=LAY.land?STANDS.filter(s=>s.fuel).sort((a,b)=>a.y-b.y).map(s=>TPATH[s.lab]?{t:'combustivel',x:0,y:0,h:90,s:s.n,lab:s.lab,term:1}:(GRASS[s.lab]?{t:'combustivel',x:GRX,y:GRASS[s.lab],h:270,s:s.n,dep:1,g:1}:{t:'combustivel',x:362,y:DEPOT_Y[di++],h:90,s:s.n,dep:1})):mkFleet()}const seen={},used={};
   if(LAY.id===1&&flights)for(const f of flights){if(!f.cls||f.stand==null)continue;const s=STANDS[f.stand-1];if(!s)continue;
     if(LAY.land&&!s.fuel)continue;const remPre=s.remote&&f.tAsg!=null&&PRE.has(f.state)&&!f.blk;
     if(!remPre&&(f.state!=='parked'||!f.svs))continue;
@@ -4337,7 +4354,7 @@ function carsStep(){const t=performance.now(),dt=Math.min(.1,(t-carLast)/1000);c
 var tugBox=s=>{if(!FHD&&LAY.land)fuelHomes();if(s.tug)return s.tug;const sg=sgOf(s);return s.remote?[s.x-14,s.y-20]:s.n===10?[s.x+24,s.y-20]:[s.x+(s.n>=7?23:24),s.y+20]};
 function tugPath(pts){const P=fillet(pts.filter((q,i,a)=>!i||dist(q,a[i-1])>.8),12),Ls=[];let tot=0;for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);Ls.push(d);tot+=d}
   return {P,Ls,tot,at(dd){let i=0;while(i<Ls.length-1&&dd>Ls[i]){dd-=Ls[i];i++}const u=Ls[i]?Math.min(1,dd/Ls[i]):1,a=P[i],b=P[i+1];return {x:lerp(a[0],b[0],u),y:lerp(a[1],b[1],u),h:angTo(a,b)}}}}
-function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:0,sg=sgOf(s),tl=VEH.pushback[1],k=pathK(speed)||1;
+function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=Math.abs(B[1]-s.y)<3.5?(sgOf(s)<0?90:270):bs<0?180:0,sg=sgOf(s),tl=VEH.pushback[1],k=pathK(speed)||1;
   let q={x:B[0],y:B[1],h:hPark};
   const pf=flights.filter(f=>f._pb&&f._pb.s===s.n&&f.cls).sort((a,b)=>b._pb.end-a._pb.end)[0];
   const pk=flights.find(f=>f.cls&&f.state==='parked'&&f.stand===s.n);
@@ -4371,7 +4388,7 @@ function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:
     if(u<back+dur)busy=true}
   if(!busy&&pk){
     // avião estacionado: sai da caixa, contorna e encaixa de ré na frente do bico
-    const L=spr(pk)[pk.cls-1][1]*PS(),C=parkPos(pk,s),hp=headOf(s),n=hv(hp,L/2-1+tl/2,0),S=[C[0]+n[0],C[1]+n[1]],Wp=[S[0]-sg*26,s.y];
+    const L=spr(pk)[pk.cls-1][1]*PS(),C=parkPos(pk,s),hp=headOf(s),n=hv(hp,L/2-1+tl/2,0),S=[C[0]+n[0],C[1]+n[1]+(LAY.land&&DOORX[s.lab]?TUGDY[s.lab]||0:0)],Wp=[S[0]-sg*26,s.y];
     const T=tugPath([B,[B[0],s.y],S]),dur=Math.max(.4,T.tot/120)*k,t0=Math.max(pk.tPark||0,pf?pf._pb.end+3*k:0)+.3*k,u=now-t0;
     if(u>=0){if(u<dur){q=T.at(EASE.io(u/dur)*T.tot);if(u/dur>.97)q.h=hp+180}else q={x:S[0],y:S[1],h:hp+180}}}
   vehPut(vehEl('tug'+s.n,'pushback'),q.x,q.y,q.h,1)}

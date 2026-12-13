@@ -249,3 +249,9 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - CAMINHÕES ESCONDIDOS NO TERMINAL (ideia do Jeferson): P01–P10 e B01 ficam dentro do prédio (não desenhados quando parados, `v.term`). No serviço saem pela fachada (`TPATH[lab][cls]` = {fx, p}: caminho calculado por A* na máscara de estruturas dos tiles HR, com o caminhão inteiro conferido: 0 encosto), vão até o ponto de serviço e voltam de ré pelo mesmo caminho (`vehTerm`). Parte dentro do prédio recortada com `clip-path: inset(...)` a partir de `fx`. Dão passagem a avião em movimento (`trkBlocked`, estados `MOVST`). P01 e P06 com ponto de serviço em linha livre (`TFIX`: y 168,5 e 645,5).
 - Remotas R01–R06 ainda usam o pátio ao lado da faixa (6 caminhões, `dep`), aguardando decisão do Jeferson.
 - Botão redondo de partida em cada vaga (`.gb`, `gateBtns`) escondido no modo menu (a partida fica no cartão do voo / portão).
+
+## 13/12/2026 — grama, finger e rádio
+- Caminhões das remotas (R01–R06) agora ficam na grama entre a pista e a R01 (`GRASS`, `GRX=522`), virados para o pátio; saem de frente (`gOut`) e voltam de ré para a vaga (`gBack`).
+- Porta dianteira encosta no finger: `DOORX` (x da cabine do finger por portão P01–P10) e `DOORF=.33`, usados em `parkPos`. Trator espera na frente do bico do maior avião da vaga; `TUGDY` desloca um pouco o trator onde o número pintado encosta na linha (P04/P06/P08).
+- P09: linha do avião corrigida para y 975.5 (a linha pintada; antes o avião ficava embaixo do finger).
+- Rádio: reconecta sozinha quando cai (`radRecon` + vigia a cada 4 s); depois de 4 falhas tenta as outras transmissões.
