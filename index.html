@@ -1296,6 +1296,35 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+/* quadro de voos em cartões (menu novo) */
+body.lnch #fltPg .fp-sheet{max-height:none!important;height:100vh;height:100dvh;border-radius:0!important;border-bottom:0!important}
+body.lnch #fltList .fb-hd,body.lnch #fltList .fb-clk,body.lnch #fltList .fb-th{display:none!important}
+body.lnch #fltList .fb{background:none;border:0;border-radius:0}
+body.lnch #fltList .fb-tabs{background:none;padding:4px 0 10px}
+body.lnch #fltList .fb-msg{border-radius:12px;margin-bottom:10px}
+body.lnch #fltList .fb-l{padding:0 0 30px}
+#fltList .fc{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;padding:0!important;height:auto!important}
+#fltList .fc>.fc-i{display:flex!important;flex-direction:column!important}
+#fltList .fc>.fc-g{display:flex!important;flex-direction:column!important;align-self:stretch}
+.fc{display:flex;align-items:stretch;margin:0 0 10px;border-radius:20px;background:#1b1c20;border:1px solid #2a2b30;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc.need{border-color:#e53935;box-shadow:0 0 0 1px rgba(229,57,53,.4)}
+.fc.x{border-color:var(--y)}
+.fc-i{flex:1;min-width:0;padding:12px 12px 10px 14px;display:flex;flex-direction:column}
+.fc-h{display:flex;align-items:center}
+.fc-lg{height:30px;width:auto;max-width:96px;border-radius:6px;margin-right:10px;flex:none}
+.fc-h b{font-size:22px;font-weight:800;color:#f2f2f2;letter-spacing:.01em}
+.fc-d{display:flex;align-items:baseline;margin-top:8px;min-width:0}
+.fc-t{font-size:19px;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums;margin-right:10px;flex:none}
+.fc-c{font-size:17px;font-weight:600;color:#d6d7db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-s{margin-top:5px;font-size:13px;font-weight:700;color:#8a8c93}
+.fc-s.g{color:#3ddc84}.fc-s.y{color:var(--y)}.fc-s.r{color:#ff5a4f}.fc-s.o{color:#ff9f1a}
+.fc-g{flex:none;width:92px;margin:8px;border:0;border-radius:18px;background:var(--y);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15),0 4px 10px rgba(0,0,0,.4);cursor:pointer;font-family:inherit}
+.fc-g small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.6)}
+.fc-g.no small{color:#8a8c93}
+.fc-g b{font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.fc-g.no{background:#2b2c31;color:#8a8c93;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fc.need .fc-g.no{background:#3a1d1d;color:#ff7b72}
+
 /* detalhe do voo: sem o título grande, logo e dados em destaque */
 body.lnch #side.showDetail .sgn,body.lnch #side.showDetail .top{display:none!important}
 body.lnch #side.showDetail #sdC{display:none!important}
@@ -1404,7 +1433,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797164647';
+var APPV='1797165826';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3618,6 +3647,10 @@ function drawFlt(ap,rd,bk){
   const row=(f,i)=>{const [t,c]=st(f),a=act(f),need=A&&!f.stand&&['approach','holding'].includes(f.state);
     return `<div class="fb-r${i%2?' alt':''}${need?' need':''}${FBX===f.i?' x':''}" data-a="row" data-f="${f.i}"><span class="fb-t">${fmt(A?f.eta:f.depSched)}</span><span class="fb-c">${CITY[f.ap]||f.ap}</span>
       <span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${code(f)}</i>`}<b>${num(f)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${c}">${t}</span></div>`+(FBX===f.i&&a?`<div class="fb-a">${a}</div>`:'')};
+  const LN=document.body.classList.contains('lnch');
+  const card=(f,i)=>{const [t,c]=st(f),a=act(f),need=A&&!f.stand&&['approach','holding'].includes(f.state),no=A?f.arrNo:f.depNo;
+    const gA=A?(['inbound','approach','holding'].includes(f.state)?'pick':''):(f.state==='parked'?(f.blk?'move':'svc'):'');
+    return `<div class="fc${need?' need':''}${FBX===f.i?' x':''}" data-a="row" data-f="${f.i}"><div class="fc-i"><div class="fc-h">${logo(f.al,'fc-lg')||`<i class="fb-cd">${code(f)}</i>`}<b>${no}</b></div><div class="fc-d"><span class="fc-t">${fmt(A?f.eta:f.depSched)}</span><span class="fc-c">${CITY[f.ap]||f.ap}</span></div><span class="fc-s ${c}">${t}</span></div><button type="button" class="fc-g${f.stand?'':' no'}"${gA?` data-a="${gA}" data-f="${f.i}"`:''}><small>${A?'Portão':'Portão'}</small><b>${f.stand?sn(f.stand):'--'}</b></button></div>`+(FBX===f.i&&a?`<div class="fb-a">${a}</div>`:'')};
   const msg=A?'Escolha a posição antes do pouso · <i>Pick stand before landing</i>':'Partida após os serviços · <i>Departure after ground services</i>';
   $('fltList').innerHTML=`<div class="fb">
     <div class="fb-tabs"><button data-a="tab" data-t="arr" class="${A?'on':''}">Chegadas</button><button data-a="tab" data-t="dep" class="${A?'':'on'}">Partidas</button><button id="fpX" aria-label="Fechar">×</button></div>
@@ -3625,7 +3658,7 @@ function drawFlt(ap,rd,bk){
       <div><b>${A?'Chegadas':'Partidas'}</b><small>${A?'Arrivals':'Departures'}</small></div></div>
     <div class="fb-clk">${fmt(now)}</div><div class="fb-msg">${msg}</div>
     <div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${A?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>
-    <div class="fb-l">${L.length?L.map(row).join(''):`<div class="fb-e">${A?'Nenhuma chegada prevista':'Nenhuma partida prevista'}</div>`}</div></div>`;
+    <div class="fb-l">${L.length?L.map(LN?card:row).join(''):`<div class="fb-e">${A?'Nenhuma chegada prevista':'Nenhuma partida prevista'}</div>`}</div></div>`;
   $('fpClock').textContent=fmt(now);$('fpDate').textContent=(speed?speed+'X':'PAUSA');
 }
 $('fltPg').addEventListener('click',e=>{if(e.target.closest('#fpX')||e.target===$('fltPg'))openFlt(false)});
