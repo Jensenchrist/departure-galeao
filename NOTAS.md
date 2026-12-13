@@ -194,3 +194,10 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 
 ## Hangar: 2ª baia ligada (12/12)
 `LAY[1].hgV` agora tem 2 baias (x 329 e x 461, porta y 26) e `hg:[0,1]`. Baia 2: entra pela faixa x 329, vira no conector y 116 até x 461 e sobe até a porta; sai de ré pela linha x 461, faz a curva de ré para o conector (leste) e volta de frente pelo conector até a faixa. Testado com 2 aviões (entrada/saída) e `teste_sobreposicao.py 7 250` sem sobreposição.
+
+## Menu tipo app (12/dez, noite)
+- Primeira mudança da nova forma de jogar: na pista só existe um ícone (bolinhas, canto inferior). Ao tocar, abre a tela de apps: relógio do jogo e calendário em cima (o calendário ainda não é clicável), 6 apps no meio (Chegadas, Partidas, Mapa, Acordos, Administração, Manutenção) e a dock com Ajustes, Piloto automático, Pausa e Rádio.
+- Os apps só chamam os botões que já existem (`go()` → `.click()`), então a lógica antiga continua valendo. Os controles antigos (barra de baixo, `#edge`, `#fltTab`, `#mxTab`, `#aqp`) ficam escondidos com `body.lnch`.
+- Os pop-ups de Ajustes e Rádio (`#ovOpt`, `#radPop`) sobem acima do botão do menu (`body.lnch #ovDr #ovOpt/#radPop`).
+- Bloco novo no fim do script (IIFE `lnch`) e CSS `MENU TIPO APP` no `<style>`.
+- Próximos passos combinados: ajustar cada app/ícone um por um; o calendário vai ganhar um clique depois.

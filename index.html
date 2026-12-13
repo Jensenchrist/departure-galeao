@@ -1165,6 +1165,36 @@ body.spec #ovMore{opacity:.35}
 .mn-s p{margin:8px 2px 0;font-size:15px;line-height:1.45;font-weight:500}.mn-s p b{font-weight:900}
 .cv-row{grid-template-columns:1fr 1fr 1fr!important}.cv-row.hc{grid-template-columns:1fr 1fr 1fr 1fr!important}
 .clx .dl-b{width:100%;margin:8px 0 6px}.clx.on{background:linear-gradient(180deg,#141a2b,#0d1018)!important}.clx.on .dl-b{background:var(--y);color:#000}.clx .dl-b[disabled]{opacity:.4}
+
+/* ===== MENU TIPO APP (pista) ===== */
+body.lnch #ovh,body.lnch #ovDr .ov-tray,body.lnch #edge,body.lnch #aqp,body.lnch #fltTab,body.lnch #mxTab{display:none!important}
+body.lnch #ovDr{display:flex!important;position:absolute;left:0;right:0;bottom:calc(var(--panh,0px) + 10px);justify-content:center;pointer-events:none;z-index:45}
+body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{pointer-events:auto}
+body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!important}
+#lpBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:-31px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#lpBtn svg{width:32px;height:32px;fill:var(--y)}
+#lp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 56px) 20px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif}
+#lp[hidden]{display:none}
+#lp .lp-w{display:flex;margin-bottom:26px}
+#lp .lp-w>div{flex:1;height:150px;box-sizing:border-box;padding:14px;border-radius:24px;background:linear-gradient(145deg,#222327,#121316);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.5);min-width:0;overflow:hidden}
+#lp .lp-w>div+div{margin-left:14px}
+#lp .lp-clk b{display:block;font-family:Doto,monospace;font-weight:900;font-size:44px;line-height:1;color:var(--y);margin-top:6px}
+#lp .lp-clk small{display:block;margin-top:12px;font-size:12px;font-weight:700;color:#9a9ca3}
+#lp .lp-cal b{display:block;color:#e53935;font-size:13px;font-weight:800;letter-spacing:.04em}
+#lp .lp-cal table{width:100%;border-collapse:collapse;margin-top:6px;font-size:10px;text-align:center;color:#eee}
+#lp .lp-cal td{padding:1px 0;height:16px;line-height:16px;font-weight:600}
+#lp .lp-cal td.h{color:#8a8c93;font-weight:700}
+#lp .lp-cal td.t span{display:inline-block;width:16px;height:16px;line-height:16px;border-radius:50%;background:#e53935;color:#fff;font-weight:800}
+#lp .lp-grid{display:flex;flex-wrap:wrap}
+#lp .lp-app{width:25%;padding:0 0 16px;margin:0;border:0;background:none;color:#f2f2f2;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+#lp .lp-ic{width:60px;height:60px;border-radius:15px;background:linear-gradient(180deg,#2b2c31,#16171b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+#lp .lp-ic svg{width:32px;height:32px;fill:var(--y)}
+#lp .lp-app small{margin-top:6px;font-size:11px;font-weight:600;color:#f2f2f2;text-align:center;line-height:1.1}
+#lp .lp-dock{margin-top:auto;display:flex;padding:12px 10px;border-radius:30px;background:rgba(255,255,255,.12)}
+#lp .lp-dock .lp-app{padding:0}
+#lp .lp-app.on .lp-ic{background:var(--y)}
+#lp .lp-app.on .lp-ic svg{fill:#000}
+#lp .lp-x{margin-top:12px;align-self:center;background:none;border:0;color:#9a9ca3;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
 </style>
 <script>
 window.__errs=[];window.onerror=function(m,src,l,c){window.__errs.push(m+' @'+l+':'+c);var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#b00;color:#fff;font:14px/1.4 sans-serif;padding:10px;border-radius:8px;white-space:pre-wrap';(document.body||document.documentElement).appendChild(d)}d.textContent='Erro: '+window.__errs.join('\n')};
@@ -1181,7 +1211,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797121615';
+var APPV='1797126466';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4303,6 +4333,79 @@ if(!TWO){const b=document.createElement('button');b.id='aptBtn';b.className='ib'
 reset();aptUI();setTabs();requestAnimationFrame(tick);
 function loadLogos(){Object.keys(AIRLINES).forEach(al=>{if(LOGO[al])return;if(NEWAL.has(al)&&!(camp.unl||[]).includes(al)&&!HASLOGO.has(al))return;const im=new Image();im.onload=()=>{LOGO[al]=true;dirty=true;clearTimeout(loadLogos.t);loadLogos.t=setTimeout(()=>{if(typeof dealsOn!=='undefined'&&dealsOn)drawDeals();if(typeof mxOn!=='undefined'&&mxOn)drawMx();aqKey=''},150)};im.src=`logos/${al}.png?t=${LOGOV}`})}
 loadLogos();setInterval(loadLogos,60000);
+
+/* ===== MENU TIPO APP (pista): um ícone abre a tela de apps ===== */
+(function(){
+  document.body.classList.add('lnch');
+  var lpBtn=document.createElement('button');lpBtn.id='lpBtn';lpBtn.type='button';lpBtn.setAttribute('aria-label','Menu');
+  lpBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.3"/><circle cx="12" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="12" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/></svg>';
+  var lp=document.createElement('div');lp.id='lp';lp.hidden=true;
+  lp.innerHTML='<div class="lp-w"><div class="lp-clk"><b id="lpT">--:--</b><small id="lpD"></small></div><div class="lp-cal"><b id="lpM"></b><table id="lpCal"></table></div></div><div class="lp-grid" id="lpGrid"></div><div class="lp-dock" id="lpDock"></div><button class="lp-x" id="lpX" type="button">Voltar ao jogo</button>';
+  document.body.appendChild(lpBtn);document.body.appendChild(lp);
+  var APPS=[
+    {n:'Chegadas',s:'[data-t="arr"]'},
+    {n:'Partidas',s:'[data-t="dep"]'},
+    {n:'Mapa',s:'#mapBtn'},
+    {n:'Acordos',s:'#ovDeal'},
+    {n:'Administração',s:'#ovFin'},
+    {n:'Manutenção',s:'#mxTab'}
+  ];
+  var DOCK=[
+    {n:'Ajustes',s:'#ovMore'},
+    {n:'Piloto automático',s:'#ovAuto'},
+    {n:'Pausa',s:'#ovPause'},
+    {n:'Rádio',s:'#ovRad'}
+  ];
+  var FULLM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  /* primeiro elemento com ícone (o botão de origem) */
+  function src(s){var L=document.querySelectorAll(s);for(var i=0;i<L.length;i++){if(L[i].querySelector('svg'))return L[i]}return null}
+  function go(a){lpOpen(false);audioInit();chime();var t=src(a.s);if(t)t.click()}
+  function tile(a,dock){
+    var b=document.createElement('button');b.type='button';b.className='lp-app';b.setAttribute('aria-label',a.n);
+    b.innerHTML='<span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span>'+(dock?'':'<small>'+a.n+'</small>');
+    b.addEventListener('click',function(e){e.stopPropagation();go(a)});
+    a.el=b;a.dock=!!dock;return b;
+  }
+  APPS.forEach(function(a){$('lpGrid').appendChild(tile(a,false))});
+  DOCK.forEach(function(a){$('lpDock').appendChild(tile(a,true))});
+  /* copia o ícone e o estado (ligado/desligado) dos botões originais */
+  function sync(){
+    var all=APPS.concat(DOCK);
+    for(var i=0;i<all.length;i++){
+      var a=all[i],t=src(a.s),g=a.el.querySelector('svg');
+      if(!t)continue;
+      var s=t.querySelector('svg');
+      if(s){
+        var vb=s.getAttribute('viewBox')||'0 0 24 24';
+        if(g.getAttribute('viewBox')!==vb)g.setAttribute('viewBox',vb);
+        if(g.innerHTML!==s.innerHTML)g.innerHTML=s.innerHTML;
+      }
+      a.el.classList.toggle('on',!!(a.dock&&t.classList.contains('on')));
+    }
+  }
+  /* calendário do jogo (o clique nele entra depois) */
+  function cal(){
+    var d=dateOf(dayOf(now)),y=d.getFullYear(),m=d.getMonth(),hoje=d.getDate();
+    $('lpM').textContent=FULLM[m].toUpperCase();
+    var first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h='<tr>';
+    ['D','S','T','Q','Q','S','S'].forEach(function(x){h+='<td class="h">'+x+'</td>'});
+    h+='</tr><tr>';
+    for(var k=0;k<first;k++)h+='<td></td>';
+    for(var dd=1;dd<=n;dd++){
+      h+=(dd===hoje)?'<td class="t"><span>'+dd+'</span></td>':'<td>'+dd+'</td>';
+      if((first+dd)%7===0&&dd<n)h+='</tr><tr>';
+    }
+    var rest=(7-(first+n)%7)%7;
+    for(var r=0;r<rest;r++)h+='<td></td>';
+    $('lpCal').innerHTML=h+'</tr>';
+  }
+  function tick(){$('lpT').textContent=fmt(now);$('lpD').textContent=dateLbl(now)}
+  function lpOpen(on){lp.hidden=!on;if(on){cal();tick();sync()}}
+  lpBtn.addEventListener('click',function(){audioInit();lpOpen(true)});
+  $('lpX').addEventListener('click',function(){lpOpen(false)});
+  lp.addEventListener('click',function(e){if(e.target===lp)lpOpen(false)});
+  setInterval(function(){if(!lp.hidden){tick();sync()}},500);
+})();
 })();
 </script>
 </body>
