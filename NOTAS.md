@@ -260,3 +260,14 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Pendente (conversar antes): configuração de assentos na compra do avião, ajustável por rota.
 - Deitado: LED só com o tamanho da hora + data (data encostada no relógio); chegadas ganham o resto da faixa.
 - Deitado, menu: relógio e calendário na coluna da esquerda; apps 3 por linha e a barra de baixo na coluna da direita.
+
+## 13/12/2026 — Passagens e limpeza da pista
+- Tratores de pushback e caminhões de combustível fora da pista (`NOVEH=true` em `drawVeh`; o código continua lá se voltar).
+- Escolher vaga deitado: 7 vagas por linha, tudo numa tela; contornos tracejados das vagas no mapa removidos (`body.land1 .assign .hit`).
+- Mapa Em Rota: zoom até 30× (era 8×). O contorno do mapa-múndi é de baixa resolução e fica quadrado bem de perto.
+- App **Passagens** (menu): companhias com rota comprada (A–Z) → destinos → o avião da rota.
+  - Cabine por rota (`camp.tix[k].cab`): Primeira (passo 2), Executiva (passo 4), Econômica = espaço que sobra (Executiva = 2 lugares, Primeira = 3; Econômica ≥ 30%). Espaço por modelo em `SEATMAX`. Trocar o avião no Hangar volta para a cabine padrão do modelo.
+  - Preço por classe (`camp.tix[k].p`), referência `tkRef` pela duração do voo; procura `tkDem` = lugares × perfil do destino (`BIZAP` negócios, `LEIAP` turismo) × dia/mês/horário/satisfação (`tkMul`) × (ref/preço)^elasticidade.
+  - Automático (`t.auto`, preço que enche o avião) ou Manual; no Difícil só Manual.
+  - Vendas fecham 2 h antes do pouso (`tkLock`, `f.tx`): passageiros definidos, mais gente = desembarque/limpeza/comida/embarque mais longos (`tkSv`).
+  - Receita do aeroporto na partida = `fareOf` × `revMul` × (venda do voo ÷ venda padrão da rota, entre 0,25 e 2).

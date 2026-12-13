@@ -1183,6 +1183,50 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 body.lnch #cbar,body.lnch #cbar *{cursor:default!important}
 /* celular deitado: faixa LED fina em cima (relógio + próxima chegada + 3 botões), o mapa inteiro embaixo */
 
+
+/* deitado: escolher vaga com todas as vagas numa tela só; sem contorno de vaga no mapa (escolha só pelo cartão) */
+body.land #pickDlg{align-items:center!important;padding:8px calc(env(safe-area-inset-right,0px) + 10px) 8px calc(env(safe-area-inset-left,0px) + 10px)!important}
+body.land #pickDlg .yd-box{width:100%;max-width:none;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:10px 12px}
+body.land #pickDlg .yd-h b{font-size:20px}body.land #pickDlg .pk-sub{margin-bottom:6px}
+body.land #pkM{grid-template-columns:repeat(7,1fr);gap:6px}
+body.land #pkM .yc{min-height:0;padding:4px 2px 6px}body.land #pkM .yc .yc-n{font-size:13px}body.land #pkM .yc .ico{width:22px;height:22px;margin:16px 0 2px}body.land #pkM .yc b{font-size:11px}body.land #pkM .yc small{font-size:9.5px}
+body.land1 .assign .hit{outline:none!important;background:none!important;pointer-events:none!important}
+
+/* PASSAGENS */
+#sub .tk-empty{margin:30px 16px;padding:22px;border-radius:20px;background:#17181b;text-align:center;color:#aaa;font-size:15px;line-height:1.5}#sub .tk-empty b{color:var(--y)}
+#sub .ac-a .tk-cnt{font-style:normal;font-size:11px;color:#8a8c93;margin-top:2px}
+#sub .tk-rl{display:flex;flex-direction:column;gap:10px;padding:0 4px 10px}
+#sub .tk-r{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;border:0;border-radius:20px;background:linear-gradient(145deg,#222327,#17181b);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:#f2f2f2;text-align:left;cursor:pointer;font-family:inherit}
+#sub .tk-ap{flex:none;width:64px;height:64px;border-radius:16px;background:var(--y);color:#000;font:900 20px/64px Doto,monospace;text-align:center;letter-spacing:-.02em}
+#sub .tk-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}#sub .tk-rt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sub .tk-rt small{font-size:12px;color:#9a9ca3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub .tk-bar{display:block;height:6px;border-radius:3px;background:#2c2d31;overflow:hidden;margin:3px 0 1px}#sub .tk-bar u{display:block;height:100%;background:var(--y);border-radius:3px}
+#sub .tk-go{flex:none;font-size:26px;color:#666}
+#sub .tk-hero{display:flex;align-items:center;gap:12px;margin:0 4px 12px;padding:12px;border-radius:20px;background:linear-gradient(135deg,var(--c1),#111 140%);box-shadow:inset 0 -4px 0 var(--c2)}
+#sub .tk-hero .ac-ic.tk-sm{width:58px;height:58px;border-radius:15px;flex:none}#sub .tk-hero .ac-ic.tk-sm .ac-pl{width:46px;height:34px;border-radius:8px}#sub .tk-hero .ac-ic.tk-sm .ac-pl img{width:42px;height:30px}#sub .tk-hero .ac-ic.tk-sm i{height:5px}
+#sub .tk-hero b{display:block;font-size:20px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}#sub .tk-hero small{display:block;font-size:12.5px;color:rgba(255,255,255,.85);margin-top:2px;line-height:1.3}
+#sub .tk-map{margin:0 4px 6px;padding:10px 8px;border-radius:18px;background:#0d0e10;box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}#sub .tk-map svg{display:block;width:100%;height:auto;max-height:150px}
+#sub .tk-map .tk-fu{fill:#17181c;stroke:var(--y);stroke-width:.8;opacity:.9}
+#sub .tk-map rect.x{fill:#2a2b30}#sub .tk-map rect.f{fill:#FDE934}#sub .tk-map rect.j{fill:#ff9f1a}#sub .tk-map rect.e{fill:#e8e8ea}
+#sub .tk-leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:11.5px;color:#9a9ca3;margin:0 0 12px}#sub .tk-leg i,#sub .tk-cn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#sub i.f{background:#FDE934}#sub i.j{background:#ff9f1a}#sub i.e{background:#e8e8ea}#sub i.x{background:#2a2b30}
+#sub .tk-mode{display:flex;margin:0 4px 14px;padding:4px;border-radius:14px;background:#17181b}#sub .tk-mode button{flex:1;padding:10px;border:0;border-radius:11px;background:none;color:#aaa;font:700 14px/1 inherit;cursor:pointer}#sub .tk-mode button.on{background:var(--y);color:#000}
+#sub .tk-mode.one{justify-content:center;padding:11px;font-size:13px;font-weight:700;color:var(--y)}
+#sub .tk-box{margin:0 4px 16px;padding:6px 12px;border-radius:20px;background:#17181b}
+#sub .tk-cl{padding:10px 0;border-bottom:1px solid #26272b}#sub .tk-cl:last-of-type{border-bottom:0}
+#sub .tk-cn{display:flex;align-items:center;gap:6px}#sub .tk-cn b{flex:1;font-size:15px}
+#sub .tk-st{display:inline-flex;align-items:center;gap:4px}#sub .tk-st button{width:34px;height:34px;border:0;border-radius:11px;background:#2a2b30;color:var(--y);font:800 20px/1 inherit;cursor:pointer}#sub .tk-st.dis button{color:#555;cursor:default}
+#sub .tk-n{min-width:40px;text-align:center;font:900 18px/1 Doto,monospace;color:#fff}
+#sub .tk-pr{display:flex;align-items:center;gap:10px;margin-top:8px}#sub .tk-pv{min-width:92px;text-align:center;font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+#sub .tk-dm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}#sub .tk-dm i{display:block;height:6px;border-radius:3px;background:#2c2d31;overflow:hidden}#sub .tk-dm u{display:block;height:100%}#sub .tk-dm small{font-size:11px;color:#9a9ca3}
+#sub .tk-dm.hi u{background:#46e07a}#sub .tk-dm.md u{background:var(--y)}#sub .tk-dm.lo u{background:#ff5a4f}
+#sub .tk-off{display:block;color:#777;font-size:12px;padding:2px 0}
+#sub .tk-note{display:block;font-size:11.5px;color:#777;padding:8px 0 6px;line-height:1.35}
+#sub .tk-dep{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #26272b}#sub .tk-dep:last-child{border-bottom:0}
+#sub .tk-dep>div:first-child{flex:1;min-width:0}#sub .tk-dep b{font-size:14px}#sub .tk-dep small{display:block;font-size:11.5px;color:#9a9ca3;margin-top:2px}
+#sub .tk-dep.lk>div:first-child small{color:#46e07a}
+#sub .tk-dq{text-align:right}#sub .tk-dq b{font:900 17px/1 Doto,monospace;color:var(--y)}#sub .tk-dq b small{display:inline;font-size:12px;color:#888;margin:0}
+#sub .tk-rv{text-align:right;min-width:70px}#sub .tk-rv small{margin:0 0 2px}#sub .tk-rv b{font-size:13px;color:#fff}
+body.land #sub .tk-map svg{max-height:120px}
 /* celular deitado: à esquerda o relógio em cima e o calendário embaixo; à direita os apps organizados e a barra */
 body.land #lp{padding:10px calc(env(safe-area-inset-right,0px) + 14px) 10px calc(env(safe-area-inset-left,0px) + 14px)}
 body.land #lpGrid{display:grid;grid-template-columns:44% repeat(3,1fr);grid-auto-flow:row dense;align-content:start;align-items:start}
@@ -1516,7 +1560,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797185263';
+var APPV='1797186668';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2446,7 +2490,8 @@ function initSvc(f){
   if(f.fuelArr==null)f.fuelArr=clamp((nz(f.fuelPlan,D().fuel+10))-(f.holdMin||0),5,capF(f));
   const lack=Math.max(0,needF(f)-f.fuelArr);
   const rm=f.stand&&STANDS[f.stand-1].remote?1.35:1;
-  f.svs=SVF.map((k,i)=>({s:null,d:(i===4?Math.max(3,lack/capF(f)*FULLT[f.cls-1]):k*f.ground)*rm*svMul(f,i),q:!!D().auto}));
+  if(!f.tx&&tkOwn(f))f.tx=tkCalc(f);
+  f.svs=SVF.map((k,i)=>({s:null,d:(i===4?Math.max(3,lack/capF(f)*FULLT[f.cls-1]):k*f.ground)*rm*svMul(f,i)*tkSv(f,i),q:!!D().auto}));
   if(lack<=0){const v=f.svs[4];v.s=now;v.d=.01;v.skip=true}
 }
 var svDone=(f,i)=>f.svs&&f.svs[i].s!=null&&now>=f.svs[i].s+f.svs[i].d;
@@ -2580,7 +2625,7 @@ function step(){
     if(f.state==="takeoff"&&now>=f.path.end){
       f.state="gone";f.tOff=now;f.path=null;score.departed++;linkNext(f);const late=Math.max(0,Math.round(nz(f.tPush,now)-Math.max(f.depSched,nz(f.tPark,0)+f.ground)));
       if(late<=15){score.onTime++;camp.rep=clamp(camp.rep+1,0,100);addSat(f.al,1)}else{score.lateMin+=late;camp.rep=clamp(camp.rep-(late>40?2:1),0,100);addSat(f.al,late>40?-3:-2)}
-      {LEDTAG=f.depNo+' · '+(CITY[f.ap]||f.ap);let rv=Math.round(fareOf(f.cls,DOMAP.has(dA(f)))*revMul(f.al))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
+      {LEDTAG=f.depNo+' · '+(CITY[f.ap]||f.ap);let rv=Math.round(fareOf(f.cls,DOMAP.has(dA(f)))*revMul(f.al)*tkFactor(f))-Math.max(0,late-15)*40;if(camp.auto&&ECO()&&rv>0){const fe=Math.round(rv*TERC);camp.money-=fe;score.terc=(score.terc||0)+fe}camp.money+=rv;score.rev=(score.rev||0)+rv}
       if(RECOV()&&(f.extLate||0)>15){const real=Math.max(0,Math.round(nz(f.tPush,now)-f.depSched)),got=Math.round(Math.max(f.extLate,nz(f.tPark,f.sched)-f.sched)-real);
         if(real<=15||got>=Math.max(4,f.ground*.12)){const bonus=Math.min(f.cls*3000,Math.max(f.cls*800,f.cls*120*got));camp.money+=bonus;score.rev=(score.rev||0)+bonus;score.recN=(score.recN||0)+1;score.recMin=(score.recMin||0)+Math.max(0,got);
           if(ECO()){camp.sat=camp.sat||{};camp.sat[f.al]=clamp(satOf(f.al)+(RECOV()===2?4:3),0,100)}
@@ -3540,14 +3585,14 @@ addEventListener('resize',()=>{if(mapOpen){fmMob();baseKey=""}});
   W.addEventListener('touchstart',e=>{if(e.touches.length===2){const g=two(e);pz={d:g.d,z:fmZ,x:g.x,y:g.y,px:fmPan,py:fmPanY};mv=true;return}
     if(e.touches.length!==1)return;px=lx=e.touches[0].clientX;py=ly=e.touches[0].clientY;mv=false;pz=null},{passive:true});
   W.addEventListener('touchmove',e=>{if(!fmap.classList.contains('mob'))return;e.preventDefault();fmTouchT=Date.now();
-    if(e.touches.length===2&&pz){const g=two(e),z=clamp(pz.z*g.d/pz.d,1,8),k=z/pz.z;
+    if(e.touches.length===2&&pz){const g=two(e),z=clamp(pz.z*g.d/pz.d,1,30),k=z/pz.z;
       fmPan=g.x-(pz.x-pz.px)*k;fmPanY=g.y-(pz.y-pz.py)*k;fmZ=z;return}
     if(e.touches.length!==1||pz)return;const x=e.touches[0].clientX,y=e.touches[0].clientY;if(Math.abs(x-px)+Math.abs(y-py)>6)mv=true;fmPan+=x-lx;fmPanY+=y-ly;lx=x;ly=y},{passive:false});
   W.addEventListener('touchend',e=>{if(e.touches.length===0)pz=null},{passive:true});
   W.addEventListener('dblclick',()=>{fmZ=1;fmPanY=0});
   // computador: roda do mouse aproxima no ponto do cursor; arrastar com o mouse move o mapa
   W.addEventListener('wheel',e=>{if(!fmap.classList.contains('mob'))return;e.preventDefault();fmTouchT=Date.now();const rc=W.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
-    const z=clamp(fmZ*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),1,8),k=z/fmZ;fmPan=x-(x-fmPan)*k;fmPanY=y-(y-fmPanY)*k;fmZ=z},{passive:false});
+    const z=clamp(fmZ*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),1,30),k=z/fmZ;fmPan=x-(x-fmPan)*k;fmPanY=y-(y-fmPanY)*k;fmZ=z},{passive:false});
   {let dn=null;W.addEventListener('mousedown',e=>{if(e.button!==0)return;dn={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY};mv=false});
    addEventListener('mousemove',e=>{if(!dn)return;if(Math.abs(e.clientX-dn.x)+Math.abs(e.clientY-dn.y)>6)mv=true;if(!mv)return;fmTouchT=Date.now();fmPan+=e.clientX-dn.lx;fmPanY+=e.clientY-dn.ly;dn.lx=e.clientX;dn.ly=e.clientY;W.style.cursor='grabbing'});
    addEventListener('mouseup',()=>{if(dn){dn=null;W.style.cursor=''}})}
@@ -3845,6 +3890,50 @@ function dealList(){
     const ca=l.cls.reduce((a,b)=>a+b,0)/l.cls.length,rev=wk*fareOf(ca,dom);
     return {k:l.k,al:l.al,ap:l.ap,to:l.to,ls,dom,cat,wk,cls:l.cls,rev,price:nice(Math.max(25000,rev*(cat==='nac'?.8:cat==='reg'?1.6:2.5)))}});
 }
+/* ---------- PASSAGENS: cabine por rota, preço por classe, oferta e procura ---------- */
+// lugares em configuração só econômica por modelo; Executiva ocupa 2 lugares, Primeira 3
+var SEATMAX={"ATR 72-600":72,"E190":114,"E195-E2":146,"A220-300":160,"737-700":149,"A319":156,"A320":186,"A320neo":194,"737-800":189,"737 MAX 8":189,"737 MAX 9":220,"A321":230,"A321neo":244,"757-200":239,"A330-200":380,"A330-300":440,"767-300ER":350,"787-8":359,"A330-900":460,"A340-300":440,"787-9":420,"787-10":440,"A350-900":440,"A350-1000":480,"777-200ER":440,"777-300ER":550,"A380-800":850,"747-8":605},SEATCLS=[80,180,230,380,440,480,700];
+var TKU={e:1,j:2,f:3},TKN={f:'Primeira',j:'Executiva',e:'Econômica'},TKC=['f','j','e'];
+var BIZAP=new Set(['GRU','CGH','VCP','BSB','CNF','POA','CWB','SDU','EZE','AEP','SCL','LIM','BOG','MEX','JFK','EWR','MIA','ATL','IAH','DFW','ORD','LAX','LHR','CDG','FRA','MAD','LIS','AMS','FCO','ZRH','MUC','DXB','DOH','IST','NRT','PTY','YYZ','BOS','IAD','PEK','PVG','HKG','SIN','JNB']);
+var LEIAP=new Set(['SSA','REC','FOR','MCZ','NAT','JPA','BPS','FLN','IGU','AJU','PMW','SLZ','BEL','MAO','CGR','CUN','PUJ','MVD','PDP','BRC','FEN','IOS','PNZ','THE','PVH','CXJ','NVT','SJP','FNC','PMI','MCO','LAS','HAV','SXM','AUA','CUR']);
+var TKBASE={b:{f:.7,j:.95,e:.8},l:{f:.25,j:.45,e:.95},n:{f:.45,j:.65,e:.88}},TKEL={f:1.3,j:1.4,e:1.7};
+var tkKind=ap=>BIZAP.has(ap)?'b':LEIAP.has(ap)?'l':'n';
+var tkKindTxt=ap=>({b:'Negócios',l:'Turismo',n:'Misto'})[tkKind(ap)];
+var r10=v=>Math.max(10,Math.round(v/10)*10);
+var tkDeal=k=>{tkDeal.c=tkDeal.c||{};if(!tkDeal.c[k]){const d=dealList().find(x=>x.k===k);if(d)tkDeal.c[k]=d}return tkDeal.c[k]};
+function tkMdl(k){const d=tkDeal(k);if(!d)return {m:'',cls:3,max:SEATCLS[2]};const c=Math.min.apply(null,d.cls);
+  let m=(camp.mpick&&camp.mpick[k])||realMdl(d.al,c,k,kitC(k))||(MODA[c-1]);const cls=MCLS[m]||c;return {m,cls,max:SEATMAX[m]||SEATCLS[cls-1]}}
+function tkCabDef(max,cls){const f=cls>=6?12:cls>=4?8:0,j=cls>=6?48:cls>=4?36:cls>=3?16:12;return {f,j,e:Math.max(0,max-2*j-3*f)}}
+function tkRef(k){const d=tkDeal(k),ap=d?(d.to||d.ap):'GRU',dom=DOMAP.has(ap),D=durA(ap),e=r10((110+D*2.3)*(dom?1:1.35));return {e,j:r10(e*3.2),f:r10(e*6)}}
+// procura de uma classe: lugares × base do destino × fatores do voo × (preço de referência ÷ preço)^elasticidade
+function tkDem(k,c,cap,p,mul){const d=tkDeal(k),ap=d?(d.to||d.ap):'GRU',D=durA(ap),R=tkRef(k)[c];let b=TKBASE[tkKind(ap)][c];if(c==='f'&&D>480)b=Math.min(1,b*1.3);
+  return cap*b*mul*Math.pow(R/Math.max(1,p),TKEL[c])}
+function tkAutoP(k,cab){const R=tkRef(k),o={};for(const c of TKC){let best=R[c],bv=-1;for(let x=.5;x<=2.6;x+=.05){const p=r10(R[c]*x),v=p*Math.min(cab[c],tkDem(k,c,cab[c],p,1));if(v>bv+1){bv=v;best=p}}o[c]=best}return o}
+function tkOf(k){camp.tix=camp.tix||{};const M=tkMdl(k);let t=camp.tix[k];
+  if(!t||t.m!==M.m){t=camp.tix[k]={m:M.m,cab:tkCabDef(M.max,M.cls),p:null,auto:DIFF!=='dificil'}}
+  if(DIFF==='dificil')t.auto=false;if(!t.p)t.p=tkRef(k);if(t.auto){const ck=JSON.stringify(t.cab);if(t._ak!==ck){t._ak=ck;t.p=tkAutoP(k,t.cab)}}
+  t.max=M.max;t.cls=M.cls;return t}
+// fatores de um voo: dia da semana, mês, horário, satisfação da companhia e um pouco de sorte (fixa por voo)
+function tkMul(f){const t=f.depSched||now,dt=dateOf(dayOf(t)),w=dt.getDay(),mo=dt.getMonth(),h=Math.floor(tod(t)/60),d=tkDeal(String(f.k).split('#')[0]),ap=d?(d.to||d.ap):'',lz=tkKind(ap)==='l';
+  let m=[1.12,1,.9,.92,1,1.15,lz?1.08:.95][w]*([0,6,11].includes(mo)?1.12:[1,2].includes(mo)?1.04:[3,4,7,8].includes(mo)?.94:1);
+  if(!lz&&((h>=6&&h<=9)||(h>=17&&h<=20)))m*=1.08;if(h<5)m*=.82;m*=.85+.3*satOf(f.al)/100;
+  const r=Math.sin((f.i+1)*12.9898+(f.depSched||0)*.0137)*43758.5453;m*=.92+.16*(r-Math.floor(r));return m}
+// passageiros finais de um voo (quem não acha lugar na Primeira tenta a Executiva, e da Executiva a Econômica)
+function tkCalc(f){const k=String(f.k).split('#')[0],t=tkOf(k),mul=tkMul(f),o={cab:Object.assign({},t.cab),p:Object.assign({},t.p)};let spill=0,rev=0;
+  for(const c of TKC){const cap=t.cab[c],dm=tkDem(k,c,cap,t.p[c],mul)+spill,n=Math.min(cap,Math.round(dm));spill=Math.max(0,dm-n)*(c==='f'?.4:.3);o[c]=n;rev+=n*t.p[c]}
+  o.rev=rev;o.seats=t.cab.e+t.cab.j+t.cab.f;o.pax=o.e+o.j+o.f;return o}
+// receita padrão da rota (cabine padrão, preço de referência, voo médio): base para converter venda de passagem em receita do aeroporto
+function tkRefRev(k){const M=tkMdl(k),cab=tkCabDef(M.max,M.cls),R=tkRef(k);let rv=0,sp=0;for(const c of TKC){const dm=tkDem(k,c,cab[c],R[c],1)+sp,n=Math.min(cab[c],dm);sp=Math.max(0,dm-n)*(c==='f'?.4:.3);rv+=n*R[c]}return rv||1}
+var tkOwn=f=>f&&f.k&&ownRoute(String(f.k).split('#')[0]);
+function tkFactor(f){if(!tkOwn(f))return 1;const k=String(f.k).split('#')[0];if(!f.tx)f.tx=tkCalc(f);return clamp(f.tx.rev/tkRefRev(k),.25,2)}
+// vendas fecham 2 h antes do pouso: o voo de saída fica pronto (passageiros definidos) e o pátio se prepara
+var TKLOCK=120;
+function tkLock(){if(!flights)return;for(const f of flights){if(f.tx||!f.k||!tkOwn(f))continue;if(!(['approach','holding','inbound','arriving','parked'].includes(f.state)))continue;if((f.eta||f.sched||0)-now<=TKLOCK)f.tx=tkCalc(f)}}
+// mais passageiros, mais tempo de desembarque, limpeza, comida e embarque
+var TKSV=new Set([0,2,3,6]);
+var tkSv=(f,i)=>{if(!TKSV.has(i)||!f.tx||!f.tx.seats)return 1;return .8+.35*(f.tx.pax/f.tx.seats)};
+// venda ao longo dos dias antes do voo
+var tkSold=(f,n)=>{const dl=Math.max(0,((f.depSched||now)-now)/1440);return Math.round(n*Math.pow(clamp(1-dl/9,0,1),1.5))};
 var DIAS=['D','S','T','Q','Q','S','S'];
 function freqTxt(d){const l=d.ls[0];
   if(l.tag){const n=l.days.split('').filter(c=>c==='1').length;return (n===7?'diário':n+'× por semana')+' · ida e volta com escala'}
@@ -4276,8 +4365,10 @@ function mkFleet(){const F=[];
   const FIX={'2esteira':[581,230],'4trem_bagagem':[567,437],'4esteira':[587,440],'7esteira':[584,761],'9esteira':[595,966],'12combustivel':[278.2,447],'14combustivel':[282.2,664]};
   for(const v of F){const q=FIX[v.s+v.t];if(q){v.x=q[0];v.y=q[1]}}
   return F.filter(v=>v.t==='combustivel'||(deco[v.s]&&(v.t==='trem_bagagem'||v.t==='esteira')))}
+var NOVEH=true;   // sem tratores de pushback e sem caminhões de combustível na pista (decisão do Jeferson, 13/12)
 function drawVeh(){
   for(const el of vehEls.values())el._live=0;
+  if(NOVEH&&LAY.land){for(const [k,el] of vehEls){el.remove();vehEls.delete(k)}return}
   if(LAY.id===1&&!GSE&&LAY.land)fuelHomes();
   // pátio de combustível: os caminhões esperam numa coluna livre ao lado da faixa (abaixo da R01), virados para fora
   // caminhões do terminal ficam escondidos dentro do prédio e saem pela fachada; os das remotas esperam no pátio ao lado da faixa
@@ -4549,6 +4640,7 @@ function goHome(){
 ['homeBtn','homeBtn2'].forEach(id=>$(id).addEventListener('click',goHome));
 $('clockBtn').addEventListener('click',()=>{tab=tab||"arr";sel=null;side.classList.remove('showDetail');side.classList.add('open');setTabs();dirty=true});
 setInterval(()=>{if(started)writeKey(AUTO_KEY,false)},20000);
+setInterval(()=>{if(started)try{tkLock()}catch(e){}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)writeKey(AUTO_KEY,false)});
 document.addEventListener('visibilitychange',()=>{if(!MUS.el)return;if(document.hidden)MUS.el.pause();else musicSync()});
 refreshCover();
@@ -4755,7 +4847,8 @@ loadLogos();setInterval(loadLogos,60000);
     {n:'Mapa',s:'#mapBtn'},
     {n:'Acordos',s:'#ovDeal',sub:'acordos'},
     {n:'Administração',s:'#ovFin'},
-    {n:'Manutenção',s:'#mxTab'}
+    {n:'Manutenção',s:'#mxTab'},
+    {n:'Passagens',sub:'passagens',sv:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V10a2 2 0 0 0 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V14a2 2 0 0 0 0-4zM15 7.5v1.6h1.6V7.5zm0 3.7v1.6h1.6v-1.6zm0 3.7v1.6h1.6v-1.6zM6 10h6.5v1.5H6zm0 3h4.5v1.5H6z"/></svg>'}
   ];
   var DOCK=[
     {n:'Ajustes',s:'#ovMore',sub:'ajustes'},
@@ -4990,6 +5083,7 @@ loadLogos();setInterval(loadLogos,60000);
   var SUBK=null;
   function subOpen(k){
     if(k==='acordos'){acOpen();return}
+    if(k==='passagens'){tkOpen();return}
     var S=SUBS[k];if(!S)return;SUBK=k;
     var h='<div class="sb-top"><button class="sb-bk" id="sbBk" type="button" aria-label="Voltar">‹</button><b>'+S.t+'</b></div>';
     S.sec.forEach(function(c,i){if(c.rg){var r=document.querySelector(c.rg);h+='<div class="sb-sec">'+c.h+'</div><label class="sb-rg"><span>0</span><input type="range" min="0" max="100" data-rg="'+c.rg+'" value="'+(r?r.value:50)+'"><span style="margin-left:12px">100</span></label>';return}h+='<div class="sb-sec">'+c.h+'</div><div class="sb-g">'+c.it.map(function(a,j){return '<button type="button" class="lp-app" data-si="'+i+'.'+j+'"><span class="lp-ic"></span><small>'+a.n+'</small></button>'}).join('')+'</div>'});
@@ -5011,6 +5105,79 @@ loadLogos();setInterval(loadLogos,60000);
     });
     sub.innerHTML=h+'</div>';sub.hidden=false;sub.scrollTop=0;
   }
+  /* PASSAGENS: companhias (A–Z) → destinos → o avião da rota (cabine, preço, vendas) */
+  var TK={lv:0,al:null,k:null};
+  function tkLogo(al,big){var B=BRAND[al]||['#222','#FDE934'],c1=B[0],c2=B[1],nm=AIRLINES[al]||al;
+    var mk=LOGO[al]?'<img src="logos/'+al+'.png?t='+LOGOV+'" alt="">':'<b style="color:'+c1+'">'+nm+'</b>';
+    return '<span class="ac-ic'+(big?'':' tk-sm')+'" style="background:'+c1+'"><span class="ac-pl" style="background:'+tint(c1,.86)+'">'+mk+'</span><i style="background:'+c2+'"></i></span>'}
+  function tkRoutes(al){var own=camp.deals||[],seen={},L=[];own.forEach(function(x){var k=x.split('#')[0];if(seen[k])return;var d=tkDeal(k);if(!d||(al&&d.al!==al))return;seen[k]=1;L.push(d)});return L}
+  function tkNext(k){return (flights||[]).filter(function(f){return f.k&&String(f.k).split('#')[0]===k&&f.state!=='gone'&&f.depSched!=null}).sort(function(a,b){return a.depSched-b.depSched})}
+  function tkTop(t,lv){return '<div class="sb-top"><button class="sb-bk" type="button" data-tkbk="'+lv+'" aria-label="Voltar">‹</button><b>'+t+'</b></div>'}
+  function tkOpen(){SUBK='passagens';TK.lv=0;TK.al=null;TK.k=null;tkDraw(true)}
+  function tkDraw(top){
+    var h='';
+    if(TK.lv===0){
+      var als={};tkRoutes(null).forEach(function(d){als[d.al]=(als[d.al]||0)+1});
+      var L=Object.keys(als).sort(function(a,b){return (AIRLINES[a]||a).localeCompare(AIRLINES[b]||b,'pt')});
+      h=tkTop('Passagens',0)+'<div class="sb-sec">Companhias</div>';
+      if(!L.length)h+='<div class="tk-empty">Nenhuma rota comprada ainda.<br>Compre rotas em <b>Acordos</b> para vender passagens.</div>';
+      else h+='<div class="ac-g">'+L.map(function(al){return '<button type="button" class="ac-a" data-tkal="'+al+'">'+tkLogo(al,true)+'<small>'+(AIRLINES[al]||al)+'</small><em class="tk-cnt">'+als[al]+(als[al]>1?' destinos':' destino')+'</em></button>'}).join('')+'</div>';
+    }else if(TK.lv===1){
+      var R=tkRoutes(TK.al).sort(function(a,b){return (CITY[a.to||a.ap]||a.ap).localeCompare(CITY[b.to||b.ap]||b.ap,'pt')});
+      h=tkTop(AIRLINES[TK.al]||TK.al,1)+'<div class="sb-sec">Destinos</div><div class="tk-rl">';
+      R.forEach(function(d){var k=d.k,ap=d.to||d.ap,t=tkOf(k),nx=tkNext(k)[0],o=nx?(nx.tx||tkCalc(nx)):null,pc=o&&o.seats?Math.round(o.pax/o.seats*100):0;
+        h+='<button type="button" class="tk-r" data-tkk="'+k+'"><span class="tk-ap">'+ap+'</span><span class="tk-rt"><b>'+(CITY[ap]||ap)+'</b><small>'+(t.m||'')+' · '+(t.cab.e+t.cab.j+t.cab.f)+' lugares · '+tkKindTxt(ap)+'</small>'
+          +'<i class="tk-bar"><u style="width:'+pc+'%"></u></i><small>'+(nx?'Próximo: '+dateLbl(nx.depSched).split(' ').slice(0,2).join(' ')+' '+fmt(nx.depSched)+' · '+pc+'% previsto':'Sem voo programado')+'</small></span><span class="tk-go">›</span></button>'});
+      h+='</div>';
+    }else{
+      var k=TK.k,d=tkDeal(k),ap=d?(d.to||d.ap):'',t=tkOf(k),B=BRAND[d?d.al:'']||['#222','#FDE934'],nx=tkNext(k),f0=nx[0],o0=f0?(f0.tx||tkCalc(f0)):null;
+      h=tkTop('GIG → '+ap,2);
+      h+='<div class="tk-hero" style="--c1:'+B[0]+';--c2:'+B[1]+'">'+tkLogo(d.al,false)+'<div><b>'+(CITY[ap]||ap)+'</b><small>'+(AIRLINES[d.al]||d.al)+' · '+t.m+' · '+Math.round(durA(ap)/60*10)/10+' h de voo · '+tkKindTxt(ap)+'</small></div></div>';
+      h+='<div class="tk-map">'+tkSeats(t,o0,f0)+'</div>';
+      h+='<div class="tk-leg"><span><i class="f"></i>Primeira</span><span><i class="j"></i>Executiva</span><span><i class="e"></i>Econômica</span><span><i class="x"></i>livre</span></div>';
+      // modo
+      if(DIFF==='dificil')h+='<div class="tk-mode one">Difícil: preços só no manual</div>';
+      else h+='<div class="tk-mode"><button type="button" data-tkauto="1" class="'+(t.auto?'on':'')+'">Automático</button><button type="button" data-tkauto="0" class="'+(t.auto?'':'on')+'">Manual</button></div>';
+      // cabine e preço por classe
+      var used=t.cab.e+2*t.cab.j+3*t.cab.f;
+      h+='<div class="sb-sec">Cabine · '+t.max+' lugares de espaço</div><div class="tk-box">';
+      TKC.forEach(function(c){var cap=t.cab[c],dm=cap?Math.min(1,tkDem(k,c,cap,t.p[c],1)/cap):0,pc=Math.round(dm*100),lv=pc>=85?'hi':pc>=55?'md':'lo';
+        h+='<div class="tk-cl"><div class="tk-cn"><i class="'+c+'"></i><b>'+TKN[c]+'</b>'
+          +(c==='e'?'<span class="tk-n">'+cap+'</span>':'<span class="tk-st"><button type="button" data-tkcab="'+c+'" data-d="-1">−</button><span class="tk-n">'+cap+'</span><button type="button" data-tkcab="'+c+'" data-d="1">+</button></span>')+'</div>'
+          +(cap?'<div class="tk-pr"><span class="tk-st'+(t.auto?' dis':'')+'"><button type="button" data-tkp="'+c+'" data-d="-1"'+(t.auto?' disabled':'')+'>−</button><span class="tk-pv">R$ '+t.p[c].toLocaleString('pt-BR')+'</span><button type="button" data-tkp="'+c+'" data-d="1"'+(t.auto?' disabled':'')+'>+</button></span>'
+          +'<span class="tk-dm '+lv+'"><i><u style="width:'+pc+'%"></u></i><small>procura '+pc+'%</small></span></div>':'<div class="tk-pr"><small class="tk-off">sem '+TKN[c]+' nesta rota</small></div>')+'</div>'});
+      h+='<small class="tk-note">Executiva ocupa o espaço de 2 poltronas, Primeira de 3. Preço de referência: Econômica R$ '+tkRef(k).e.toLocaleString('pt-BR')+'.</small></div>';
+      // próximos voos
+      h+='<div class="sb-sec">Próximas saídas</div><div class="tk-box">';
+      if(!nx.length)h+='<small class="tk-off">Nenhum voo programado.</small>';
+      nx.slice(0,5).forEach(function(f){var o=f.tx||tkCalc(f),lock=!!f.tx,sold=lock?o.pax:tkSold(f,o.pax),pc=o.seats?Math.round(sold/o.seats*100):0,rv=Math.round(fareOf(f.cls,DOMAP.has(dA(f)))*revMul(f.al)*clamp(o.rev/tkRefRev(k),.25,2));
+        h+='<div class="tk-dep'+(lock?' lk':'')+'"><div><b>'+dateLbl(f.depSched).split(' ').slice(0,2).join(' ')+' · '+fmt(f.depSched)+'</b><small>'+f.depNo+' · '+(lock?'Vendas fechadas · preparando a saída':'Vendendo')+'</small></div>'
+          +'<div class="tk-dq"><b>'+sold+'<small>/'+o.seats+'</small></b><small>'+(lock?TKC.map(function(c){return o.cab[c]?c.toUpperCase()+' '+o[c]:''}).filter(Boolean).join(' · '):pc+'% vendido')+'</small></div>'
+          +'<div class="tk-rv"><small>Galeão</small><b>'+money(rv)+'</b></div></div>'});
+      h+='</div>';
+    }
+    var st=top?0:sub.scrollTop;sub.innerHTML=h;sub.hidden=false;sub.scrollTop=st;
+  }
+  // mapa de assentos visto de cima: lugares vendidos acesos, livres apagados
+  function tkSeats(t,o,f){var wide=(t.cls||3)>=4,PR={f:wide?4:4,j:wide?6:4,e:wide?9:6},PX={f:9,j:7,e:4.6},sold=o?(f&&f.tx?o:{f:tkSold(f,o.f),j:tkSold(f,o.j),e:tkSold(f,o.e)}):{f:0,j:0,e:0};
+    var S=4.4,maxAcross=PR.e,Hh=maxAcross*S+(wide?2:1)*3+8,x=30,g='';
+    TKC.forEach(function(c){var n=t.cab[c],per=PR[c],rows=Math.ceil(n/per),sz=c==='e'?3.4:c==='j'?4.6:5.6,gap=(Hh-8)/per,cnt=0;
+      for(var r=0;r<rows;r++){for(var q=0;q<per&&cnt<n;q++,cnt++){var y=4+q*gap+(gap-sz)/2,on=cnt<(sold[c]||0);g+='<rect x="'+(x+r*PX[c]).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+sz+'" height="'+sz+'" rx="1" class="'+(on?c:'x')+'"/>'}}
+      x+=rows*PX[c]+(rows?6:0)});
+    var Wt=x+34;
+    var body='<path class="tk-fu" d="M'+(Wt-30)+' 2 L22 2 Q2 2 0 '+(Hh/2)+' Q2 '+(Hh-2)+' 22 '+(Hh-2)+' L'+(Wt-30)+' '+(Hh-2)+' L'+Wt+' '+(Hh/2+3)+' L'+Wt+' '+(Hh/2-3)+' Z"/>';
+    return '<svg viewBox="-2 -2 '+(Wt+4)+' '+(Hh+4)+'" preserveAspectRatio="xMidYMid meet">'+body+g+'</svg>'}
+  function tkClick(e){var b;
+    if((b=e.target.closest('[data-tkbk]'))){var lv=+b.dataset.tkbk;audioInit();chime();if(lv===0){sub.hidden=true;SUBK=null;lpOpen(true)}else{TK.lv=lv-1;tkDraw(true)}return true}
+    if((b=e.target.closest('[data-tkal]'))){audioInit();chime();TK.al=b.dataset.tkal;TK.lv=1;tkDraw(true);return true}
+    if((b=e.target.closest('[data-tkk]'))){audioInit();chime();TK.k=b.dataset.tkk;TK.lv=2;tkDraw(true);return true}
+    var t=TK.k?tkOf(TK.k):null;if(!t)return false;
+    if((b=e.target.closest('[data-tkauto]'))){if(DIFF==='dificil')return true;t.auto=b.dataset.tkauto==='1';t._ak=null;chime();tkDraw(false);return true}
+    if((b=e.target.closest('[data-tkcab]'))){var c=b.dataset.tkcab,dd=+b.dataset.d,st=c==='f'?2:4,nv=Math.max(0,t.cab[c]+dd*st),ne=t.max-2*(c==='j'?nv:t.cab.j)-3*(c==='f'?nv:t.cab.f);
+      if(ne<Math.round(t.max*.3)){toast('Sem espaço: a Econômica precisa de pelo menos 30% do avião');return true}t.cab[c]=nv;t.cab.e=ne;chime();tkDraw(false);return true}
+    if((b=e.target.closest('[data-tkp]'))){if(t.auto)return true;var c2=b.dataset.tkp,R=tkRef(TK.k)[c2],np=r10(t.p[c2]*(+b.dataset.d>0?1.05:1/1.05));t.p[c2]=clamp(np,r10(R*.4),r10(R*3));chime();tkDraw(false);return true}
+    return false}
+  setInterval(function(){if(!sub.hidden&&SUBK==='passagens'&&TK.lv>0)tkDraw(false)},2500);
   /* logo sem fundo branco sobre a cor da companhia; partes da mesma cor do fundo viram branco */
   var ACL={};
   function hexRGB(h){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]}
@@ -5035,7 +5202,7 @@ loadLogos();setInterval(loadLogos,60000);
   }
   function subItem(id){var p=id.split('.');return SUBS[SUBK].sec[+p[0]].it[+p[1]]}
   function subSync(){
-    if(sub.hidden||!SUBK||SUBK==='acordos')return;
+    if(sub.hidden||!SUBK||SUBK==='acordos'||SUBK==='passagens')return;
     sub.querySelectorAll('[data-si]').forEach(function(b){
       var a=subItem(b.dataset.si),t=document.querySelector(a.s),ic=b.querySelector('.lp-ic');if(!t)return;
       var sv=t.querySelector('svg');
@@ -5047,6 +5214,7 @@ loadLogos();setInterval(loadLogos,60000);
   }
   sub.addEventListener('input',function(e){var r=e.target.closest('[data-rg]');if(!r)return;var t=document.querySelector(r.dataset.rg);if(t){t.value=r.value;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}});
   sub.addEventListener('click',function(e){
+    if(SUBK==='passagens'&&tkClick(e))return;
     if(e.target.closest('#sbBk')){sub.hidden=true;SUBK=null;lpOpen(true);return}
     var ac=e.target.closest('[data-acal]');if(ac){sub.scrollTop0=sub.scrollTop;audioInit();chime();sub.hidden=true;SUBK=null;RTSEL=null;openDeals(true,'deals');dealTab='deals';dealsAl=ac.dataset.acal;drawDeals();retArm();return}
     var b=e.target.closest('[data-si]');if(!b)return;
