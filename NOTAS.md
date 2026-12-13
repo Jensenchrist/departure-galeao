@@ -283,3 +283,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Hangares embaixo: `hgV` x 446,5 e 548,3, porta y 1580, linha `hgJ` 1521,7; um avião por vez manobra na frente deles.
 - Luzes: bordas, cabeceiras, aproximação, obstáculo e azuis das taxiways lidas das lâmpadas pintadas (`G[0].lp`, `G[1].lp`).
 - Corrigido: o Hangar deitado cobria a tela (faltava `#hgr[hidden]`).
+- Ajuste: lâmpadas dos portões nas posições exatas das pintadas (P05 e P06 ficam mais à esquerda); P05 (sem finger) estaciona com o bico na barra amarela.
