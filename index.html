@@ -1198,6 +1198,14 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 #lp .lp-dock .lp-app{padding:0}
 #lp .lp-app.on .lp-ic{background:var(--y)}
 #lp .lp-app.on .lp-ic svg{fill:#000}
+
+#lp .lp-fl{margin-bottom:18px;text-align:center}
+#lp .lp-fl small{display:block;font-size:13px;font-weight:600;color:#9a9ca3;margin-bottom:10px;letter-spacing:.02em}
+#lp .lp-fc{display:flex;justify-content:center}
+#lp .lp-fc b{position:relative;flex:1;max-width:110px;height:104px;margin:0 5px;border-radius:14px;background:linear-gradient(180deg,#1d1e22 0,#18191c 50%,#121315 50%,#0f1012 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"HelveticaNeue-CondensedBold","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:64px;line-height:1;color:var(--y);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#lp .lp-fc b:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#050506;box-shadow:0 1px 0 rgba(255,255,255,.05)}
+#lp .lp-cal{flex:1}
+#lp .lp-w>div.lp-cal{height:auto}
 #lp .lp-x{margin-top:12px;align-self:center;background:none;border:0;color:#9a9ca3;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
 </style>
 <script>
@@ -1215,7 +1223,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797126812';
+var APPV='1797127099';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4344,7 +4352,7 @@ loadLogos();setInterval(loadLogos,60000);
   var lpBtn=document.createElement('button');lpBtn.id='lpBtn';lpBtn.type='button';lpBtn.setAttribute('aria-label','Menu');
   lpBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.3"/><circle cx="12" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="12" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/></svg>';
   var lp=document.createElement('div');lp.id='lp';lp.hidden=true;
-  lp.innerHTML='<div class="lp-w"><div class="lp-clk"><b id="lpT">--:--</b><small id="lpD"></small></div><div class="lp-cal"><b id="lpM"></b><table id="lpCal"></table></div></div><div class="lp-grid" id="lpGrid"></div><div class="lp-dock" id="lpDock"></div><button class="lp-x" id="lpX" type="button">Voltar ao jogo</button>';
+  lp.innerHTML='<div class="lp-fl"><small id="lpD"></small><div class="lp-fc"><b id="lpH">--</b><b id="lpMi">--</b><b id="lpS">--</b></div></div><div class="lp-w"><div class="lp-cal"><b id="lpM"></b><table id="lpCal"></table></div></div><div class="lp-grid" id="lpGrid"></div><div class="lp-dock" id="lpDock"></div><button class="lp-x" id="lpX" type="button">Voltar ao jogo</button>';
   document.body.appendChild(lpBtn);document.body.appendChild(lp);
   var APPS=[
     {n:'Chegadas',s:'[data-t="arr"]'},
@@ -4403,7 +4411,7 @@ loadLogos();setInterval(loadLogos,60000);
     for(var r=0;r<rest;r++)h+='<td></td>';
     $('lpCal').innerHTML=h+'</tr>';
   }
-  function tick(){var t=fmt(now);$('lpT').innerHTML='<span>'+t.slice(0,2)+'</span><span>'+t.slice(3)+'</span>';$('lpD').textContent=dateLbl(now)}
+  function tick(){var t=fmt(now),ss=String(Math.floor((now%1)*60)).padStart(2,'0'),d=dateOf(dayOf(now));$('lpH').textContent=t.slice(0,2);$('lpMi').textContent=t.slice(3);$('lpS').textContent=ss;$('lpD').textContent=dateLbl(now)+' '+d.getFullYear()}
   function lpOpen(on){lp.hidden=!on;if(on){cal();tick();sync()}}
   lpBtn.addEventListener('click',function(){audioInit();lpOpen(true)});
   $('lpX').addEventListener('click',function(){lpOpen(false)});
