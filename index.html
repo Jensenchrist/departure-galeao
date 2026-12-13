@@ -1294,6 +1294,12 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+#cdp .cd-r.dn{opacity:.38;filter:saturate(.4) brightness(.8)}
+#cdp .cd-now{display:flex;align-items:center;margin:2px 0 14px}
+#cdp .cd-now span{width:46px;flex:none;font-size:13px;font-weight:800;color:var(--y)}
+#cdp .cd-now i{position:relative;flex:1;height:2px;background:var(--y);box-shadow:0 0 8px rgba(253,233,52,.6)}
+#cdp .cd-now i:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--y)}
+
 #deals .rt-g{display:flex;flex-wrap:wrap;margin:0 -6px}
 #deals .rt-c{position:relative;width:calc(50% - 12px);margin:0 6px 12px;aspect-ratio:1/1;box-sizing:border-box;border:4px solid #000;border-radius:26px;background:var(--y);color:#000;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.5);font-family:-apple-system,system-ui,sans-serif}
 #deals .rt-t{display:flex;align-items:flex-start;width:100%}
@@ -1348,7 +1354,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797131624';
+var APPV='1797131869';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4613,14 +4619,18 @@ loadLogos();setInterval(loadLogos,60000);
     $('cdC').textContent=String(L.length).padStart(2,'0');
     $('cdN').textContent=String(dayFl(hoje).length).padStart(2,'0');
     var nowT=tod(now);
+    var nowDone=CDD!==hoje,nowLine=function(){return '<div class="cd-now" id="cdNow"><span>'+fmt(now)+'</span><i></i></div>'};
     var LH=L.length?L.map(function(f){
-      var hh=fmt(f.t),live=CDD===hoje&&f.dp!=null&&f.t<=nowT&&f.dp>=nowT,past=CDD<hoje||(CDD===hoje&&(f.dp!=null?f.dp:f.t)<nowT);
+      var hh=fmt(f.t),dpx=f.dp!=null?(f.dp<f.t?f.dp+1440:f.dp):null,live=CDD===hoje&&dpx!=null&&f.t<=nowT&&dpx>=nowT,past=CDD<hoje||(CDD===hoje&&(dpx!=null?dpx:f.t)<nowT);
       var lg=(typeof logo==='function'&&logo(f.al))||f.al;
       var city=(typeof CITY!=='undefined'&&CITY[f.ap])||f.ap;
       var sl=f.st&&STANDS[f.st-1]?(STANDS[f.st-1].lab||('Posição '+f.st)):null,an=(typeof AIRLINES!=='undefined'&&AIRLINES[f.al])||f.al,sub=[an,f.mdl,sl].filter(Boolean).join(' · ');
-      return '<div class="cd-r"><span class="cd-h">'+hh+'</span><div class="cd-c'+(live?' cdlv':'')+'"><div class="cd-tp"><span class="cd-p'+(past?' dim':'')+'"><span>'+hh+'</span><span>'+(f.dp!=null?fmt(f.dp):'--:--')+'</span></span><span class="cd-lg">'+lg+'</span></div><div class="cd-b"><b>'+f.no+(f.dn?' / '+f.dn:'')+' · '+city+'</b><small>'+sub+'</small></div></div></div>';
-    }).join(''):'<p class="cd-e">Nenhum voo neste dia.<br>Feche acordos para trazer rotas.</p>';
+      var pre='';if(!nowDone&&f.t>=nowT){nowDone=true;pre=nowLine()}
+      var dn=CDD<hoje||(CDD===hoje&&f.t<nowT&&!live);
+      return pre+'<div class="cd-r'+(dn?' dn':'')+'"><span class="cd-h">'+hh+'</span><div class="cd-c'+(live?' cdlv':'')+'"><div class="cd-tp"><span class="cd-p'+(past?' dim':'')+'"><span>'+hh+'</span><span>'+(f.dp!=null?fmt(f.dp):'--:--')+'</span></span><span class="cd-lg">'+lg+'</span></div><div class="cd-b"><b>'+f.no+(f.dn?' / '+f.dn:'')+' · '+city+'</b><small>'+sub+'</small></div></div></div>';
+    }).join('')+(nowDone?'':nowLine()):'<p class="cd-e">Nenhum voo neste dia.<br>Feche acordos para trazer rotas.</p>';
     var el=$('cdL');if(el._h!==LH){var st=scroll?0:el.scrollTop;el.innerHTML=LH;el._h=LH;el.scrollTop=st}
+    if(scroll&&CDD===hoje){var nl=$('cdNow');if(nl)el.scrollTop=Math.max(0,nl.offsetTop-el.offsetTop-150)}
   }
   cdp.addEventListener('click',function(e){
     var w=e.target.closest('[data-cw]');if(w){CDD+=+w.dataset.cw;cdDraw(true);return}
