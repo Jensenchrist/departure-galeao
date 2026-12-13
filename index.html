@@ -1324,7 +1324,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797130523';
+var APPV='1797130624';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3799,10 +3799,7 @@ function drawDeals(){
   }
   const als=[...new Set(L.map(d=>d.al))].map(al=>{const ds=L.filter(d=>d.al===al),av=ds.filter(d=>!own.has(d.k));
     return {al,n:ds.length,on:ds.length-av.length,min:av.length?Math.min(...av.map(d=>d.price)):null}}).sort((a,b)=>(a.min==null?1e12:a.min)-(b.min==null?1e12:b.min));
-  $('dlList').innerHTML=(LAY.id===1?`<div class="dl exp"><div class="dl-h"><span class="tk-fl">🏗</span><b>Expansão do Galeão</b><em class="dl-c long">Obra</em></div><div class="dl-r">2ª pista paralela (10L/28R), pátio e terminal novos</div>${btn('EXP',EXP_PRICE)}</div>`:'')
-    +Object.values(APTS).filter(a=>a.price).map(a=>{const own=OWNED().includes(a.c),here=HOME()===a.c;
-      return `<div class="dl exp apt"><div class="dl-h"><span class="tk-fl">🗼</span><b>Administração de ${a.n} (${a.c})</b><em class="dl-c nac">Aeroporto</em></div><div class="dl-r">${a.city} · ${a.desc}. Mesmo caixa; quando você não está lá, ele opera no piloto automático.</div>${here?'<div class="dl-on">✓ Você está aqui</div>':own?`<div class="dl-on">✓ Seu aeroporto</div><button class="dl-b dl-go" data-goapt="${a.c}">Ir para ${a.c}</button>`:btn('APT:'+a.c,a.price)+`<button class="dl-b dl-more dl-go" data-spec="${a.c}">👁 Assistir ao vivo</button>`}</div>`}).join('')
-    +(HOME()!=='GIG'?`<div class="dl exp apt"><div class="dl-h"><span class="tk-fl">🗼</span><b>Galeão (GIG)</b><em class="dl-c nac">Aeroporto</em></div><div class="dl-on">✓ Seu aeroporto</div><button class="dl-b dl-go" data-goapt="GIG">Ir para GIG</button></div>`:'')
+  $('dlList').innerHTML=''
     +`<div class="dl-grid">${als.map(a=>`<button class="dl-al" data-al="${a.al}">${alCover(a.al)}<div class="dl-alf"><span>${a.on?`<b class="on">${a.on}/${a.n} rotas</b>`:`${a.n} destino${a.n>1?'s':''}`}</span><span>${a.min!=null?'a partir de <b>'+money(a.min)+'</b>':'<b class="on">todas em operação</b>'}</span></div></button>`).join('')}</div>`;
 }
 // desacordo comercial: desfaz o último avião da rota e devolve 70% do que foi pago
@@ -4627,7 +4624,7 @@ loadLogos();setInterval(loadLogos,60000);
     als.forEach(function(a){
       var B=BRAND[a.al]||['#222','#FDE934'],c1=B[0],c2=B[1],nm=AIRLINES[a.al]||a.al;
       var mk=LOGO[a.al]?'<img src="logos/'+a.al+'.png?t='+LOGOV+'" alt="">':'<b style="color:'+c1+'">'+nm+'</b>';
-      h+='<button type="button" class="ac-a" data-acal="'+a.al+'"><span class="ac-ic" style="background:'+c1+'"><span class="ac-pl" style="background:'+tint(c1,.86)+'">'+mk+'</span><i style="background:'+c2+'"></i>'+(a.on?'<span class="ac-own"></span>':'')+'</span><small>'+nm+'</small><em class="'+(a.on?'on':'')+'">'+(a.on?a.on+'/'+a.n+' rotas':a.n+' destino'+(a.n>1?'s':''))+'</em></button>';
+      h+='<button type="button" class="ac-a" data-acal="'+a.al+'"><span class="ac-ic" style="background:'+c1+'"><span class="ac-pl" style="background:'+tint(c1,.86)+'">'+mk+'</span><i style="background:'+c2+'"></i>'+(a.on?'<span class="ac-own"></span>':'')+'</span><small>'+nm+'</small></button>';
     });
     sub.innerHTML=h+'</div>';sub.hidden=false;sub.scrollTop=0;
   }

@@ -213,3 +213,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Fechar tela aberta pelo menu: listener de captura nos botões de fechar abre o menu no mesmo toque (sem a pista piscar).
 - Acordos virou tela de apps (`acOpen`, via `#sub`): 3 companhias por linha, ícone = cor `BRAND` + placa clara com logo (multiply) + faixa de destaque; ponto amarelo e "x/y rotas" nas companhias com acordo (vêm primeiro). Toque abre, por enquanto, a página antiga da companhia (`dealsAl`) — Jeferson vai definir o que acontece.
 - Expansão do Galeão e aeroportos à venda (topo da lista antiga) ainda não estão nessa tela nova.
+- Decisão: sem Expansão do Galeão e sem outros aeroportos (tirados da lista de Acordos; código de LAYS[2]/APTS fica, mas sem acesso). Ícone da companhia só com o nome (sem contagem de destinos).
