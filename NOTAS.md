@@ -191,3 +191,6 @@ LATAM (LA): A320 e A320neo (n3), A321 e A321neo (n4), 787-8 (n14, sprite Boeing 
 
 ## TWA pintada (12/12)
 Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`, `k_con_TW`, `k_l10_TW`; `LIV.TW` com esses 5 sprites. Antes disso os brancos da TWA foram regerados no Higgsfield com nariz/corcova corrigidos (asas e motores em metal polido). Referências de terminal/finger/hangar/bombeiros ficam em `tools/ref/`.
+
+## Hangar: 2ª baia ligada (12/12)
+`LAY[1].hgV` agora tem 2 baias (x 329 e x 461, porta y 26) e `hg:[0,1]`. Baia 2: entra pela faixa x 329, vira no conector y 116 até x 461 e sobe até a porta; sai de ré pela linha x 461, faz a curva de ré para o conector (leste) e volta de frente pelo conector até a faixa. Testado com 2 aviões (entrada/saída) e `teste_sobreposicao.py 7 250` sem sobreposição.
