@@ -1300,6 +1300,10 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+#fbLed{display:none}
+body.lnch #fltPg #fbLed{display:block;width:calc(100% + 24px);height:44px;margin:calc(-6px) -12px 8px;background:#050505;border-bottom:1px solid #1c1c1e}
+body.lnch #fltPg .fp-grab,body.lnch #fltPg #fpCount{display:none!important}
+body.lnch #fltList #fpX{position:static!important;transform:none!important;flex:none!important;width:44px!important;height:36px!important;margin:0!important;border-radius:12px!important;background:#222327!important;color:var(--y)!important;font-size:22px!important;line-height:36px!important;padding:0!important;top:auto!important;right:auto!important}
 .svw{background:linear-gradient(160deg,#17181b,#0d0e10);border:1px solid #26272b;border-radius:28px;padding:18px 16px 18px;box-shadow:0 10px 26px rgba(0,0,0,.5);margin:6px 0 12px}
 .svw-h{display:flex;align-items:center;padding-bottom:14px;border-bottom:1px solid #2a2b30}
 .svw-f{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#ffe95c,#f2c200);box-shadow:0 0 18px rgba(253,233,52,.55);margin-right:14px}
@@ -1471,7 +1475,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797166431';
+var APPV='1797166576';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4635,6 +4639,9 @@ loadLogos();setInterval(loadLogos,60000);
   gtBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17h-2V5H5v16zm7-9.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM16 21v-2h3V8.83l-1.59 1.58L16 9l4-4 4 4-1.41 1.41L21 8.83V21z"/></svg>';
   gtBtn.addEventListener('click',function(){audioInit();chime();FBT='arr';FBX=null;drawFlt();openFlt(true)});
   document.body.appendChild(gtBtn);
+  /* letreiro de hora e data também no quadro de voos */
+  (function(){var sh=document.querySelector('#fltPg .fp-sheet');if(!sh)return;var cv=document.createElement('canvas');cv.id='fbLed';sh.insertBefore(cv,sh.firstChild);
+    setInterval(function(){if(!$('fltPg').classList.contains('open'))return;var ss=Math.floor((now%1)*60);ledOne(cv,fmt(now)+':'+String(ss).padStart(2,'0'),ledDate(now),'',24)},250)})();
   /* a barra de chegadas sob o relógio fica só para acompanhar (sem clique) */
   document.addEventListener('click',function(e){if(e.target.closest('#cbar')){e.stopPropagation();e.preventDefault()}},true);
   var APPS=[
