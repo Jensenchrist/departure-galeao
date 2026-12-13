@@ -1513,7 +1513,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797184904';
+var APPV='1797185142';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1965,7 +1965,7 @@ function ledOne(cv,t,d,sp,nm){if(!cv)return;if(sp==='#')sp='###';
   const AL=ledAlert(),blink=AL&&Math.floor(performance.now()/350)%2===0;
   const wid=ch=>ch===':'?3:5,units=cells.reduce((a,ch)=>a+wid(ch)+1.4,0)-1.4;
   // deitado: a faixa LED só ocupa o que precisa (data logo depois da hora) e sobra espaço para as chegadas
-  if(TG){const want=Math.round(units*h*.44/7+8);if(Math.abs(w-want)>2&&!cv._rf){cv.style.width=want+'px';cv._rf=1;ledOne(cv,t,d,sp,nm);cv._rf=0;return}}
+  if(TG){const want=Math.round(units*h*.3/7+8);if(Math.abs(w-want)>2&&!cv._rf){cv.style.width=want+'px';cv._rf=1;ledOne(cv,t,d,sp,nm);cv._rf=0;return}}
   const p=(w-8)/units,r=p*.34,ch7=7*p,y0=Math.round((h-ch7)/2);
   let x=4;cells.forEach((ch,i)=>{const cw=wid(ch),g=DOT[ch]||null,lit=i<t.length?'#FDE934':i>=N-sp.length?'#bfbfbf':'#F2D530';
     c.fillStyle='#121212';c.fillRect(x-p*.35,y0-p*.35,cw*p+p*.7,ch7+p*.7);
