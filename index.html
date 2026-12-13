@@ -1436,7 +1436,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797166142';
+var APPV='1797166179';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1882,9 +1882,9 @@ function ledOne(cv,t,d,sp,nm){if(!cv)return;if(sp==='#')sp='###';
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(3,window.devicePixelRatio||1);
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#050505';c.fillRect(0,0,w,h);
-  // células: hora · 1 vazia · data · vazias até a borda · velocidade
-  const base=[...t,'',...d],need=base.length+2+sp.length,N=Math.max(need,nm||0,Math.floor((w-8)/16));
-  const cells=base.concat(Array(Math.max(0,N-base.length-sp.length)).fill(''),[...sp]);
+  // células: hora · vazias · data encostada à direita (antes da velocidade) · vazias até a borda · velocidade
+  const base=[...t,'','',...d],need=base.length+sp.length,N=Math.max(need,nm||0,Math.floor((w-8)/16));
+  const cells=[...t].concat(Array(Math.max(2,N-t.length-d.length-sp.length)).fill(''),[...d],[...sp]);
   const AL=ledAlert(),blink=AL&&Math.floor(performance.now()/350)%2===0;
   const wid=ch=>ch===':'?3:5,units=cells.reduce((a,ch)=>a+wid(ch)+1.4,0)-1.4,p=(w-8)/units,r=p*.34,ch7=7*p,y0=Math.round((h-ch7)/2);
   let x=4;cells.forEach((ch,i)=>{const cw=wid(ch),g=DOT[ch]||null,lit=i<t.length?'#FDE934':i>=N-sp.length?'#bfbfbf':'#F2D530';

@@ -224,7 +224,7 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Frota clássica da LATAM (`FLEETC.LA`: 737-200, 707-320B, 767-300ER) = frota histórica da LAN Chile; aparece no hangar junto com a atual.
 - App Pátio no menu (clica no `#edYard` → `openYard`): serviços dos aviões por vaga, tela cheia; fechar volta ao menu.
 - Detalhe do voo (Chegadas/Partidas): some o título grande (`.sgn`, `.top`, `#sdC` com `showDetail`); logo maior (52 px), número do voo 34 px, posição em amarelo, horários maiores.
-- Letreiro LED: 1 casa vazia entre hora e data (antes 2).
+- Letreiro LED: hora à esquerda, data encostada no último quadrinho da direita (vazios no meio, mínimo 2).
 - Botão do Pátio (`#ydBtn`) ao lado do menu na pista (par centralizado); Pátio saiu da grade do menu.
 - Sem piscar a pista ao voltar de qualquer tela: `MutationObserver` em side/deals/mxp/radPop/mixer/slots/wxp/yard/fmap/fltPg abre o menu antes do desenho (teste com requestAnimationFrame: 0 quadros de pista).
 - Quadro de voos (`#fltPg`, `drawFlt`) no modo menu: cartões `.fc` (logo + voo / hora + cidade / status) com botão amarelo do portão à direita (`.fc-g`; sem portão = "--" escuro). Botão: chegada = escolher/trocar vaga (`pick`), partida = serviços (`svc`) ou mover (`move`). Tela cheia, sem título grande/relógio/cabeçalho da tabela.
