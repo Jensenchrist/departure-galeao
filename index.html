@@ -908,7 +908,7 @@ body.cbar.glass #yard,body.cbar.glass #mxp{padding-bottom:calc(var(--panh,0px) +
 .xrow button:disabled{opacity:.4}
 #autoBan{display:none;position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:14;background:var(--y);color:var(--k);font-weight:900;font-size:13px;padding:9px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5);animation:abl 2s ease-in-out infinite}
 @keyframes abl{50%{opacity:.75}}
-body.auto #autoBan{display:block}
+body.auto #autoBan{display:none}
 .edp .autob small{font:900 8px "Inter Tight",sans-serif;color:var(--y);margin-top:1px}.edp .autob .ico{width:26px;height:26px}
 .edp .autob.on{background:var(--y)}.edp .autob.on small{color:var(--k)}.edp .autob.on .ico{background:var(--k)}.edp .autob.on .ico svg{fill:var(--y)}
 #edge{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:12;display:flex;flex-direction:column;align-items:flex-end}
@@ -1499,7 +1499,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797180747';
+var APPV='1797183392';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
