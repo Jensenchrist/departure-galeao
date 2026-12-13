@@ -1300,6 +1300,14 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+/* fundo dos menus: preto com malha de pontinhos e brilho suave */
+:root{--mbg:radial-gradient(circle,rgba(255,255,255,.085) 1px,transparent 1.4px) 0 0/13px 13px,radial-gradient(ellipse 120% 80% at 40% 30%,#1d1e21 0%,#121315 55%,#0a0a0b 100%)}
+#lp,#sub,#cdp{background:var(--mbg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lnch.lnch.lnch #deals,body.lnch.lnch.lnch #mxp,body.lnch.lnch.lnch #wxp,body.lnch.lnch.lnch #yard,body.lnch.lnch.lnch #mixer,body.lnch.lnch.lnch #slots,
+body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.lnch.lnch #wxp .yd-box,body.lnch.lnch.lnch #yard .yd-box,body.lnch.lnch.lnch #mixer .mx-card,body.lnch.lnch.lnch #slots .mx-card{background:var(--mbg)!important;background-attachment:fixed!important}
+body.lnch #fltPg .fp-sheet{background:var(--mbg)!important}
+body.lnch #side.showDetail,body.lnch #side.showDetail .detail{background:var(--mbg)!important}
+
 /* modo de arrumar o menu (segurar e arrastar) */
 #lpGrid>.lp-fl,#lpGrid>.lp-w{width:100%;box-sizing:border-box}
 #lp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1459,7 +1467,7 @@ body.lnch #dlBack{display:none!important}
 #sub .ac-pl{width:74px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #sub .ac-pl img{width:66px;height:46px;object-fit:contain;mix-blend-mode:multiply}
 #sub .ac-pl b{font-size:13px;font-weight:800;text-align:center;line-height:1.05;padding:0 4px}
-#sub .ac-a small{margin-top:7px;font-size:12px;font-weight:600;text-align:center;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sub .ac-a small{margin-top:7px;font-size:12px;font-weight:600;text-align:center;line-height:1.15;max-width:100%}
 #sub .ac-a em{font-style:normal;font-size:11px;font-weight:700;color:#8a8c93;margin-top:2px}
 #sub .ac-a em.on{color:var(--y)}
 #sub .ac-own{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px rgba(0,0,0,.5)}
@@ -1488,7 +1496,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797166935';
+var APPV='1797167127';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
