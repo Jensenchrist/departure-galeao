@@ -206,3 +206,6 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Submenus (`#sub`, `SUBS`, `subOpen(k)`): cada função abre uma tela de apps própria com seções. Primeiro: Ajustes (Velocidade 1×/10×/60×, Som, Mixer, Salvar, Carregar, Reiniciar, Início), chamado pela dock (`sub:'ajustes'`). Itens clicam no botão original (`s`); `x:1` fecha a tela antes (abre diálogo); `tx`/`sv` = ícone próprio. O pop-up antigo `#ovOpt` não abre mais.
 - Agenda: cartão em duas linhas (voo + cidade / companhia · avião · vaga `STANDS[i].lab`); lista e faixa da semana só redesenham se mudar (sem pular rolagem). Aba Agenda tirada da Administração.
 - Voltar: toda tela aberta pelo menu volta ao menu principal quando fecha (`retArm`/`panelOpen` checa side, deals, mxp, radPop, mixer, slots, wxp, yard, mapa, fltPg). Pausa e Piloto mudam sem fechar o menu (`stay:1`).
+- Dock com 5 ícones (Ajustes, Piloto, Pausa, Rádio, Pista = volta à pista; texto "Voltar ao jogo" escondido). Rádio virou submenu (`SUBS.radio`: estações + volume `rg:'#radVol2'`).
+- Telas abertas pelo menu em tela cheia (`body.lnch.lnch.lnch` em #deals, #mxp, #wxp, #yard, #mixer, #slots). Cuidado: `.mixer` também é a classe do `#diffDlg` (escolha de dificuldade); nunca aplicar regra genérica em `.mixer`.
+- Botão do menu some enquanto alguma tela está aberta.
