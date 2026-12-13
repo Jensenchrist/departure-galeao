@@ -1294,6 +1294,29 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+#deals .rt-sh .dl-kit{display:none!important}
+#deals .rt-ac{margin-top:10px;width:100%;background:#2a2b30!important;color:var(--y)!important}
+#hgr{position:fixed;top:0;left:0;right:0;bottom:0;z-index:95;display:flex;flex-direction:column;background:#0b0b0d;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+#hgr[hidden]{display:none}
+#hgr .hg-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:3;width:46px;height:46px;border:0;border-radius:23px;background:rgba(40,41,46,.9);color:#fff;font-size:26px;cursor:pointer}
+#hgr .hg-st{position:relative;flex:1;min-height:0;margin:64px 12px 12px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#d9d9dc 0,#b9babd 38%,#8f9094 39%,#7b7c80 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#hgr .hg-st:before{content:"";position:absolute;left:0;right:0;top:0;height:39%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 22px)}
+#hgr .hg-st:after{content:"";position:absolute;left:46%;top:39%;bottom:0;width:6px;background:linear-gradient(90deg,#d8b23a,#f2cf4b);opacity:.9;transform:skewX(-8deg)}
+#hgr .hg-pl{position:absolute;left:50%;top:52%;z-index:2;width:76%;height:66%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+#hgr .hg-pl img{max-width:100%;max-height:100%;object-fit:contain;transform:rotate(-35deg)}
+#hgr .hg-tt{position:absolute;left:0;bottom:0;z-index:2;padding:14px 20px 16px;background:linear-gradient(180deg,rgba(20,20,22,.0),rgba(20,20,22,.85) 30%);border-top-right-radius:18px;border-top:2px solid var(--y);border-right:2px solid var(--y)}
+#hgr .hg-tt small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--y)}
+#hgr .hg-tt b{display:block;font-size:30px;font-weight:900;line-height:1.05;color:var(--y);text-transform:uppercase}
+#hgr .hg-tt span{display:block;font-size:13px;color:#d6d7db;margin-top:4px}
+#hgr .hg-rw{display:flex;overflow-x:auto;padding:0 10px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#hgr .hg-rw::-webkit-scrollbar{display:none}
+#hgr .hg-t{flex:none;width:96px;height:120px;margin:0 4px;border:2px solid transparent;border-radius:14px;background:#2b2c31;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px 6px;box-sizing:border-box;cursor:pointer;color:#f2f2f2}
+#hgr .hg-t img{width:70px;height:70px;object-fit:contain;transform:rotate(-35deg)}
+#hgr .hg-t b{font-size:11px;font-weight:800;text-align:center;line-height:1.1}
+#hgr .hg-t.on{border-color:var(--y);background:#3a3a2a}
+#hgr .hg-go{margin:0 14px calc(env(safe-area-inset-bottom,0px) + 14px);height:56px;border:0;border-radius:28px;background:var(--y);color:#000;font-size:17px;font-weight:800;cursor:pointer}
+#hgr .hg-go[disabled]{opacity:.4}
+
 #cdp .cd-r.dn{opacity:.38;filter:saturate(.4) brightness(.8)}
 #cdp .cd-now{display:flex;align-items:center;margin:2px 0 14px}
 #cdp .cd-now span{width:46px;flex:none;font-size:13px;font-weight:800;color:var(--y)}
@@ -1354,7 +1377,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797131869';
+var APPV='1797132164';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1601,13 +1624,13 @@ var FLEETC={AF:["Caravelle","707-320B","A300","747-200","Concorde"],BA:["707-320
 var kitC=k=>!!(camp.kit&&camp.kit[String(k).split('#')[0]]==='c');
 // escolhe o modelo real da rota (fixo por rota): mesma classe se houver, senão a mais próxima
 // voos salvos antes da frota real: os que ainda não chegaram passam a usar o modelo certo
-function mdlFix(){for(const f of flights||[]){if(!FLEETR[f.al])continue;if(f.mdl){const L=fleetFor(f.al,f.k,kitC(f.k));if(f.state!=='inbound'||!L||L.includes(f.mdl))continue;delete f.mdl}const m=realMdl(f.al,f.cls,f.k);if(!m)continue;
+function mdlFix(){for(const f of flights||[]){if(!FLEETR[f.al])continue;if(f.mdl){const L=fleetFor(f.al,f.k,kitC(f.k));if(f.state!=='inbound'||!L||L.includes(f.mdl)||(camp.mpick&&camp.mpick[String(f.k).split('#')[0]]===f.mdl))continue;delete f.mdl}const m=realMdl(f.al,f.cls,f.k);if(!m)continue;
   if(f.state==='inbound'){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}else if(MCLS[m]===f.cls){f.mdl=m;f.mk=MSP(m).k}}}
 // aviões exclusivos: só voam nessas rotas (e nelas são o único avião). Electra: ponte aérea Rio–São Paulo da Varig
 var EXCL={"Concorde":{AF:['CDG'],BA:['LHR']},"L-188 Electra":{RG:['GRU','CGH']}};
 function fleetFor(al,key,cl){const ap=String(key||'').split('#')[0].slice(al.length);let L=cl&&FLEETC[al]?FLEETC[al]:FLEETR[al];if(!L)return L;
   for(const m in EXCL){if(!L.includes(m))continue;const ok=(EXCL[m][al]||[]).includes(ap);if(ok)return [m];L=L.filter(x=>x!==m)}return L}
-function realMdl(al,cls,key,cl){const L=fleetFor(al,key,cl);if(!L)return null;let best=99,c=[];
+function realMdl(al,cls,key,cl){{const pk=camp.mpick&&camp.mpick[String(key||'').split('#')[0]];if(pk&&MCLS[pk])return pk}const L=fleetFor(al,key,cl);if(!L)return null;let best=99,c=[];
   for(const m of L){const d=Math.abs(MCLS[m]-cls)*2+(MCLS[m]>cls?1:0);if(d<best){best=d;c=[m]}else if(d===best)c.push(m)}
   let h=0;for(const ch of String(key))h=(h*31+ch.charCodeAt(0))>>>0;return c[h%c.length]}
 var vOf=f=>{if(f.mdl&&MCLS[f.mdl]){const M=MSP(f.mdl),L=M.s;let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;const e=L[h%L.length];return[e[0],e[1],e[2],f.mdl,M.f]}const L=VARS[f.mk==='B'?'b':'p'][f.cls-1];let h=0;for(const ch of String(f.k||f.i))h=(h*31+ch.charCodeAt(0))>>>0;return L[h%L.length]};
@@ -3832,7 +3855,7 @@ function drawDeals(){
       return `<button type="button" class="rt-c${on?' on':''}" data-rt="${d.k}"><span class="rt-t"><i>${PL}</i><span><b>${HOME()} ⇄ ${codeOf(d)}</b><small>para ${cityOf(d)}</small></span></span><span class="rt-l">${cat}</span><span class="rt-k">${codeOf(d)}</span><span class="rt-f">${on?'✓ Em operação':money(d.price)}</span></button>`};
     const sel=RTSEL&&ds.find(d=>d.k===RTSEL);
     $('dlList').innerHTML=`<button class="dl-back" id="dlBack">‹ Companhias</button>${alCover(al,true)}<div class="dl-sum">${mi.length} de ${ds.length} destinos em operação</div><div class="rt-g">${srt.map(tile).join('')}</div>`
-      +(sel?`<div class="rt-sh" data-rtx="1"><div class="rt-shb"><button type="button" class="rt-x" data-rtx="1" aria-label="Fechar">×</button>${card(sel)}</div></div>`:'');
+      +(sel?`<div class="rt-sh" data-rtx="1"><div class="rt-shb"><button type="button" class="rt-x" data-rtx="1" aria-label="Fechar">×</button>${card(sel)}${own.has(sel.k)&&FLEETR[sel.al]?`<button type="button" class="dl-b rt-ac" data-hgr="${sel.k}">✈ Escolher aeronave${camp.mpick&&camp.mpick[sel.k]?' · '+camp.mpick[sel.k]:''}</button>`:''}</div></div>`:'');
     return;
   }
   const als=[...new Set(L.map(d=>d.al))].map(al=>{const ds=L.filter(d=>d.al===al),av=ds.filter(d=>!own.has(d.k));
@@ -4527,6 +4550,50 @@ loadLogos();setInterval(loadLogos,60000);
   }
   setInterval(badges,1000);
 
+
+  /* HANGAR: escolha da aeronave da rota (compra nova ou troca) */
+  var hgr=document.createElement('div');hgr.id='hgr';hgr.hidden=true;document.body.appendChild(hgr);
+  var HG={k:null,m:null,buy:false};
+  function hgModels(d){var a=fleetFor(d.al,d.k,false)||[],b=fleetFor(d.al,d.k,true)||[],o=[];a.concat(b).forEach(function(m){if(MCLS[m]&&o.indexOf(m)<0)o.push(m)});return o}
+  function hgImg(d,m){try{return pimgP({al:d.al,mdl:m,k:d.k,cls:MCLS[m],mk:MSP(m).k,i:0})}catch(e){return ''}}
+  function hgOpen(k,buy){
+    var d=dealList().find(function(x){return x.k===k});if(!d)return;
+    var L=hgModels(d);if(!L.length){if(buy)buyDeal(k);return}
+    HG.k=k;HG.buy=buy;HG.m=(camp.mpick&&camp.mpick[k])||realMdl(d.al,Math.min.apply(null,d.cls),k,kitC(k))||L[0];if(L.indexOf(HG.m)<0)HG.m=L[0];
+    hgDraw();hgr.hidden=false;
+  }
+  function hgDraw(){
+    var d=dealList().find(function(x){return x.k===HG.k});if(!d)return;var L=hgModels(d),m=HG.m,M=MSP(m);
+    var city=CITY[d.ls[0].tag?d.ls[0].to:d.ap]||d.ap,clas=FLEETC[d.al]&&FLEETC[d.al].indexOf(m)>=0&&!(FLEETR[d.al]||[]).includes(m)?'Frota clássica':'Frota atual';
+    var h='<button class="hg-x" id="hgX" type="button" aria-label="Fechar">×</button><div class="hg-st"><div class="hg-pl"><img src="'+hgImg(d,m)+'" alt=""></div><div class="hg-tt"><small>'+(HG.buy?'ESCOLHA A AERONAVE':'TROCAR AERONAVE')+'</small><b>'+m+'</b><span>'+(M.f||'')+' · classe '+MCLS[m]+' · '+clas+'</span><span>'+(AIRLINES[d.al]||d.al)+' · '+HOME()+' ⇄ '+city+'</span></div></div><div class="hg-rw" id="hgRw">';
+    L.forEach(function(x){h+='<button type="button" class="hg-t'+(x===m?' on':'')+'" data-hgm="'+x+'"><img src="'+hgImg(d,x)+'" alt=""><b>'+x+'</b></button>'});
+    var can=!HG.buy||camp.money>=d.price;
+    h+='</div><button type="button" class="hg-go" id="hgGo"'+(can?'':' disabled')+'>'+(HG.buy?(can?'Fechar acordo · '+money(d.price):'Faltam '+money(d.price-camp.money)):'Usar nesta rota')+'</button>';
+    var sl=$('hgRw')?$('hgRw').scrollLeft:0;hgr.innerHTML=h;$('hgRw').scrollLeft=sl;
+  }
+  function hgApply(k,m){
+    camp.mpick=camp.mpick||{};camp.mpick[k]=m;camp.kit=camp.kit||{};
+    var d=dealList().find(function(x){return x.k===k});
+    if(d&&FLEETC[d.al]&&FLEETC[d.al].indexOf(m)>=0&&!(FLEETR[d.al]||[]).includes(m))camp.kit[k]='c';else delete camp.kit[k];
+    (flights||[]).forEach(function(f){if(f.state==='inbound'&&String(f.k).split('#')[0]===k){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}});
+    dirty=true;
+  }
+  hgr.addEventListener('click',function(e){
+    if(e.target.closest('#hgX')){hgr.hidden=true;return}
+    var t=e.target.closest('[data-hgm]');if(t){HG.m=t.dataset.hgm;try{chime()}catch(_){}hgDraw();return}
+    if(e.target.closest('#hgGo')){
+      var d=dealList().find(function(x){return x.k===HG.k});if(!d)return;
+      if(HG.buy){if(camp.money<d.price)return;hgApply(HG.k,HG.m);buyDeal(HG.k)}else{hgApply(HG.k,HG.m);toast(HG.m+' nesta rota');drawDeals()}
+      hgr.hidden=true;
+    }
+  });
+  /* na folha da rota: "Fechar acordo" e "Escolher aeronave" abrem o hangar */
+  document.addEventListener('click',function(e){
+    if($('deals').hidden)return;
+    var a=e.target.closest('[data-hgr]');if(a){e.stopPropagation();audioInit();chime();hgOpen(a.dataset.hgr,false);return}
+    var b=e.target.closest('.rt-sh [data-buy]');
+    if(b&&b.dataset.buy.indexOf('+')<0&&FLEETR[(dealList().find(function(x){return x.k===b.dataset.buy})||{}).al]){e.stopPropagation();audioInit();chime();hgOpen(b.dataset.buy,true)}
+  },true);
   /* cartões de rota: toque abre a folha de detalhes; × ou fundo fecha */
   document.addEventListener('click',function(e){
     if($('deals').hidden)return;
