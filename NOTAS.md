@@ -214,4 +214,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Acordos virou tela de apps (`acOpen`, via `#sub`): 3 companhias por linha, ícone = cor `BRAND` + placa clara com logo (multiply) + faixa de destaque; ponto amarelo e "x/y rotas" nas companhias com acordo (vêm primeiro). Toque abre, por enquanto, a página antiga da companhia (`dealsAl`) — Jeferson vai definir o que acontece.
 - Expansão do Galeão e aeroportos à venda (topo da lista antiga) ainda não estão nessa tela nova.
 - Decisão: sem Expansão do Galeão e sem outros aeroportos (tirados da lista de Acordos; código de LAYS[2]/APTS fica, mas sem acesso). Ícone da companhia só com o nome (sem contagem de destinos).
-- Ícones de Acordos: ordem alfabética, sem bolinha; logo sem fundo branco direto na cor (`acLogo`: canvas tira o branco e pinta de branco os pixels com cor a menos de 120 da cor do fundo; cache `ACL`).
+- Ícones de Acordos: ordem alfabética, sem bolinha, logo na placa clara (tint 0,86) sobre a cor da companhia. Testado logo direto na cor (`acLogo`, fica no código sem uso): Jeferson preferiu com a placa.
