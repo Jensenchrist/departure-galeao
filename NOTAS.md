@@ -234,3 +234,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Quadro de voos: letreiro LED de hora/data no topo (`#fbLed`, desenhado a cada 250 ms com `ledOne` quando `#fltPg` aberto); × de fechar ao lado das abas (antes cortado).
 - Arrumar o menu (como no iPhone): segurar 0,48 s num ícone ou widget → modo `#lp.ed` (tudo treme, botão Pronto); arrastar reordena com encaixe (grade principal `#lpGrid` com relógio, calendário e apps; dock `#lpDock` separada). Ordem salva em `localStorage.departure_menu_order` (só no aparelho). No modo de edição os toques não abrem nada; tocar no fundo ou em Pronto termina.
 - Fundo dos menus (`--mbg`): preto com malha de pontinhos (13 px) e brilho suave; em #lp, #sub, #cdp, telas cheias, quadro de voos e detalhe do voo. Nome da companhia nos ícones de Acordos quebra linha (sem reticências).
+
+## Nova pista em alta resolução (dez/2026)
+- Mapas refeitos dos originais 8799×4724 (Pista/Final Dia/Noite) com `python3 tools/mapa_build2.py Dia.jpg Noite.jpg`: recorta no mesmo quadro antigo (coordenadas 703×1765 intactas), tira as 20 lâmpadas pintadas da noite, base 2 px/unidade e tiles HR 4 px/unidade (`hr/d|n|t`). Cache: `?v=20261213a` (mapas) e `?v=7` (tiles).
+- Portões reajustados: lâmpadas P01–P10/B01–B04, narizes P05/P06/P10, T2 B02–B04 (B03/B04 `br` 1320.4), `DKB` remedido.
+- O recorte corta a grama nova do topo e a frente curva do terminal central (dá para ampliar a tela depois).
