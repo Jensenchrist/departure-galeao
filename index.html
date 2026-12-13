@@ -1294,6 +1294,16 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+.ph-up .phi{width:20px;height:20px;fill:var(--y);vertical-align:-4px;margin-right:6px}
+.ph-c .phi{margin:0}
+#deals .rt-pv{display:flex;align-items:center;background:#1d1e22;border-radius:20px;padding:10px 14px;margin-bottom:10px}
+#deals .rt-pv img{width:84px;height:84px;object-fit:contain;transform:rotate(-35deg);flex:none;margin-right:12px}
+#deals .rt-pv small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--y);text-transform:uppercase}
+#deals .rt-pv b{display:block;font-size:24px;font-weight:900;color:#f2f2f2;line-height:1.1}
+#deals .rt-pv span{display:block;font-size:13px;color:#9a9ca3;margin-top:2px}
+#deals .rt-ac{display:flex!important;align-items:center;justify-content:center;margin:0 0 12px!important}
+#deals .rt-ac svg{width:20px;height:20px;fill:var(--y);margin-right:8px}
+
 #deals .rt-sh .dl-kit{display:none!important}
 #deals .rt-ac{margin-top:10px;width:100%;background:#2a2b30!important;color:var(--y)!important}
 #hgr{position:fixed;top:0;left:0;right:0;bottom:0;z-index:95;display:flex;flex-direction:column;background:#0b0b0d;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
@@ -1377,7 +1387,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797132370';
+var APPV='1797132927';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1735,8 +1745,8 @@ new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeT
 var MYPH={};try{MYPH=JSON.parse(localStorage.getItem('departure_myphotos')||'{}')}catch(e){}
 function phHTML(al,md){const mk=al+'|'+md,my=MYPH[mk],k=mk+'|5';
   if(my)return `<div class="ph" data-ph="${my}" data-mk="${mk}" data-alt="${md} ${AIRLINES[al]||''}"><button class="ph-x" aria-label="Remover sua foto">✕</button><small>Sua foto · só neste aparelho</small></div>`;
-  const v=phGet(al,md);if(!v)return PHOTO[k]&&!PHOTO[k].u?`<div class="ph-add" data-mk="${mk}"><button class="ph-up">📷 Adicionar foto deste avião</button></div>`:'';
-  return `<div class="ph" data-ph="${v.u}" data-k="${k}" data-mk="${mk}" data-alt="${md} ${AIRLINES[al]||''}"><button class="ph-up ph-c" aria-label="Usar foto minha">📷</button>${v.alt&&v.alt.length>1?'<button class="ph-n" aria-label="Outra foto">↻</button>':''}<small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · ${(v.s||'Wikimedia Commons').replace(/</g,'')}</small></div>`}
+  const v=phGet(al,md);if(!v)return PHOTO[k]&&!PHOTO[k].u?`<div class="ph-add" data-mk="${mk}"><button class="ph-up"><svg class="phi" viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Adicionar foto deste avião</button></div>`:'';
+  return `<div class="ph" data-ph="${v.u}" data-k="${k}" data-mk="${mk}" data-alt="${md} ${AIRLINES[al]||''}"><button class="ph-up ph-c" aria-label="Usar foto minha"><svg class="phi" viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>${v.alt&&v.alt.length>1?'<button class="ph-n" aria-label="Outra foto">↻</button>':''}<small>© ${v.a.replace(/</g,'')}${v.l?' · '+v.l:''} · ${(v.s||'Wikimedia Commons').replace(/</g,'')}</small></div>`}
 // foto própria: escolhida no aparelho, reduzida e guardada só aqui (não vai para o site)
 document.addEventListener('click',e=>{const up=e.target.closest('.ph-up'),rx=e.target.closest('.ph-x');if(!up&&!rx)return;e.stopPropagation();e.preventDefault();
   const mk=(up||rx).closest('[data-mk]').dataset.mk;
@@ -3855,7 +3865,8 @@ function drawDeals(){
       return `<button type="button" class="rt-c${on?' on':''}" data-rt="${d.k}"><span class="rt-t"><i>${PL}</i><span><b>${HOME()} ⇄ ${codeOf(d)}</b><small>para ${cityOf(d)}</small></span></span><span class="rt-l">${cat}</span><span class="rt-k">${codeOf(d)}</span><span class="rt-f">${on?'✓ Em operação':money(d.price)}</span></button>`};
     const sel=RTSEL&&ds.find(d=>d.k===RTSEL);
     $('dlList').innerHTML=`<button class="dl-back" id="dlBack">‹ Companhias</button>${alCover(al,true)}<div class="dl-sum">${mi.length} de ${ds.length} destinos em operação</div><div class="rt-g">${srt.map(tile).join('')}</div>`
-      +(sel?`<div class="rt-sh" data-rtx="1"><div class="rt-shb"><button type="button" class="rt-x" data-rtx="1" aria-label="Fechar">×</button>${card(sel)}${own.has(sel.k)&&FLEETR[sel.al]?`<button type="button" class="dl-b rt-ac" data-hgr="${sel.k}">✈ Escolher aeronave${camp.mpick&&camp.mpick[sel.k]?' · '+camp.mpick[sel.k]:''}</button>`:''}</div></div>`:'');
+      +(sel?`<div class="rt-sh" data-rtx="1"><div class="rt-shb"><button type="button" class="rt-x" data-rtx="1" aria-label="Fechar">×</button>${(()=>{if(!own.has(sel.k)||!FLEETR[sel.al])return '';const fl=flights.find(x=>String(x.k).split('#')[0]===sel.k&&x.mdl),m=(camp.mpick&&camp.mpick[sel.k])||(fl&&fl.mdl)||realMdl(sel.al,Math.min(...sel.cls),sel.k,kitC(sel.k));if(!m||!MCLS[m])return '';let u='';try{u=pimgP({al:sel.al,mdl:m,k:sel.k,cls:MCLS[m],mk:MSP(m).k,i:0})}catch(_){}
+  return `<div class="rt-pv"><img src="${u}" alt=""><div><small>Aeronave da rota</small><b>${m}</b><span>${MSP(m).f||''} · classe ${MCLS[m]}</span></div></div><button type="button" class="dl-b rt-ac" data-hgr="${sel.k}"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg> Escolher aeronave</button>`})()}${card(sel)}</div></div>`:'');
     return;
   }
   const als=[...new Set(L.map(d=>d.al))].map(al=>{const ds=L.filter(d=>d.al===al),av=ds.filter(d=>!own.has(d.k));
