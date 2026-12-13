@@ -1181,6 +1181,20 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 #gtBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin-left:-105px;z-index:44;width:62px;height:62px;border:0;padding:0;border-radius:18px;background:linear-gradient(180deg,#2a2b30,#141519);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible}
 #gtBtn svg{width:32px;height:32px;fill:var(--y)}
 body.lnch #cbar,body.lnch #cbar *{cursor:default!important}
+/* celular deitado: faixa LED fina em cima (relógio + próxima chegada + 3 botões), o mapa inteiro embaixo */
+
+/* celular deitado: widgets lado a lado, 6 apps por linha, acordos 6 por linha */
+body.land #lp{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px);padding-top:12px}
+body.land #lpGrid>.lp-fl,body.land #lpGrid>.lp-w{width:50%;padding:0 6px;margin-bottom:12px;display:flex;flex-direction:column;justify-content:center}
+body.land #lp .lp-app{width:16.666%;padding-bottom:12px}
+body.land #lp .lp-dock{margin-top:8px;max-width:520px;align-self:center;width:100%;box-sizing:border-box}
+body.land #sub .ac-a{width:16.666%}
+body.land.cbar #cbar{flex-direction:row;padding-right:calc(env(safe-area-inset-right,0px) + 142px);padding-left:env(safe-area-inset-left,0px)}
+body.land.cbar #cbC{width:52%;height:100%}body.land.cbar #cbR{width:48%;height:100%;border-top:0;border-left:1px solid #1c1c1e}
+body.land.cbar #hud,body.land.cbar #flrB{display:none!important}
+body.land.cbar #gtBtn,body.land.cbar #lpBtn,body.land.cbar #ydBtn{top:-8px;bottom:auto;left:auto;margin:0;transform:scale(.62)}
+body.land.cbar #ydBtn{right:calc(env(safe-area-inset-right,0px) - 4px)}body.land.cbar #lpBtn{right:calc(env(safe-area-inset-right,0px) + 40px)}body.land.cbar #gtBtn{right:calc(env(safe-area-inset-right,0px) + 84px)}
+
 #lp{position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;display:flex;flex-direction:column;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 20px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif}
 #lp[hidden]{display:none}
 #lp .lp-w{display:flex;margin-bottom:20px}
@@ -1499,7 +1513,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797183392';
+var APPV='1797184547';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2161,10 +2175,11 @@ function rescalePaths(kn){for(const f of flights||[]){const P=f.path;if(!P||!P.s
   if(P.end>now)P.end=now+(P.end-now)*r;P.k=kn}}
 var dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 var sn=n=>n==null?'--':((STANDS[n-1]&&STANDS[n-1].lab)||pad(n));
-var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();const K=LAY.land?PBK:0;if(s.ax==='y')return [s.x,s.y-L/2-K];if(LAY.land&&DOORX[s.lab]&&!s.bd&&sg<0)return [DOORX[s.lab]+DOORF*L,s.y];return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*(L/2+K),s.y]};
+var parkPos=(f,s)=>{const sg=sgOf(s),L=spr(f)[f.cls-1][1]*PS(),Wd=spr(f)[f.cls-1][0]*PS();const K=LAY.land?PBK:0;if(s.ax==='y')return LAY.land&&DOORY[s.lab]?[s.x,DOORY[s.lab]-DOORF*L]:[s.x,s.y-L/2-K];if(LAY.land&&DOORX[s.lab]&&!s.bd&&sg<0)return [DOORX[s.lab]+DOORF*L,s.y];return s.bd?[s.x-sg*L*.3,s.y+s.bd*(Wd*.055+(s.bd>0?15:8))]:[s.x-sg*(L/2+K),s.y]};
 /* porta dianteira encosta no finger: x da cabine do finger desenhado no mapa (medido na arte) */
 var TUGDY={P04:2,P06:3,P08:2};   // trator um pouco de lado onde o número pintado encosta na linha
-var DOORX={P01:211.8,P02:139.6,P03:139.5,P04:139.4,P05:161,P06:138,P07:138,P08:138,P09:162.5,P10:140.4},DOORF=.33;
+var DOORY={B02:1499.1,B03:1575.2,B04:1575.2};   // Terminal 2: y da cabine do finger (avião de bico para o terminal)
+var DOORX={B01:140.4,P01:211.8,P02:139.6,P03:139.5,P04:139.4,P05:161,P06:138,P07:138,P08:138,P09:162.5,P10:140.4},DOORF=.33;
 var PBK=10;   // o avião para um pouco antes da barra, para o trator no bico não ficar em cima dela
 
 /* rede de pistas de táxi, seguindo as linhas amarelas do mapa */
@@ -3627,15 +3642,15 @@ var zk=1,ZX=0,ZY=0,bw=1,bh=1,SW=1,SH=1,barH=0,laidOut=false;
 var LAND=false;
 var dispW=()=>(ROTM?bh:bw),dispH=()=>(ROTM?bw:bh);
 function layoutMap(){
-  const r=stage.getBoundingClientRect();SW=r.width;SH=r.height;
-  const coarse=matchMedia('(pointer:coarse)').matches,fitW=LAY.land?coarse&&!LAND:!ROTM&&SW/SH<W/H*1.15&&coarse;
+  const r=stage.getBoundingClientRect();SW=r.width;SH=r.height;CBH=LAND&&LAY.land?46:80;
+  const coarse=matchMedia('(pointer:coarse)').matches,fitW=LAY.land?coarse:!ROTM&&SW/SH<W/H*1.15&&coarse;
   const sq=W/H>.8||LAY.land,RBH=0,PANH0=fitW?Math.round((sq?66:Math.min(110,Math.max(62,SH-CBH-SW/W*H)))*.9):0,PANH=PANH0+RBH;
   const sc=fitW&&LAY.land?(SH-CBH)/W:fitW?(sq||LAY.cover?Math.max(SW/W,(SH-CBH-PANH)/H):Math.min(SW/W,(SH-CBH-PANH)/H)):ROTM?Math.max(SW/H,SH/W):(SW/SH<W/H*1.15?Math.max(SW/W,SH/H):SH/H);
   const cu=(SW/2-ZX)/(dispW()*zk),cv=(SH/2-ZY)/(dispH()*zk);
   barH=fitW?CBH:0;document.body.classList.toggle('cbar',fitW);$('cbar').style.height=barH+'px';document.body.style.setProperty('--barh',barH+'px');document.body.style.setProperty('--panh',PANH0+'px');document.body.style.setProperty('--rbh',RBH+'px');PANHV=fitW&&LAY.land?0:PANH;lastClk='';requestAnimationFrame(edFit);
   bw=W*sc;bh=H*sc;map.style.width=bw+'px';map.style.height=bh+'px';map.style.setProperty('--mk',(bw/W).toFixed(4));
   const bg=$('bgH');bg.style.width=bh+'px';bg.style.height=bw+'px';bg.style.transform=`translateX(${bw}px) rotate(90deg)`;
-  if(!laidOut&&LAY.land&&fitW){zk=FLOOR;ZX=(SW-dispW()*zk)/2;ZY=SH-dispH()*zk;laidOut=true}
+  if(!laidOut&&LAY.land&&fitW){zk=LAND?1:FLOOR;ZX=(SW-dispW()*zk)/2;ZY=LAND?barH:SH-dispH()*zk;laidOut=true}
   else if(!laidOut){ZX=LAY.ax!=null&&!ROTM&&dispW()>SW?clamp(-LAY.ax*bw/W,SW-dispW(),0):(SW-dispW())/2;ZY=ROTM?(SH-dispH())/2:barH;laidOut=true}else{ZX=SW/2-cu*dispW()*zk;ZY=SH/2-cv*dispH()*zk}
   clampZ();applyZ();
 }

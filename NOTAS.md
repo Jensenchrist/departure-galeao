@@ -255,3 +255,6 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Porta dianteira encosta no finger: `DOORX` (x da cabine do finger por portão P01–P10) e `DOORF=.33`, usados em `parkPos`. Trator espera na frente do bico do maior avião da vaga; `TUGDY` desloca um pouco o trator onde o número pintado encosta na linha (P04/P06/P08).
 - P09: linha do avião corrigida para y 975.5 (a linha pintada; antes o avião ficava embaixo do finger).
 - Rádio: reconecta sozinha quando cai (`radRecon` + vigia a cada 4 s); depois de 4 falhas tenta as outras transmissões.
+- Celular deitado (`body.land`): faixa LED fina em cima (`CBH=46`) com relógio, próxima chegada e os 3 botões; mapa inteiro embaixo (zoom 1). Menu: relógio e calendário lado a lado, 6 apps por linha; Acordos 6 por linha. Aviso fixo de piloto automático removido.
+- Terminal 2: porta no finger também no B01 (`DOORX`) e B02–B04 (`DOORY`, y da cabine).
+- Pendente (conversar antes): configuração de assentos na compra do avião, ajustável por rota.
