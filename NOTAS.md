@@ -201,3 +201,5 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Os pop-ups de Ajustes e Rádio (`#ovOpt`, `#radPop`) sobem acima do botão do menu (`body.lnch #ovDr #ovOpt/#radPop`).
 - Bloco novo no fim do script (IIFE `lnch`) e CSS `MENU TIPO APP` no `<style>`.
 - Próximos passos combinados: ajustar cada app/ícone um por um; o calendário vai ganhar um clique depois.
+- Relógio do menu: painel de aeroporto (6 plaquinhas `.lp-d` em 3 pares `.lp-g`, `flap()` vira metade de cima/baixo, `overflow:hidden` para a plaquinha não sair do cartão).
+- Calendário do menu (`cal()`, `#lpCalW`): mês com setas, faixa Dom–Sáb, dias de outros meses apagados, hoje em amarelo, ponto nos dias com voo. Toque num dia → agenda `#cdp` (`cdOpen(d)`, `cdDraw`): faixa da semana, "Voos de hoje" + contagem, cartões chegada→partida (pílula amarela; acesa = em solo agora; cinza = já passou). Dados: `flights` do dia + `LINES` (runs) para dias sem rotação gerada.
