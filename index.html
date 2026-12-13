@@ -1299,6 +1299,40 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+.svw{background:linear-gradient(160deg,#17181b,#0d0e10);border:1px solid #26272b;border-radius:28px;padding:18px 16px 18px;box-shadow:0 10px 26px rgba(0,0,0,.5);margin:6px 0 12px}
+.svw-h{display:flex;align-items:center;padding-bottom:14px;border-bottom:1px solid #2a2b30}
+.svw-f{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#ffe95c,#f2c200);box-shadow:0 0 18px rgba(253,233,52,.55);margin-right:14px}
+.svw-f svg{width:28px;height:28px;fill:#000}
+.svw-f.rd{background:radial-gradient(circle at 50% 40%,#7cf0a5,#2bbf63);box-shadow:0 0 18px rgba(74,222,128,.6)}
+.svw-h small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8c93}
+.svw-h b{display:block;font-size:30px;font-weight:800;color:#f2f2f2;line-height:1.05;font-variant-numeric:tabular-nums}
+.svw-h b i{font-style:normal;font-size:15px;font-weight:700;color:#d6d7db;margin-left:6px;letter-spacing:.02em;text-transform:uppercase}
+.svw-tm{margin-left:auto;text-align:right;font-size:20px;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums}
+.svw-tm small{display:block;font-size:11px;font-weight:700;color:#8a8c93;letter-spacing:.08em;text-transform:uppercase}
+.svw-r{display:flex;justify-content:space-between;padding:16px 0 6px}
+.svw-c{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.svw-o{width:42px;height:42px;border-radius:50%;background:#24262a;display:flex;align-items:center;justify-content:center}
+.svw-n{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.svw-c.run .svw-n{width:34px;height:34px;background:#0f1012}
+.svw-c.run em{font-style:normal;font-size:11px;font-weight:800;color:#4ade80}
+.svw-c.ok .svw-o{background:radial-gradient(circle at 50% 35%,#86ef9f,#3fbf5c);box-shadow:0 0 12px rgba(74,222,128,.45)}
+.svw-c.ok svg{width:22px;height:22px;fill:#08200f}
+.svw-c.q .svw-o,.svw-c.wait .svw-o{background:none;border:2px dashed var(--y);box-sizing:border-box}
+.svw-c.idle .svw-o{background:#24262a;border:2px solid #34363b;box-sizing:border-box}
+.svw-k{margin-top:8px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.svw-k svg{width:22px;height:22px;fill:#9a9ca3}
+.svw-c.ok .svw-k svg{fill:#d6d7db}.svw-c.run .svw-k svg{fill:#4ade80}.svw-c.q .svw-k svg,.svw-c.wait .svw-k svg{fill:var(--y)}
+.svw-st{text-align:center;font-size:13px;color:#9a9ca3;padding:4px 0 16px;border-bottom:1px solid #2a2b30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svw-st b{color:#f2f2f2}
+.svw-b{padding-top:16px}
+.svw-b small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8c93}
+.svw-bn{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 10px}
+.svw-bn b{font-size:30px;font-weight:800;color:#f2f2f2;font-variant-numeric:tabular-nums}
+.svw-bn b i{font-style:normal;font-size:16px;color:#8a8c93;margin-left:2px}
+.svw-bn span{font-size:15px;color:#8a8c93;font-variant-numeric:tabular-nums}
+.svw-bar{height:14px;border-radius:7px;background:#182a1c;overflow:hidden}
+.svw-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#4ade80,#6ff09a);box-shadow:0 0 14px rgba(74,222,128,.7);transition:width .4s}
+
 /* quadro de voos em cartões (menu novo) */
 body.lnch #fltPg .fp-sheet{max-height:none!important;height:100vh;height:100dvh;border-radius:0!important;border-bottom:0!important}
 body.lnch #fltList .fb-hd,body.lnch #fltList .fb-clk,body.lnch #fltList .fb-th{display:none!important}
@@ -1436,7 +1470,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797166179';
+var APPV='1797166323';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3111,6 +3145,19 @@ var SVSTATE=(f,i)=>{const v=f.svs[i];
   if(!depsOk(f,i))return["idle","Depois de "+(SDEP[i]||[]).map(j=>SVSHORT[j]).join(' e ')];
   return["idle","Toque para iniciar · "+Math.round(v.d)+" min"];
 };
+/* serviços no estilo widget: círculos (pronto = verde com check, em andamento = anel, fila = tracejado) com os ícones embaixo */
+function svWidget(f){
+  let ok=0,sum=0,cur=null;
+  const cs=SERV.map(([n,,,k],i)=>{const [st,t]=SVSTATE(f,i),p=st==='ok'?1:svP(f,i);sum+=p;if(st==='ok')ok++;if(!cur&&st==='run')cur=[n,t];
+    const ring=st==='run'?`style="background:conic-gradient(#4ade80 ${Math.round(p*360)}deg,#24262a 0)"`:'';
+    const inner=st==='ok'?'<svg viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21.1 7.4 19.7 6z"/></svg>':st==='run'?`<em>${Math.round(p*100)}</em>`:'';
+    return `<button type="button" class="svw-c ${st}" data-sv="${i}" ${st==='ok'?'disabled':''} aria-label="${n}: ${t}"><span class="svw-o" ${ring}><span class="svw-n">${inner}</span></span><span class="svw-k">${ic(k)}</span></button>`}).join('');
+  if(!cur){for(let i=0;i<SERV.length;i++){const [st,t]=SVSTATE(f,i);if(st!=='ok'){cur=[SERV[i][0],t];break}}}
+  const pc=Math.round(sum/SERV.length*100),ready=isReady(f);
+  return `<div class="svw"><div class="svw-h"><span class="svw-f${ready?' rd':''}">${ic('tool')}</span><div><small>Serviços em solo</small><b>${ok}<i>/ ${SERV.length} prontos</i></b></div><span class="svw-tm"><small>Parte</small>${fmt(f.depSched)}</span></div>
+    <div class="svw-r">${cs}</div><div class="svw-st">${cur?`<b>${cur[0]}</b> · ${cur[1]}`:'Tudo pronto · pode partir'}</div>
+    <div class="svw-b"><small>${ready?'Pronto para partir':'Andamento'}</small><div class="svw-bn"><b>${pc}<i>%</i></b><span>${ok} de ${SERV.length}</span></div><div class="svw-bar"><i style="width:${pc}%"></i></div></div></div>`;
+}
 function drawSvcView(f){
   const ready=isReady(f),busy=crewBusy(),cap=crewCap(),est=depEst(f),late=Math.round(est-f.depSched);
   const fu=fuelNow(f),need=needF(f);
@@ -3120,7 +3167,7 @@ function drawSvcView(f){
   <div class="svh"><span>${logo(f.al,'hd-lg')}${flag(f.al)} <b>${f.depNo}</b> → ${CITY[f.ap]}</span><span>Pos <b>${sn(f.stand)}</b></span></div>
   <div class="svh2"><span>Partida <b>${fmt(f.depSched)}</b></span><span>${late>15?`Estimada <b style="color:var(--r)">${fmt(est)} (+${late})</b>`:`Estimada <b style="color:var(--gr)">${fmt(est)}</b>`}</span></div>
   ${f.blk?`<div class="blkmsg">Posição provisória: nenhum serviço até o avião ir para uma vaga classe ${f.cls}+. Toque no avião no mapa para mover.</div>`:""}
-  <div class="svgrid">${tiles}</div>
+  ${document.body.classList.contains('lnch')?svWidget(f):`<div class="svgrid">${tiles}</div>`}
   <button class="link ghost" id="svAll">Iniciar todos na ordem</button>
   ${RECOV()&&isLateF(f)?`<div class="rcv"><small>Voo atrasado${f.extLate>15?` · chegou +${Math.round(f.extLate)} min`:''} · recupere e ganhe bônus</small>
     <button data-rc="prio" class="${f.prio?'on':''}">⚡ ${f.prio?'Prioritário · equipes 15% mais rápidas':'Tornar prioritário'}</button>
@@ -3475,7 +3522,7 @@ detail.addEventListener('click',e=>{
   if(e.target.closest('#pick')){assignFor=sel.i;if(mobile())side.classList.remove('open');setTabs();if(!LAY.pick)toast(`Toque na posição para ${sel.arrNo} (classe ${sel.cls})`);dirty=true}
   if(e.target.closest('#go')){depart(sel)}
   if(e.target.closest('#openSvc')){detailMode="svc";dirty=true}
-  const sv=e.target.closest('.svt');if(sv&&sel&&sel.svs){const v=sel.svs[+sv.dataset.sv];if(v.s==null){v.q=!v.q;svcStep()}dirty=true}
+  const sv=e.target.closest('.svt,.svw-c');if(sv&&sel&&sel.svs&&!sv.disabled){const v=sel.svs[+sv.dataset.sv];if(v.s==null){v.q=!v.q;svcStep()}dirty=true}
   {const xb=e.target.closest('[data-x]');if(xb&&sel&&sel.svs){toggleX(sel,+xb.dataset.x);return}}
   {const rb=e.target.closest('[data-rc]');if(rb&&sel){const k=rb.dataset.rc;if(k==='prio')togglePrio(sel);else quickSvc(sel,k);return}}
   if(e.target.closest('#svAll')&&sel&&sel.svs){sel.svs.forEach(v=>{if(v.s==null)v.q=true});svcStep();dirty=true}
