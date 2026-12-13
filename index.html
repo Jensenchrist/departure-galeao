@@ -1498,7 +1498,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797173796';
+var APPV='1797176261';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1760,7 +1760,7 @@ var spr=f=>{const t=(f.mk==='B'?SPRB:SPR).slice(),v=vOf(f);t[f.cls-1]=[v[1],v[2]
   if(LAY.cmp){const c=f.cls-1,L=t[c][1]*PS(),k=(72.6+(L-64)*.4)/L;t[c]=[t[c][0]*k,t[c][1]*k]}return t};
 // pinturas próprias por companhia: arquivo k_xxx_AL.png (mesmo tamanho do kit branco); sem pintura usa o avião branco
 var LIV={LA:['n3','n3|A320','n3|A320neo','n4','n4|A321','n4|A321neo','n14','n14|787-8','n5','n5|787-9','n11','n11|787-9'],AV:['n3','n3|A319','n3|A320','n3|A320neo','n8','n8|A330-200','n14','n14|787-8'],O6:['n3','n3|A319','n3|A320','n3|A320neo','n8','n8|A330-200','n14','n14|787-8'],AR:['n13','n12','n12|737 MAX 8','n8','k_e19'],SC:['k_a30','k_722','k_732','k_crv','k_cv340'],H2:['n3','n4'],SK:['k_d10','k_dc8'],G3:['n13','n12','n12|737 MAX 8'],AZ:['k_733','k_742','n14','n15','k_d10','k_dc8','k_md11','k_md80'],LH:['k_742','k_d10','k_703','k_a31','k_343','k_722','n0','n8','n6'],TW:['k_703','k_722','k_742','k_con','k_l10']};
-var pimgP=f=>{let n=vOf(f)[0];if(f.al&&LIV[f.al]){const L=LIV[f.al];if(f.mdl&&L.includes(n+'|'+f.mdl))n+='_'+f.al+'_'+f.mdl.replace(/\W/g,'');else if(L.includes(n))n+='_'+f.al}return n+'.png?v='+(n.startsWith('k_')?'k3':'4')};
+var pimgP=f=>{let n=vOf(f)[0];if(f.al&&LIV[f.al]){const L=LIV[f.al];if(f.mdl&&L.includes(n+'|'+f.mdl))n+='_'+f.al+'_'+f.mdl.replace(/\W/g,'');else if(L.includes(n))n+='_'+f.al}return n+'.png?v='+(n.startsWith('k_')?'k4':'5')};
 // ===== Logo no dorso do fuselagem (sprite branco + cor do dorso + logo) =====
 // Tudo por canvas na hora: nenhuma imagem nova por companhia. Posição e tamanho vêm da silhueta do sprite.
 // Regra de contraste: se o logo tem a cor do fundo onde cai, ele vira uma versão de uma cor só (branca sobre escuro, escura sobre claro).
@@ -4177,7 +4177,10 @@ function fuelT(s,f){const Wd=spr(f)[f.cls-1][0]*PS(),lat=Math.max(Wd*.27,15),dx=
 /* casa do caminhão de combustível: dentro do caixote listrado do mapa (nunca em cima de finger, lâmpada ou letreiro).
    B01: abastece pelo lado sem finger. O ponto de serviço continua vindo de s.fuel. */
 var FHOME={P02:[180,167],P03:[140,294.8],P04:[144,395],P05:[119.8,503.8,28],P06:[182,613],P07:[121,710.5,28],P08:[132.5,831.2],P09:[133,925.5],P10:[133,1031.2],B01:[123,1162]};
-function fuelHomes(){for(const s of STANDS){const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
+/* caixa do pushback: asfalto livre em pé na frente do bico (antes encostava em finger/listras/linha) */
+var TUGH={"P01":[208.3,152.3],"P05":[137.2,565.7],"P07":[133.3,782.7],"P08":[133.3,877.7],"P09":[131.7,984.3],"R01":[486.3,874.0],"R02":[486.3,767.0],"R03":[486.3,641.0],"R04":[486.3,545.0],"R05":[486.3,434.3],"B02":[244.5,1531.5],"B03":[354.3,1603.3],"B04":[471.8,1608.4]};
+var FHD=0;
+function fuelHomes(){FHD=1;for(const s of STANDS){const tg=TUGH[s.lab];if(tg)s.tug=tg;const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
 function vehRunL(key,spr,v,T,hf,t0,t1){const k=pathK(speed)||1,H=[v.x,v.y],u1=hv(hf,1,0),ld=v.lead||9,a=[H[0]+u1[0]*ld,H[1]+u1[1]*ld],b=[T[0]-u1[0]*9,T[1]-u1[1]*9];
   const IN=legPts([{pts:[H,a,b,T],fillet:9}]),tin=Math.max(.25,IN.tot/120)*k;if(now<t0)return false;let q;
   if(now<t0+tin)q=IN.at(EASE.io((now-t0)/tin)*IN.tot);else if(now<=t1)q={x:T[0],y:T[1],h:hf};else{const u=(now-t1)/tin;if(u>=1)return 'done';q=IN.at((1-EASE.io(u))*IN.tot)}
@@ -4295,7 +4298,7 @@ function carsStep(){const t=performance.now(),dt=Math.min(.1,(t-carLast)/1000);c
 // ---------- trator de pushback: cada posição tem o seu, sempre visível ----------
 // fica na caixa de equipamentos; quando o avião estaciona vai até o bico e engata; empurra como carreta
 // (o trator vira para o lado contrário da curva); desengata, se afasta e volta para a caixa
-var tugBox=s=>{if(s.tug)return s.tug;const sg=sgOf(s);return s.remote?[s.x-14,s.y-20]:s.n===10?[s.x+24,s.y-20]:[s.x+(s.n>=7?23:24),s.y+20]};
+var tugBox=s=>{if(!FHD&&LAY.land)fuelHomes();if(s.tug)return s.tug;const sg=sgOf(s);return s.remote?[s.x-14,s.y-20]:s.n===10?[s.x+24,s.y-20]:[s.x+(s.n>=7?23:24),s.y+20]};
 function tugPath(pts){const P=fillet(pts.filter((q,i,a)=>!i||dist(q,a[i-1])>.8),12),Ls=[];let tot=0;for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);Ls.push(d);tot+=d}
   return {P,Ls,tot,at(dd){let i=0;while(i<Ls.length-1&&dd>Ls[i]){dd-=Ls[i];i++}const u=Ls[i]?Math.min(1,dd/Ls[i]):1,a=P[i],b=P[i+1];return {x:lerp(a[0],b[0],u),y:lerp(a[1],b[1],u),h:angTo(a,b)}}}}
 function tugStep(s){const B=tugBox(s),bs=Math.sign(B[1]-s.y)||-1,hPark=bs<0?180:0,sg=sgOf(s),tl=VEH.pushback[1],k=pathK(speed)||1;
