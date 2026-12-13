@@ -209,3 +209,5 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Dock com 5 ícones (Ajustes, Piloto, Pausa, Rádio, Pista = volta à pista; texto "Voltar ao jogo" escondido). Rádio virou submenu (`SUBS.radio`: estações + volume `rg:'#radVol2'`).
 - Telas abertas pelo menu em tela cheia (`body.lnch.lnch.lnch` em #deals, #mxp, #wxp, #yard, #mixer, #slots). Cuidado: `.mixer` também é a classe do `#diffDlg` (escolha de dificuldade); nunca aplicar regra genérica em `.mixer`.
 - Botão do menu some enquanto alguma tela está aberta.
+- Bolinha vermelha de manutenção (`.lpbg`, `badges()`): conta companhias com `mxMin(k)<30`, aparece no app Manutenção e no botão do menu na pista.
+- Fechar tela aberta pelo menu: listener de captura nos botões de fechar abre o menu no mesmo toque (sem a pista piscar).

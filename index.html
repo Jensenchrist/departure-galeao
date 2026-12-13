@@ -1288,6 +1288,11 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+.lpbg{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:#e53935;color:#fff;font:700 14px/24px -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #0d0d0f;pointer-events:none;z-index:2}
+.lpbg[hidden]{display:none}
+#lp .lp-ic{position:relative}
+#lpBtn{overflow:visible}
+
 #sub .sb-rg{display:flex;align-items:center;padding:4px 10px 20px;color:#bbb;font-size:13px;font-weight:700}
 #sub .sb-rg input{flex:1;margin-left:12px;accent-color:var(--y)}
 #lp .lp-x{margin-top:12px;align-self:center;background:none;border:0;color:#9a9ca3;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
@@ -1307,7 +1312,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797128970';
+var APPV='1797130294';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4464,6 +4469,21 @@ loadLogos();setInterval(loadLogos,60000);
     var h=function(id){var e=$(id);return e&&!e.hidden};
     return side.classList.contains('open')||h('deals')||h('mxp')||h('radPop')||h('mixer')||h('slots')||h('wxp')||h('yard')||(typeof mapOpen!=='undefined'&&mapOpen)||($('fltPg')&&$('fltPg').classList.contains('open'));
   }
+
+  /* contador de manutenção (bolinha vermelha) no app Manutenção e no botão do menu */
+  function mxCount(){try{return (camp.deals||[]).filter(function(k){return mxMin(k)<30}).length}catch(e){return 0}}
+  function badge(host){var b=host.querySelector('.lpbg');if(!b){b=document.createElement('i');b.className='lpbg';b.hidden=true;host.appendChild(b)}return b}
+  function badges(){
+    var n=mxCount(),t=n>99?'99+':String(n);
+    var m=null;APPS.forEach(function(a){if(a.n==='Manutenção')m=a.el.querySelector('.lp-ic')});
+    [m,lpBtn].forEach(function(h){if(!h)return;var b=badge(h);b.hidden=!n;if(b.textContent!==t)b.textContent=t});
+  }
+  setInterval(badges,1000);
+  /* fechar uma tela aberta pelo menu: abre o menu no mesmo toque (sem piscar a pista) */
+  document.addEventListener('click',function(e){
+    if(!RET)return;
+    if(e.target.closest('#dlX,#mxX,#closeSide,#wxX,#ydX,#mixClose,#slClose,#fmClose,#fpBack')){RET=0;lpOpen(true)}
+  },true);
   setInterval(function(){var hd=panelOpen()||!lp.hidden||!sub.hidden||!cdp.hidden;if(lpBtn._hd!==hd){lpBtn._hd=hd;lpBtn.style.display=hd?'none':''}},200);
   setInterval(function(){if(!RET||Date.now()-RET<500)return;if(!panelOpen()){RET=0;if(lp.hidden&&sub.hidden&&cdp.hidden)lpOpen(true)}},250);
   function tile(a,dock){
