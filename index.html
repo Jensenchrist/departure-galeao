@@ -1300,6 +1300,7 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+body.lnch .gb{display:none!important}
 /* fundo dos menus: preto com malha de pontinhos e brilho suave */
 :root{--mbg:radial-gradient(circle,rgba(255,255,255,.085) 1px,transparent 1.4px) 0 0/13px 13px,radial-gradient(ellipse 120% 80% at 40% 30%,#1d1e21 0%,#121315 55%,#0a0a0b 100%)}
 #lp,#sub,#cdp{background:var(--mbg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1498,7 +1499,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797179208';
+var APPV='1797179327';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
