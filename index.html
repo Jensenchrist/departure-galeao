@@ -996,7 +996,8 @@ body.neo .tk-pill,body.neo .dl-c{border-radius:10px}
 /* relógio de fora a fora embaixo do mapa */
 #cbar{display:none;position:absolute;left:0;right:0;top:0;z-index:11;flex-direction:column;align-items:center;justify-content:center;background:#050505;border-bottom:1px solid #1a1a1a;cursor:pointer;box-sizing:border-box}
 #cbC{display:block;width:100%;height:50%;flex:none}#cbR{width:100%;height:50%;flex:none;border-top:1px solid #1c1c1e;background:#08080a;display:flex;align-items:center;overflow:hidden}
-#cbR b{font:700 13.5px/1 system-ui,-apple-system,sans-serif!important;color:#f2f2f2!important;display:inline!important;letter-spacing:-.02em!important;text-shadow:none!important}#cbR .fb-r{width:100%;font-family:system-ui,-apple-system,sans-serif;cursor:pointer;padding:0 10px;grid-template-columns:38px minmax(0,1fr) 68px 42px 82px}#cbR .fb-e{padding:0 12px;font:700 13px system-ui,sans-serif;color:#777;text-align:left}
+#cbR b{font:700 13.5px/1 system-ui,-apple-system,sans-serif!important;color:#f2f2f2!important;display:inline!important;letter-spacing:-.02em!important;text-shadow:none!important}#cbR .fb-r{width:100%;font-family:system-ui,-apple-system,sans-serif;cursor:pointer;padding:0 10px;box-sizing:border-box;grid-template-columns:38px minmax(0,1fr) auto auto max-content;column-gap:8px}
+#cbR .fb-s,#cbR .fb-p{white-space:nowrap}#cbR .fb-c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cbR .fb-e{padding:0 12px;font:700 13px system-ui,sans-serif;color:#777;text-align:left}
 #cbR .al{width:10px;height:10px;border-radius:50%;background:#3a1414;justify-self:end;margin-left:4px}#cbR .al.on{background:#ff2a1f;box-shadow:0 0 8px #ff2a1f}#cbR .fb-s{display:flex;align-items:center;justify-content:flex-start;gap:4px}
 body.cbar #cbar{display:flex}body.cbar #hud{top:calc(var(--barh,0px) + 8px)}body.cbar #autoBan{top:calc(var(--barh,0px) + 76px)}body.cbar #hud .mclock{display:none}
 #cbar b{font-family:Doto,monospace;font-weight:900;color:var(--y);font-size:min(17vw,9vh,74px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(253,233,52,.35)}
@@ -1273,8 +1274,8 @@ body.lnch #cbar,body.lnch #cbar *{cursor:default!important}
 #cdp .cd-lg{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;font-size:12px}
 #cdp .cd-lg img{width:34px;height:34px;object-fit:contain}
 #cdp .cd-b{margin-top:10px;min-width:0}
-#cdp .cd-b b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cdp .cd-b small{display:block;margin-top:3px;font-size:12px;color:#8a8c93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cdp .cd-b b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+#cdp .cd-b small{display:block;margin-top:3px;font-size:12px;color:#8a8c93;line-height:1.25}
 #cdp .cd-e{color:#8a8c93;text-align:center;padding:40px 0}
 
 #sub{position:fixed;top:0;left:0;right:0;bottom:0;z-index:71;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;overflow-y:auto}
@@ -1322,7 +1323,7 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 .svw-k{margin-top:8px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .svw-k svg{width:22px;height:22px;fill:#9a9ca3}
 .svw-c.ok .svw-k svg{fill:#d6d7db}.svw-c.run .svw-k svg{fill:#4ade80}.svw-c.q .svw-k svg,.svw-c.wait .svw-k svg{fill:var(--y)}
-.svw-st{text-align:center;font-size:13px;color:#9a9ca3;padding:4px 0 16px;border-bottom:1px solid #2a2b30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svw-st{text-align:center;font-size:13px;color:#9a9ca3;padding:4px 0 16px;border-bottom:1px solid #2a2b30;line-height:1.3}
 .svw-st b{color:#f2f2f2}
 .svw-b{padding-top:16px}
 .svw-b small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8c93}
@@ -1352,7 +1353,7 @@ body.lnch #fltList .fb-l{padding:0 0 30px}
 .fc-h b{font-size:22px;font-weight:800;color:#f2f2f2;letter-spacing:.01em}
 .fc-d{display:flex;align-items:baseline;margin-top:8px;min-width:0}
 .fc-t{font-size:19px;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums;margin-right:10px;flex:none}
-.fc-c{font-size:17px;font-weight:600;color:#d6d7db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-c{font-size:17px;font-weight:600;color:#d6d7db;line-height:1.2}
 .fc-s{margin-top:5px;font-size:13px;font-weight:700;color:#8a8c93}
 .fc-s.g{color:#3ddc84}.fc-s.y{color:var(--y)}.fc-s.r{color:#ff5a4f}.fc-s.o{color:#ff9f1a}
 .fc-g{flex:none;width:92px;margin:8px;border:0;border-radius:18px;background:var(--y);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15),0 4px 10px rgba(0,0,0,.4);cursor:pointer;font-family:inherit}
@@ -1422,7 +1423,7 @@ body.lnch #detail .pass .hd .code{font-size:30px}
 #deals .rt-t i{flex:none;width:24px;height:24px;margin:2px 8px 0 0}
 #deals .rt-t i svg{width:24px;height:24px;fill:#000}
 #deals .rt-t b{display:block;font-size:15px;font-weight:600;line-height:1.1}
-#deals .rt-t small{display:block;font-size:14px;color:rgba(0,0,0,.45);line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+#deals .rt-t small{display:block;font-size:14px;color:rgba(0,0,0,.45);line-height:1.15;margin-top:1px}
 #deals .rt-l{margin-top:auto;font-size:13px;color:rgba(0,0,0,.45);font-weight:500}
 #deals .rt-k{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em}
 #deals .rt-f{font-size:13px;font-weight:600;margin-top:4px}
@@ -1470,7 +1471,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797166323';
+var APPV='1797166431';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
