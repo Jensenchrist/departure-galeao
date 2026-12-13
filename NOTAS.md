@@ -215,3 +215,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Expansão do Galeão e aeroportos à venda (topo da lista antiga) ainda não estão nessa tela nova.
 - Decisão: sem Expansão do Galeão e sem outros aeroportos (tirados da lista de Acordos; código de LAYS[2]/APTS fica, mas sem acesso). Ícone da companhia só com o nome (sem contagem de destinos).
 - Ícones de Acordos: ordem alfabética, sem bolinha, logo na placa clara (tint 0,86) sobre a cor da companhia. Testado logo direto na cor (`acLogo`, fica no código sem uso): Jeferson preferiu com a placa.
+- Relógio: virada sem 3D (scaleY + sombra, 0,12 s cada metade), sem perspectiva (antes a plaquinha "crescia"). Número centralizado na linha medindo a fonte no aparelho (`fCenter`, variável `--fdy`; no Chrome dá 0, no iPhone corrige a DIN Condensed alta).
