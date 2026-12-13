@@ -1261,9 +1261,9 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 #cdp .cd-tp{display:flex;align-items:center}
 #cdp .cd-lg{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;font-size:12px}
 #cdp .cd-lg img{width:34px;height:34px;object-fit:contain}
-#cdp .cd-b{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
-#cdp .cd-b b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cdp .cd-b small{font-size:12px;color:#8a8c93;white-space:nowrap;margin-left:8px}
+#cdp .cd-b{margin-top:10px;min-width:0}
+#cdp .cd-b b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cdp .cd-b small{display:block;margin-top:3px;font-size:12px;color:#8a8c93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cdp .cd-e{color:#8a8c93;text-align:center;padding:40px 0}
 
 #sub{position:fixed;top:0;left:0;right:0;bottom:0;z-index:71;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(6,6,8,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;overflow-y:auto}
@@ -1296,7 +1296,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797128003';
+var APPV='1797128285';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1322,7 +1322,7 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
     </div>
     <div id="storm"></div><video id="rainVid" src="chuva.mp4" muted loop playsinline webkit-playsinline preload="auto"></video>
     <div class="pop" id="pop" hidden><span class="pop-t"></span><div><button data-pm="svc" aria-label="Serviços"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><small>Serviços</small></button><button data-pm="data" aria-label="Dados do voo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><small>Voo</small></button></div></div>
-    <div id="deals" hidden><div class="yd-box"><div class="yd-h"><button id="dlBk" aria-label="Voltar">‹</button><b id="dlTtl">Acordos</b><span id="dlMoney"></span><button id="dlX" aria-label="Fechar">×</button></div><div class="dl-tabs"><button data-dt="deals" class="on">Acordos</button><button data-dt="ag">Agenda</button><button data-dt="fin">Finanças</button><button data-dt="gest">Equipes</button><button data-dt="loan">Crédito</button></div><small class="dl-sub" id="dlSub">Traga novas rotas para o Galeão. Do mais barato ao mais caro.</small><div id="dlList"></div></div></div><div id="mxp" hidden><div class="yd-box"><div class="yd-h"><button id="mxBk" aria-label="Voltar">‹</button><b>Manutenção</b><span id="mxMoney"></span><button id="mxX" aria-label="Fechar">×</button></div><small class="dl-sub" id="mxSub">Escolha a companhia para ver as aeronaves.</small><div id="mxList"></div></div></div><div id="wxp" hidden><div class="yd-box"><div class="yd-h"><b>Tempo · Galeão</b><span id="wxD"></span><button id="wxX" aria-label="Fechar">×</button></div><div id="wxB"></div></div></div><div id="yard" hidden><div class="yd-box"><div class="yd-h"><b>Pátio</b><span id="ydSum"></span><button id="ydX" aria-label="Fechar">×</button></div><div class="yd-crew" id="ydCrew"></div><div class="yd-g" id="ydG"></div><small class="yd-lg"><i class="ok"></i>pronto <i class="run"></i>em serviço <i class="idle"></i>parado <i class="bad"></i>provisória <i class="in"></i>chegando</small></div></div><div id="autoBan">PILOTO AUTOMÁTICO · toque para desligar</div><div id="hud"><div class="mclock" id="mclock"><b id="mcT">11:52<i>:00</i></b><small id="mcS">10×</small></div><div id="windBox"></div></div><button id="mxTab" aria-label="Manutenção"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><i id="mxDot"></i></button><div id="specBar"><span id="specT">ESPECTADOR</span><button id="specX">Voltar ao meu aeroporto</button></div><div id="aqp"><div class="aq-in"><div class="aq-hd">PRÓXIMOS</div><div id="aqL"></div></div><button class="aq-tab" id="aqTab" aria-label="Próximos voos"><svg class="aqi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="5" y="7.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="7.5" width="7.5" height="2.2" rx=".6"/><rect x="5" y="11" width="5" height="2.2" rx=".6"/><rect x="11.5" y="11" width="7.5" height="2.2" rx=".6"/><rect x="5" y="14.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="14.5" width="4.5" height="2.2" rx=".6"/></g></svg></button></div><div id="cbar"><canvas id="cbC" aria-label="Relógio"></canvas><div id="cbR" aria-label="Próximas chegadas"></div></div><div id="ovh"><div class="ov-tray">
+    <div id="deals" hidden><div class="yd-box"><div class="yd-h"><button id="dlBk" aria-label="Voltar">‹</button><b id="dlTtl">Acordos</b><span id="dlMoney"></span><button id="dlX" aria-label="Fechar">×</button></div><div class="dl-tabs"><button data-dt="deals" class="on">Acordos</button><button data-dt="fin">Finanças</button><button data-dt="gest">Equipes</button><button data-dt="loan">Crédito</button></div><small class="dl-sub" id="dlSub">Traga novas rotas para o Galeão. Do mais barato ao mais caro.</small><div id="dlList"></div></div></div><div id="mxp" hidden><div class="yd-box"><div class="yd-h"><button id="mxBk" aria-label="Voltar">‹</button><b>Manutenção</b><span id="mxMoney"></span><button id="mxX" aria-label="Fechar">×</button></div><small class="dl-sub" id="mxSub">Escolha a companhia para ver as aeronaves.</small><div id="mxList"></div></div></div><div id="wxp" hidden><div class="yd-box"><div class="yd-h"><b>Tempo · Galeão</b><span id="wxD"></span><button id="wxX" aria-label="Fechar">×</button></div><div id="wxB"></div></div></div><div id="yard" hidden><div class="yd-box"><div class="yd-h"><b>Pátio</b><span id="ydSum"></span><button id="ydX" aria-label="Fechar">×</button></div><div class="yd-crew" id="ydCrew"></div><div class="yd-g" id="ydG"></div><small class="yd-lg"><i class="ok"></i>pronto <i class="run"></i>em serviço <i class="idle"></i>parado <i class="bad"></i>provisória <i class="in"></i>chegando</small></div></div><div id="autoBan">PILOTO AUTOMÁTICO · toque para desligar</div><div id="hud"><div class="mclock" id="mclock"><b id="mcT">11:52<i>:00</i></b><small id="mcS">10×</small></div><div id="windBox"></div></div><button id="mxTab" aria-label="Manutenção"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span><i id="mxDot"></i></button><div id="specBar"><span id="specT">ESPECTADOR</span><button id="specX">Voltar ao meu aeroporto</button></div><div id="aqp"><div class="aq-in"><div class="aq-hd">PRÓXIMOS</div><div id="aqL"></div></div><button class="aq-tab" id="aqTab" aria-label="Próximos voos"><svg class="aqi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="5" y="7.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="7.5" width="7.5" height="2.2" rx=".6"/><rect x="5" y="11" width="5" height="2.2" rx=".6"/><rect x="11.5" y="11" width="7.5" height="2.2" rx=".6"/><rect x="5" y="14.5" width="5" height="2.2" rx=".6"/><rect x="11.5" y="14.5" width="4.5" height="2.2" rx=".6"/></g></svg></button></div><div id="cbar"><canvas id="cbC" aria-label="Relógio"></canvas><div id="cbR" aria-label="Próximas chegadas"></div></div><div id="ovh"><div class="ov-tray">
       <button class="ov-b" id="ovAuto" aria-label="Piloto automático"><svg viewBox="0 0 24 24"></svg></button>
       <button class="ov-b" id="ovFin" aria-label="Gestão"><svg viewBox="0 0 24 24"><path d="M4 19h16v2H4zM5 10h3v7H5zm5.5-4h3v11h-3zM16 13h3v4h-3z"/></svg><i class="finb"><b></b></i></button>
       <button class="ov-b" id="ovPause" aria-label="Pausar"><svg viewBox="0 0 24 24"></svg></button><button class="ov-b" id="ovDeal" aria-label="Negócios"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H3V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h4V6h-4zM3 13.5h7V15h4v-1.5h7V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button class="ov-b" id="ovRad" aria-label="Rádios"><svg viewBox="0 0 24 24"><path d="M3.2 7.8 17.6 2.4l.7 1.9L8.6 8H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.8c0-.4.2-.8.6-1zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-5v2h4v-2h-4zm0 3v2h4v-2h-4z"/></svg></button><button class="ov-b" id="ovMore" aria-label="Opções"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></button></div><div id="ovOpt" hidden></div></div>
@@ -4437,14 +4437,22 @@ loadLogos();setInterval(loadLogos,60000);
   ];
   var DOCK=[
     {n:'Ajustes',s:'#ovMore',sub:'ajustes'},
-    {n:'Piloto automático',s:'#ovAuto'},
-    {n:'Pausa',s:'#ovPause'},
+    {n:'Piloto automático',s:'#ovAuto',stay:1},
+    {n:'Pausa',s:'#ovPause',stay:1},
     {n:'Rádio',s:'#ovRad'}
   ];
   var FULLM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   /* primeiro elemento com ícone (o botão de origem) */
   function src(s){var L=document.querySelectorAll(s);for(var i=0;i<L.length;i++){if(L[i].querySelector('svg'))return L[i]}return null}
-  function go(a){lpOpen(false);audioInit();chime();if(a.sub){subOpen(a.sub);return}var t=src(a.s);if(t)t.click()}
+  function go(a){audioInit();chime();var t=src(a.s);if(a.stay){if(t)t.click();setTimeout(sync,60);return}lpOpen(false);if(a.sub){subOpen(a.sub);return}if(t){t.click();retArm()}}
+  /* volta ao menu principal quando a tela aberta por ele fecha */
+  var RET=0;
+  function retArm(){RET=Date.now()}
+  function panelOpen(){
+    var h=function(id){var e=$(id);return e&&!e.hidden};
+    return side.classList.contains('open')||h('deals')||h('mxp')||h('radPop')||h('mixer')||h('slots')||h('wxp')||h('yard')||(typeof mapOpen!=='undefined'&&mapOpen)||($('fltPg')&&$('fltPg').classList.contains('open'));
+  }
+  setInterval(function(){if(!RET||Date.now()-RET<500)return;if(!panelOpen()){RET=0;if(lp.hidden&&sub.hidden&&cdp.hidden)lpOpen(true)}},250);
   function tile(a,dock){
     var b=document.createElement('button');b.type='button';b.className='lp-app';b.setAttribute('aria-label',a.n);
     b.innerHTML='<span class="lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span>'+(dock?'':'<small>'+a.n+'</small>');
@@ -4505,26 +4513,26 @@ loadLogos();setInterval(loadLogos,60000);
   function cdDraw(scroll){
     var dt=dateOf(CDD),hoje=dayOf(now);
     $('cdM').textContent=FULLM[dt.getMonth()]+' '+dt.getFullYear();
-    var h='';for(var k=-3;k<=10;k++){var dd=CDD+k,x=dateOf(dd);h+='<button type="button" data-cd="'+dd+'" class="'+(dd===CDD?'on':'')+'"><small>'+WD[x.getDay()].charAt(0)+'</small><b>'+x.getDate()+'</b></button>'}
-    $('cdWk').innerHTML=h;
-    if(scroll){var on=$('cdWk').querySelector('.on');if(on)$('cdWk').scrollLeft=on.offsetLeft-$('cdWk').clientWidth/2+on.offsetWidth/2}
+    var wk=$('cdWk');if(!scroll&&wk._d===CDD){}else{wk._d=CDD;var h='';for(var k=-3;k<=10;k++){var dd=CDD+k,x=dateOf(dd);h+='<button type="button" data-cd="'+dd+'" class="'+(dd===CDD?'on':'')+'"><small>'+WD[x.getDay()].charAt(0)+'</small><b>'+x.getDate()+'</b></button>'}
+    wk.innerHTML=h;var on=wk.querySelector('.on');if(on)wk.scrollLeft=on.offsetLeft-wk.clientWidth/2+on.offsetWidth/2}
     var L=dayFl(CDD);
     $('cdT').textContent=CDD===hoje?'Voos de hoje':CDD===hoje+1?'Voos de amanhã':WD[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);
     $('cdC').textContent=String(L.length).padStart(2,'0');
     $('cdN').textContent=String(dayFl(hoje).length).padStart(2,'0');
     var nowT=tod(now);
-    $('cdL').innerHTML=L.length?L.map(function(f){
+    var LH=L.length?L.map(function(f){
       var hh=fmt(f.t),live=CDD===hoje&&f.dp!=null&&f.t<=nowT&&f.dp>=nowT,past=CDD<hoje||(CDD===hoje&&(f.dp!=null?f.dp:f.t)<nowT);
       var lg=(typeof logo==='function'&&logo(f.al))||f.al;
       var city=(typeof CITY!=='undefined'&&CITY[f.ap])||f.ap;
-      var sub=[f.mdl,f.st?('Posição '+f.st):null].filter(Boolean).join(' · ')||((typeof AIRLINES!=='undefined'&&AIRLINES[f.al])||f.al);
+      var sl=f.st&&STANDS[f.st-1]?(STANDS[f.st-1].lab||('Posição '+f.st)):null,an=(typeof AIRLINES!=='undefined'&&AIRLINES[f.al])||f.al,sub=[an,f.mdl,sl].filter(Boolean).join(' · ');
       return '<div class="cd-r"><span class="cd-h">'+hh+'</span><div class="cd-c'+(live?' cdlv':'')+'"><div class="cd-tp"><span class="cd-p'+(past?' dim':'')+'"><span>'+hh+'</span><span>'+(f.dp!=null?fmt(f.dp):'--:--')+'</span></span><span class="cd-lg">'+lg+'</span></div><div class="cd-b"><b>'+f.no+(f.dn?' / '+f.dn:'')+' · '+city+'</b><small>'+sub+'</small></div></div></div>';
     }).join(''):'<p class="cd-e">Nenhum voo neste dia.<br>Feche acordos para trazer rotas.</p>';
+    var el=$('cdL');if(el._h!==LH){var st=scroll?0:el.scrollTop;el.innerHTML=LH;el._h=LH;el.scrollTop=st}
   }
   cdp.addEventListener('click',function(e){
     var w=e.target.closest('[data-cw]');if(w){CDD+=+w.dataset.cw;cdDraw(true);return}
     var b=e.target.closest('[data-cd]');if(b){CDD=+b.dataset.cd;cdDraw(true);return}
-    if(e.target.closest('#cdBk')){cdp.hidden=true}
+    if(e.target.closest('#cdBk')){cdp.hidden=true;lpOpen(true)}
   });
   setInterval(function(){if(!cdp.hidden)cdDraw(false)},2000);
   function half(c,v){return '<i class="'+c+'"><s>'+v+'</s></i>'}
@@ -4544,8 +4552,8 @@ loadLogos();setInterval(loadLogos,60000);
   var SUBS={
     ajustes:{t:'Ajustes',sec:[
       {h:'Velocidade',it:[{n:'Normal',s:'#ovOpt [data-sp="1"]',tx:'1×'},{n:'Rápido',s:'#ovOpt [data-sp="10"]',tx:'10×'},{n:'Turbo',s:'#ovOpt [data-sp="60"]',tx:'60×'}]},
-      {h:'Som',it:[{n:'Som',s:'#sndE'},{n:'Mixer',s:'#mixBtn2',x:1}]},
-      {h:'Jogo',it:[{n:'Salvar',s:'#saveBtn2',x:1},{n:'Carregar',s:'#loadBtn2',x:1},{n:'Reiniciar',s:'#rstE',x:1,sv:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'},{n:'Início',s:'#homeBtn2',x:1}]}
+      {h:'Som',it:[{n:'Som',s:'#sndE'},{n:'Mixer',s:'#mixBtn2',x:1,r:1}]},
+      {h:'Jogo',it:[{n:'Salvar',s:'#saveBtn2',x:1,r:1},{n:'Carregar',s:'#loadBtn2',x:1,r:1},{n:'Reiniciar',s:'#rstE',x:1,sv:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'},{n:'Início',s:'#homeBtn2',x:1}]}
     ]}
   };
   var SUBK=null;
@@ -4572,7 +4580,7 @@ loadLogos();setInterval(loadLogos,60000);
     var b=e.target.closest('[data-si]');if(!b)return;
     var a=subItem(b.dataset.si),t=document.querySelector(a.s);audioInit();chime();
     if(a.x){sub.hidden=true;SUBK=null}
-    if(t)t.click();setTimeout(subSync,60);
+    if(t)t.click();if(a.r)retArm();setTimeout(subSync,60);
   });
   setInterval(subSync,500);
   lpBtn.addEventListener('click',function(){audioInit();lpOpen(true)});
