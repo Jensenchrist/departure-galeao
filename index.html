@@ -121,6 +121,8 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .gl{position:absolute;width:calc(var(--mk,1)*4.2px);height:calc(var(--mk,1)*4.2px);border-radius:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;background:#3dff7a;box-shadow:0 0 calc(var(--mk,1)*3px) calc(var(--mk,1)*1.2px) rgba(40,255,110,.85),0 0 calc(var(--mk,1)*9px) calc(var(--mk,1)*3px) rgba(40,255,110,calc(.25 + .45*var(--nt,.2)))}
 .gl.oc{background:#ff3b30;box-shadow:0 0 calc(var(--mk,1)*3px) calc(var(--mk,1)*1.2px) rgba(255,40,30,.85),0 0 calc(var(--mk,1)*9px) calc(var(--mk,1)*3px) rgba(255,40,30,calc(.25 + .45*var(--nt,.2)))}
 .gl.gx{background:none;box-shadow:none;animation:none}.gl.gx .pct{top:0}
+/* mapa em pé sem girar: porcentagem deitada (horizontal) e 15% maior */
+body:not(.rot) .gl .pct{transform:translate(-50%,-50%)!important;font-size:calc(var(--mk,1)*8.05px)!important;top:calc(var(--mk,1)*-11px)!important;padding:0 calc(var(--mk,1)*2.3px)!important}
 .gl.rdy{animation:glr 1.2s steps(1) infinite}@keyframes glr{50%{background:#3dff7a;box-shadow:0 0 calc(var(--mk,1)*3px) calc(var(--mk,1)*1.2px) rgba(40,255,110,.85)}}
 .gl .pct{position:absolute;left:50%;top:calc(var(--mk,1)*-14px);transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;background:var(--k);color:var(--y);font:800 calc(var(--mk,1)*7px)/1.2 system-ui,sans-serif;padding:0 calc(var(--mk,1)*2px);border-radius:calc(var(--mk,1)*2px)}.gl.rr .pct{top:calc(100% + var(--mk,1)*12px)}.gl .pct.full{background:#5dff8f;color:var(--k)}
 .lt.w{background:#fff;box-shadow:0 0 8px 3px #fff;opacity:0;animation:rabbit 1.2s infinite}
@@ -1574,7 +1576,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797206115';
+var APPV='1797206389';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
