@@ -271,3 +271,5 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
   - Automático (`t.auto`, preço que enche o avião) ou Manual; no Difícil só Manual.
   - Vendas fecham 2 h antes do pouso (`tkLock`, `f.tx`): passageiros definidos, mais gente = desembarque/limpeza/comida/embarque mais longos (`tkSv`).
   - Receita do aeroporto na partida = `fareOf` × `revMul` × (venda do voo ÷ venda padrão da rota, entre 0,25 e 2).
+- Hangar: cabine escolhida na compra (`hgCab`, `HG.cab`), salva em `camp.tix[k]` ao confirmar; deitado em duas colunas.
+- Menu: app novo entra no fim da ordem salva; durante o arrasto a tela não rola (touchmove com preventDefault).

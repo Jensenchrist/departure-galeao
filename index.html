@@ -1192,6 +1192,20 @@ body.land #pkM{grid-template-columns:repeat(7,1fr);gap:6px}
 body.land #pkM .yc{min-height:0;padding:4px 2px 6px}body.land #pkM .yc .yc-n{font-size:13px}body.land #pkM .yc .ico{width:22px;height:22px;margin:16px 0 2px}body.land #pkM .yc b{font-size:11px}body.land #pkM .yc small{font-size:9.5px}
 body.land1 .assign .hit{outline:none!important;background:none!important;pointer-events:none!important}
 
+
+/* hangar: cabine na compra */
+#hgr .hg-cb{margin:10px 0 4px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)}
+#hgr .hg-cbh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}#hgr .hg-cbh b{font-size:15px;color:#fff}#hgr .hg-cbh small{font-size:12px;color:#9a9ca3}
+#hgr .hg-cbb{display:flex;height:8px;border-radius:4px;background:#2a2b30;overflow:hidden;margin-bottom:8px}#hgr .hg-cbb u{display:block;height:100%}#hgr .hg-cbb u.f{background:#FDE934}#hgr .hg-cbb u.j{background:#ff9f1a}#hgr .hg-cbb u.e{background:#e8e8ea}
+#hgr .hg-cbr{display:flex;gap:8px}#hgr .hg-cc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border-radius:12px;background:rgba(0,0,0,.25)}
+#hgr .hg-cc span{font-size:12px;color:#ccc;white-space:nowrap}#hgr .hg-cc span i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}#hgr i.f{background:#FDE934}#hgr i.j{background:#ff9f1a}#hgr i.e{background:#e8e8ea}
+#hgr .hg-cc b{font:900 17px/30px Doto,monospace;color:#fff;min-width:30px;text-align:center}#hgr .hg-cc em{display:flex;align-items:center;gap:2px;font-style:normal}
+#hgr .hg-cc button{width:30px;height:30px;border:0;border-radius:10px;background:#2a2b30;color:var(--y);font:800 18px/1 inherit;cursor:pointer}
+
+/* hangar deitado: avião à esquerda, escolha, cabine e botão à direita */
+body.land #hgr{display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto auto 1fr auto;padding:8px calc(env(safe-area-inset-right,0px) + 10px) 8px calc(env(safe-area-inset-left,0px) + 10px);box-sizing:border-box}
+body.land #hgr .hg-st{grid-column:1;grid-row:1/-1;margin:0 10px 0 0;min-height:0}
+body.land #hgr .hg-rw{grid-column:2;grid-row:1;margin-top:46px}body.land #hgr .hg-cb{grid-column:2;grid-row:2}body.land #hgr .hg-go{grid-column:2;grid-row:4;margin-left:0;margin-right:0}
 /* PASSAGENS */
 #sub .tk-empty{margin:30px 16px;padding:22px;border-radius:20px;background:#17181b;text-align:center;color:#aaa;font-size:15px;line-height:1.5}#sub .tk-empty b{color:var(--y)}
 #sub .ac-a .tk-cnt{font-style:normal;font-size:11px;color:#8a8c93;margin-top:2px}
@@ -1560,7 +1574,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797186668';
+var APPV='1797186892';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4890,7 +4904,7 @@ loadLogos();setInterval(loadLogos,60000);
   function hgOpen(k,buy){
     var d=dealList().find(function(x){return x.k===k});if(!d)return;
     var L=hgModels(d);if(!L.length){if(buy)buyDeal(k);return}
-    HG.k=k;HG.buy=buy;HG.m=(camp.mpick&&camp.mpick[k])||realMdl(d.al,Math.min.apply(null,d.cls),k,kitC(k))||L[0];if(L.indexOf(HG.m)<0)HG.m=L[0];
+    HG.k=k;HG.buy=buy;HG.m=(camp.mpick&&camp.mpick[k])||realMdl(d.al,Math.min.apply(null,d.cls),k,kitC(k))||L[0];if(L.indexOf(HG.m)<0)HG.m=L[0];HG.cab=null;
     hgDraw();hgr.hidden=false;
   }
   function hgDraw(){
@@ -4898,20 +4912,31 @@ loadLogos();setInterval(loadLogos,60000);
     var city=CITY[d.ls[0].tag?d.ls[0].to:d.ap]||d.ap,clas=FLEETC[d.al]&&FLEETC[d.al].indexOf(m)>=0&&!(FLEETR[d.al]||[]).includes(m)?'Frota clássica':'Frota atual';
     var h='<button class="hg-x" id="hgX" type="button" aria-label="Fechar">×</button><div class="hg-st"><div class="hg-pl"><img src="'+hgImg(d,m)+'" alt=""></div><div class="hg-tt"><small>'+(HG.buy?'ESCOLHA A AERONAVE':'TROCAR AERONAVE')+'</small><b>'+m+'</b><span>'+(M.f||'')+' · classe '+MCLS[m]+' · '+clas+'</span><span>'+(AIRLINES[d.al]||d.al)+' · '+HOME()+' ⇄ '+city+'</span></div></div><div class="hg-rw" id="hgRw">';
     L.forEach(function(x){h+='<button type="button" class="hg-t'+(x===m?' on':'')+'" data-hgm="'+x+'"><img src="'+hgImg(d,x)+'" alt=""><b>'+x+'</b></button>'});
+    h+='</div>'+hgCab(m);
     var can=!HG.buy||camp.money>=d.price;
-    h+='</div><button type="button" class="hg-go" id="hgGo"'+(can?'':' disabled')+'>'+(HG.buy?(can?'Fechar acordo · '+money(d.price):'Faltam '+money(d.price-camp.money)):'Usar nesta rota')+'</button>';
+    h+='<button type="button" class="hg-go" id="hgGo"'+(can?'':' disabled')+'>'+(HG.buy?(can?'Fechar acordo · '+money(d.price):'Faltam '+money(d.price-camp.money)):'Usar nesta rota')+'</button>';
     var sl=$('hgRw')?$('hgRw').scrollLeft:0;hgr.innerHTML=h;$('hgRw').scrollLeft=sl;
   }
+  /* cabine escolhida na compra (vale para a rota; depois ajusta no app Passagens) */
+  function hgCabOf(m){var mx=SEATMAX[m]||SEATCLS[(MCLS[m]||3)-1],cl=MCLS[m]||3;
+    if(!HG.cab||HG.cab.m!==m){var t=camp.tix&&camp.tix[HG.k];HG.cab=t&&t.m===m?{m:m,f:t.cab.f,j:t.cab.j,e:t.cab.e}:Object.assign({m:m},tkCabDef(mx,cl))}HG.cab.max=mx;return HG.cab}
+  function hgCab(m){var c=hgCabOf(m),tot=c.e+c.j+c.f,h='<div class="hg-cb"><div class="hg-cbh"><b>Cabine</b><small>'+tot+' poltronas · espaço de '+c.max+'</small></div><i class="hg-cbb">';
+    ['f','j','e'].forEach(function(k){var u=c[k]*TKU[k];if(u)h+='<u class="'+k+'" style="width:'+(u/c.max*100).toFixed(1)+'%"></u>'});h+='</i><div class="hg-cbr">';
+    ['f','j','e'].forEach(function(k){h+='<div class="hg-cc"><span><i class="'+k+'"></i>'+TKN[k]+'</span>'+(k==='e'?'<b>'+c.e+'</b>':'<em><button type="button" data-hgc="'+k+'" data-d="-1">−</button><b>'+c[k]+'</b><button type="button" data-hgc="'+k+'" data-d="1">+</button></em>')+'</div>'});
+    return h+'</div></div>'}
   function hgApply(k,m){
     camp.mpick=camp.mpick||{};camp.mpick[k]=m;camp.kit=camp.kit||{};
     var d=dealList().find(function(x){return x.k===k});
     if(d&&FLEETC[d.al]&&FLEETC[d.al].indexOf(m)>=0&&!(FLEETR[d.al]||[]).includes(m))camp.kit[k]='c';else delete camp.kit[k];
     (flights||[]).forEach(function(f){if(f.state==='inbound'&&String(f.k).split('#')[0]===k){f.mdl=m;f.cls=MCLS[m];f.mk=MSP(m).k}});
     dirty=true;
+    if(HG.cab&&HG.cab.m===m&&HG.k===k){camp.tix=camp.tix||{};var o=camp.tix[k]||{};camp.tix[k]={m:m,cab:{f:HG.cab.f,j:HG.cab.j,e:HG.cab.e},p:o.p||null,auto:o.auto!=null?o.auto:DIFF!=='dificil'};if(tkDeal.c)delete tkDeal.c[k]}
   }
   hgr.addEventListener('click',function(e){
     if(e.target.closest('#hgX')){hgr.hidden=true;return}
     var t=e.target.closest('[data-hgm]');if(t){HG.m=t.dataset.hgm;try{chime()}catch(_){}hgDraw();return}
+    var cb=e.target.closest('[data-hgc]');if(cb){var c=hgCabOf(HG.m),k=cb.dataset.hgc,st=k==='f'?2:4,nv=Math.max(0,c[k]+(+cb.dataset.d)*st),ne=c.max-2*(k==='j'?nv:c.j)-3*(k==='f'?nv:c.f);
+      if(ne<Math.round(c.max*.3)){toast('Sem espaço: a Econômica precisa de pelo menos 30% do avião');return}c[k]=nv;c.e=ne;try{chime()}catch(_){}hgDraw();return}
     if(e.target.closest('#hgGo')){
       var d=dealList().find(function(x){return x.k===HG.k});if(!d)return;
       if(HG.buy){if(camp.money<d.price)return;hgApply(HG.k,HG.m);buyDeal(HG.k)}else{hgApply(HG.k,HG.m);toast(HG.m+' nesta rota');drawDeals()}
@@ -5231,7 +5256,7 @@ loadLogos();setInterval(loadLogos,60000);
     APPS.forEach(function(a){a.el.dataset.mid='a:'+a.n});DOCK.forEach(function(a){a.el.dataset.mid='d:'+a.n});
     var done=document.createElement('button');done.id='lpDone';done.type='button';done.textContent='Pronto';lp.appendChild(done);
     var KEY='departure_menu_order';
-    function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');[[G,o.g],[D,o.d]].forEach(function(p){if(!p[1])return;p[1].forEach(function(m){var e=p[0].querySelector('[data-mid="'+m+'"]');if(e)p[0].appendChild(e)})})}catch(e){}}
+    function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');[[G,o.g],[D,o.d]].forEach(function(p){if(!p[1])return;var novos=[].filter.call(p[0].children,function(e){return e.dataset.mid&&p[1].indexOf(e.dataset.mid)<0});p[1].forEach(function(m){var e=p[0].querySelector('[data-mid="'+m+'"]');if(e)p[0].appendChild(e)});novos.forEach(function(e){p[0].appendChild(e)})})}catch(e){}}
     function save(){try{localStorage.setItem(KEY,JSON.stringify({g:[].map.call(G.children,function(e){return e.dataset.mid}).filter(Boolean),d:[].map.call(D.children,function(e){return e.dataset.mid}).filter(Boolean)}))}catch(e){}}
     load();
     var ED=false,lt=null,st=null,drag=null,moved=false;
@@ -5255,6 +5280,8 @@ loadLogos();setInterval(loadLogos,60000);
     });
     function up(){clearTimeout(lt);lt=null;if(drag){drag.classList.remove('drg');drag=null;save()}}
     lp.addEventListener('pointerup',up);lp.addEventListener('pointercancel',up);
+    /* enquanto arrasta, a tela não rola (senão o iPhone cancela o arrasto) */
+    lp.addEventListener('touchmove',function(e){if(drag)e.preventDefault()},{passive:false});
     /* no modo de arrumar, toques não abrem nada; tocar no fundo termina */
     lp.addEventListener('click',function(e){if(!ED)return;if(e.target===done)return;e.stopPropagation();e.preventDefault();if(!item(e.target)&&!moved)edit(false)},true);
     lp.addEventListener('contextmenu',function(e){e.preventDefault()});
