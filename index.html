@@ -1498,7 +1498,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797176261';
+var APPV='1797177305';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4173,7 +4173,8 @@ function vehRun(key,spr,v,g,T,hf,t0,t1){
   const el=vehEl(key,spr);if(el._h!=null){const d=((q.h-el._h)%360+540)%360-180;q.h=el._h+Math.max(-9,Math.min(9,d))}el._h=q.h;
   vehPut(el,q.x,q.y,q.h,1);return true}
 // mapa novo: o caminhão sai de frente da vaga dele, desliza em S até ficar paralelo ao avião sob a asa e volta de ré pelo mesmo caminho
-function fuelT(s,f){const Wd=spr(f)[f.cls-1][0]*PS(),lat=Math.max(Wd*.27,15),dx=hv(headOf(s)+180,1,0)[0],ty=s.y+s.fs*lat,mv=Math.max(30,Math.abs(ty-s.fuel[1])*1.6+10);return [s.fuel[0]+dx*mv,ty]}
+var TFIX={"P06":{"3":[177.3,640.5],"4":[177.5,639.0]},"R06":{"1":[363.3,369.0],"2":[363.1,369.2],"3":[363.4,370.5]}};
+function fuelT(s,f){const fx=TFIX[s.lab]&&TFIX[s.lab][f.cls];if(fx)return fx;const Wd=spr(f)[f.cls-1][0]*PS(),lat=Math.max(Wd*.27,15),dx=hv(headOf(s)+180,1,0)[0],ty=s.y+s.fs*lat,mv=Math.max(30,Math.abs(ty-s.fuel[1])*1.6+10);return [s.fuel[0]+dx*mv,ty]}
 /* casa do caminhão de combustível: dentro do caixote listrado do mapa (nunca em cima de finger, lâmpada ou letreiro).
    B01: abastece pelo lado sem finger. O ponto de serviço continua vindo de s.fuel. */
 var FHOME={P02:[180,167],P03:[140,294.8],P04:[144,395],P05:[119.8,503.8,28],P06:[182,613],P07:[121,710.5,28],P08:[132.5,831.2],P09:[133,925.5],P10:[133,1031.2],B01:[123,1162]};
@@ -4181,6 +4182,18 @@ var FHOME={P02:[180,167],P03:[140,294.8],P04:[144,395],P05:[119.8,503.8,28],P06:
 var TUGH={"P01":[208.3,152.3],"P05":[137.2,565.7],"P07":[133.3,782.7],"P08":[133.3,877.7],"P09":[131.7,984.3],"R01":[486.3,874.0],"R02":[486.3,767.0],"R03":[486.3,641.0],"R04":[486.3,545.0],"R05":[486.3,434.3],"B02":[244.5,1531.5],"B03":[354.3,1603.3],"B04":[471.8,1608.4]};
 var FHD=0;
 function fuelHomes(){FHD=1;for(const s of STANDS){const tg=TUGH[s.lab];if(tg)s.tug=tg;const h=FHOME[s.lab];if(h)s.home=h;if(s.lab==='B01'&&!s._fx){s._fx=1;s.fs=-1;s.fuel=[142,1250]}if(s.lab==='P06'&&!s._fx){s._fx=1;s.fuel=[139,627.2]}}}
+var DEPOT_Y=[948,960,972,984,996,1008,1020,1032,1044,1056,1068,1080,1092,1104,1139,1151,1163];
+/* viagem pela faixa: sai de ré fazendo a curva até a faixa (x 329), segue pela linha amarela e entra de frente no destino */
+function laneTrip(from,h0,to){const L=329,R=12,side=from[0]<L?-1:1,S=[L+side*R,from[1]],goal=to[1]<from[1]?0:180,
+  sd=(((goal-h0)%360+540)%360-180)>0?1:-1,E=[L,from[1]+(goal===0?R:-R)];
+  return legPts([{pts:[from,S],rev:true},revArc(S,h0,sd,R),{pts:[E,[L,to[1]],to],fillet:R}])}
+function vehDepot(key,spr,v,T,hf,t0,t1,J){const k=pathK(speed)||1;if(now<t0)return false;
+  const hT=T[0]<329?270:90;
+  if(!J._o)J._o=laneTrip([v.x,v.y],v.h,T);const O=J._o,tin=Math.max(.3,O.tot/240)*k,tA=t0+tin,tB=Math.max(t1,tA);let q;
+  if(now<tA)q=O.at(EASE.io((now-t0)/tin)*O.tot);
+  else if(now<=tB)q={x:T[0],y:T[1],h:hT};
+  else{if(!J._b)J._b=laneTrip(T,hT,[v.x,v.y]);const B=J._b,tb=Math.max(.3,B.tot/240)*k,u=(now-tB)/tb;if(u>=1){v.h=90;return 'done'}q=B.at(EASE.io(u)*B.tot)}
+  const el=vehEl(key,spr);if(el._h!=null){const d=((q.h-el._h)%360+540)%360-180;q.h=el._h+Math.max(-9,Math.min(9,d))}el._h=q.h;vehPut(el,q.x,q.y,q.h,1);return true}
 function vehRunL(key,spr,v,T,hf,t0,t1){const k=pathK(speed)||1,H=[v.x,v.y],u1=hv(hf,1,0),ld=v.lead||9,a=[H[0]+u1[0]*ld,H[1]+u1[1]*ld],b=[T[0]-u1[0]*9,T[1]-u1[1]*9];
   const IN=legPts([{pts:[H,a,b,T],fillet:9}]),tin=Math.max(.25,IN.tot/120)*k;if(now<t0)return false;let q;
   if(now<t0+tin)q=IN.at(EASE.io((now-t0)/tin)*IN.tot);else if(now<=t1)q={x:T[0],y:T[1],h:hf};else{const u=(now-t1)/tin;if(u>=1)return 'done';q=IN.at((1-EASE.io(u))*IN.tot)}
@@ -4207,7 +4220,8 @@ function mkFleet(){const F=[];
 function drawVeh(){
   for(const el of vehEls.values())el._live=0;
   if(LAY.id===1&&!GSE&&LAY.land)fuelHomes();
-  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.filter(s=>s.fuel).map(s=>({t:'combustivel',x:(s.home||s.fuel)[0],y:(s.home||s.fuel)[1],h:headOf(s)+180,s:s.n,lead:(s.home&&s.home[2])||9})):mkFleet();const seen={},used={};
+  // pátio de combustível: os caminhões esperam numa coluna livre ao lado da faixa (abaixo da R01), virados para fora
+  if(LAY.id===1&&!GSE)GSE=LAY.land?STANDS.filter(s=>s.fuel).sort((a,b)=>a.y-b.y).map((s,i)=>({t:'combustivel',x:362,y:DEPOT_Y[i],h:90,s:s.n,dep:1})):mkFleet();const seen={},used={};
   if(LAY.id===1&&flights)for(const f of flights){if(!f.cls||f.stand==null)continue;const s=STANDS[f.stand-1];if(!s)continue;
     if(LAY.land&&!s.fuel)continue;const remPre=s.remote&&f.tAsg!=null&&PRE.has(f.state)&&!f.blk;
     if(!remPre&&(f.state!=='parked'||!f.svs))continue;
@@ -4241,7 +4255,7 @@ function drawVeh(){
   if(LAY.id===1&&GSE){
     // cada trabalho segue até o fim mesmo se o avião já saiu: o veículo sempre volta e estaciona
     for(const k in VJOB){const J=VJOB[k];if(!J.T){delete VJOB[k];continue}if(!seen[k]&&J.t1>now&&J.t1!==J.cut){J.t1=Math.max(J.t0,now);J.cut=J.t1}
-      used[J.vi]=1;if((LAY.land?vehRunL('fl'+J.vi,J.spr,GSE[J.vi],J.T,J.hf,J.t0,J.t1):vehRun('fl'+J.vi,J.spr,GSE[J.vi],J.g,J.T,J.hf,J.t0,J.t1))==='done'){delete VJOB[k];VDONE[k]=1;used[J.vi]=0}}
+      used[J.vi]=1;if((LAY.land?(GSE[J.vi].dep?vehDepot('fl'+J.vi,J.spr,GSE[J.vi],J.T,J.hf,J.t0,J.t1,J):vehRunL('fl'+J.vi,J.spr,GSE[J.vi],J.T,J.hf,J.t0,J.t1)):vehRun('fl'+J.vi,J.spr,GSE[J.vi],J.g,J.T,J.hf,J.t0,J.t1))==='done'){delete VJOB[k];VDONE[k]=1;used[J.vi]=0}}
     GSE.forEach((v,i)=>{if(!used[i]){const el=vehEl('fl'+i,v.t);el._h=v.h;vehPut(el,v.x,v.y,v.h,1)}})}
   if(LAY.id===1&&flights)for(const s of STANDS)tugStep(s);
   if(!LAY.land)carsStep();else CARS.length=0;
