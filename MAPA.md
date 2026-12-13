@@ -8,11 +8,11 @@ Para ver o que foi feito e quando, consulte o `NOTAS.md`.
 |---|---|
 | `python3 tools/mkdbg.py` | cria o `dbg.html` com `window.__e(código)` para os testes (fica fora do git) |
 | `python3 tools/teste_sobreposicao.py 7 900` | piloto automático a 60× a partir das 7h: sobreposição de aviões, voo no terminal errado (BAD) e pushback travado |
-| `bash tools/publicar.sh "mensagem"` | sobe APPV e version.txt, roda o `make_lite.py`, confere a sintaxe, faz commit e push |
+| `bash tools/publicar.sh "mensagem"` | sobe APPV e version.txt, confere a sintaxe, faz commit e push (sem versão leve) |
 | `python3 tools/mapa_build.py <velhos/> dia.jpg noite.jpg` | monta o mapa novo do Jeferson (tarde e fechado por cor, tiles HR misturando o mapa velho nítido com o novo, e limpeza dos brilhos das lâmpadas pintados no mapa de noite) |
 
 O Playwright usa o Chrome em `/usr/bin/google-chrome`. Padrão de teste: abrir o `dbg.html`, `#play`, `.df[data-d="facil"]`, depois `__e("reset(dia*1440+h*60);setSpeed(60)")`.
-Mapa de vez em mudança: troque `?v=AAAAMMDDx` no index (o `make_lite.py` lê a versão do próprio index). Tiles HR: `hr/${v}/${k}.jpg?v=N`.
+Mapa de vez em mudança: troque `?v=AAAAMMDDx` no index . Tiles HR: `hr/${v}/${k}.jpg?v=N`.
 
 ## Coordenadas (mapa Pista/Final = `LAYS[1]`)
 - Unidades: W 703 × H 1765. A imagem `map*.jpg` é retrato (1026×2576, 1,4595 px/unidade) e a `maph_*.jpg` é a mesma girada. Na tela aparece deitado (`ROTM`): **tela x = unidade y**, **tela para cima = unidade x maior**.
