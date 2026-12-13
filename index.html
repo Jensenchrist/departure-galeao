@@ -1294,6 +1294,7 @@ body.lnch.lnch.lnch #deals .yd-box,body.lnch.lnch.lnch #mxp .yd-box,body.lnch.ln
 #lp .lp-dock .lp-ic svg{width:32px;height:32px}
 #lp .lp-dock{padding:12px 6px}
 #lp .lp-x{display:none}
+body.lnch #dlBack{display:none!important}
 #sub .ac-g{display:flex;flex-wrap:wrap;padding:0 2px}
 #sub .ac-a{width:33.333%;padding:0 4px 20px;box-sizing:border-box;border:0;background:none;color:#f2f2f2;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sub .ac-ic{position:relative;width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.55);overflow:hidden}
@@ -1330,7 +1331,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797131196';
+var APPV='1797131324';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4494,6 +4495,14 @@ loadLogos();setInterval(loadLogos,60000);
     [m,lpBtn].forEach(function(h){if(!h)return;var b=badge(h);b.hidden=!n;if(b.textContent!==t)b.textContent=t});
   }
   setInterval(badges,1000);
+  /* voltar da página de uma companhia: vai para a grade nova de Acordos (a lista antiga não existe mais) */
+  document.addEventListener('click',function(e){
+    if(dealTab!=='deals'||$('deals').hidden)return;
+    if(e.target.closest('#dlBack')||(e.target.closest('#dlBk')&&dealsAl)){
+      e.stopPropagation();e.preventDefault();audioInit();chime();
+      RET=0;dealsAl=null;dealAsk=null;openDeals(false);acOpen();
+    }
+  },true);
   /* fechar uma tela aberta pelo menu: abre o menu no mesmo toque (sem piscar a pista) */
   document.addEventListener('click',function(e){
     if(!RET)return;
@@ -4684,7 +4693,7 @@ loadLogos();setInterval(loadLogos,60000);
   sub.addEventListener('input',function(e){var r=e.target.closest('[data-rg]');if(!r)return;var t=document.querySelector(r.dataset.rg);if(t){t.value=r.value;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}});
   sub.addEventListener('click',function(e){
     if(e.target.closest('#sbBk')){sub.hidden=true;SUBK=null;lpOpen(true);return}
-    var ac=e.target.closest('[data-acal]');if(ac){audioInit();chime();sub.hidden=true;SUBK=null;openDeals(true,'deals');dealTab='deals';dealsAl=ac.dataset.acal;drawDeals();retArm();return}
+    var ac=e.target.closest('[data-acal]');if(ac){sub.scrollTop0=sub.scrollTop;audioInit();chime();sub.hidden=true;SUBK=null;openDeals(true,'deals');dealTab='deals';dealsAl=ac.dataset.acal;drawDeals();retArm();return}
     var b=e.target.closest('[data-si]');if(!b)return;
     var a=subItem(b.dataset.si),t=document.querySelector(a.s);audioInit();chime();
     if(a.x){sub.hidden=true;SUBK=null}
