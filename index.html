@@ -1183,11 +1183,14 @@ body.lnch #ovDr #ovOpt,body.lnch #ovDr #radPop{bottom:calc(100% + 100px)!importa
 body.lnch #cbar,body.lnch #cbar *{cursor:default!important}
 /* celular deitado: faixa LED fina em cima (relógio + próxima chegada + 3 botões), o mapa inteiro embaixo */
 
-/* celular deitado: widgets lado a lado, 6 apps por linha, acordos 6 por linha */
-body.land #lp{padding-left:calc(env(safe-area-inset-left,0px) + 14px);padding-right:calc(env(safe-area-inset-right,0px) + 14px);padding-top:12px}
-body.land #lpGrid>.lp-fl,body.land #lpGrid>.lp-w{width:50%;padding:0 6px;margin-bottom:12px;display:flex;flex-direction:column;justify-content:center}
-body.land #lp .lp-app{width:16.666%;padding-bottom:12px}
-body.land #lp .lp-dock{margin-top:8px;max-width:520px;align-self:center;width:100%;box-sizing:border-box}
+/* celular deitado: à esquerda o relógio em cima e o calendário embaixo; à direita os apps organizados e a barra */
+body.land #lp{padding:10px calc(env(safe-area-inset-right,0px) + 14px) 10px calc(env(safe-area-inset-left,0px) + 14px)}
+body.land #lpGrid{display:grid;grid-template-columns:44% repeat(3,1fr);grid-auto-flow:row dense;align-content:start;align-items:start}
+body.land #lpGrid>.lp-fl{grid-column:1;grid-row:1;width:auto;margin:0 0 8px;zoom:.6}
+body.land #lpGrid>.lp-w{grid-column:1;grid-row:2/span 3;width:auto;margin:0;zoom:.78}
+body.land #lp .lp-grid .lp-app{width:auto;padding:4px 0 14px}
+body.land #lp .lp-ic{width:64px;height:64px;border-radius:17px}body.land #lp .lp-ic svg{width:44px;height:44px}
+body.land #lp .lp-dock{position:absolute;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:12px;width:calc(56% - 28px);margin:0;box-sizing:border-box;padding:8px 10px}
 body.land #sub .ac-a{width:16.666%}
 body:not(.land) #cbC{width:100%!important}body.land.cbar #cbar{flex-direction:row;padding-right:calc(env(safe-area-inset-right,0px) + 142px);padding-left:env(safe-area-inset-left,0px)}
 body.land.cbar #cbC{width:34%;height:100%}body.land.cbar #cbR{flex:1;width:auto;height:100%;border-top:0;border-left:1px solid #1c1c1e}
@@ -1513,7 +1516,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797185142';
+var APPV='1797185263';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>

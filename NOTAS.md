@@ -259,3 +259,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Terminal 2: porta no finger também no B01 (`DOORX`) e B02–B04 (`DOORY`, y da cabine).
 - Pendente (conversar antes): configuração de assentos na compra do avião, ajustável por rota.
 - Deitado: LED só com o tamanho da hora + data (data encostada no relógio); chegadas ganham o resto da faixa.
+- Deitado, menu: relógio e calendário na coluna da esquerda; apps 3 por linha e a barra de baixo na coluna da direita.
