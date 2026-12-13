@@ -1387,7 +1387,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797132927';
+var APPV='1797133401';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4530,7 +4530,8 @@ loadLogos();setInterval(loadLogos,60000);
     {n:'Mapa',s:'#mapBtn'},
     {n:'Acordos',s:'#ovDeal',sub:'acordos'},
     {n:'Administração',s:'#ovFin'},
-    {n:'Manutenção',s:'#mxTab'}
+    {n:'Manutenção',s:'#mxTab'},
+    {n:'Pátio',s:'#edYard'}
   ];
   var DOCK=[
     {n:'Ajustes',s:'#ovMore',sub:'ajustes'},
