@@ -285,3 +285,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Corrigido: o Hangar deitado cobria a tela (faltava `#hgr[hidden]`).
 - Ajuste: lâmpadas dos portões nas posições exatas das pintadas (P05 e P06 ficam mais à esquerda); P05 (sem finger) estaciona com o bico na barra amarela.
 - Menu: app cuja tela já está aberta por baixo do menu não é mais clicado de novo (o clique fechava a tela e o menu voltava sozinho); `op` em cada app.
+- Air Canada: rota nova GIG–Vancouver (YVR), classe 6, seg/qua/sex 21:50 (em `INTL`).
