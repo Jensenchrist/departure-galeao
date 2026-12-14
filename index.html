@@ -1576,7 +1576,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797207935';
+var APPV='1797212478';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2547,7 +2547,8 @@ function svcStep(){
     const night=f.depSched-(f.tPark||now)>300;
     f.svs.forEach((v,i)=>{if(v.s!=null||!v.q||!depsOk(f,i)){v.wait=false;return}
       // avião que dormiu aqui: malas e passageiros só embarcam 20 min antes da decolagem
-      if(night&&(i===5||i===6)){if(now<f.depSched-20){v.wait=false;v.hold=true;return}v.hold=false;v.d=Math.min(v.d,18)}
+      // malas e passageiros só embarcam perto do horário de partida (nunca decola horas antes do previsto)
+      if(i===5||i===6){const lead=night?20:Math.max(20,v.d+5);if(now<f.depSched-lead){v.wait=false;v.hold=true;return}v.hold=false;if(night)v.d=Math.min(v.d,18)}
       const c=CREW[i];
       if(c){if(busy[c]>=cap[c]){v.wait=true;return}busy[c]++;if(v.x){if(busy[c]<cap[c]){busy[c]++;v.d*=XK}else v.x=false}}v.wait=false;v.s=now;if(i===4&&!v.skip&&pk('comb')!=='off')play('combustivel',{vol:.7});if((i===1||i===5)&&pk('bag')!=='off')play('bagagem',{vol:.6,dur:10});dirty=true})}
 }
@@ -2559,7 +2560,7 @@ function toggleX(f,i){const v=f.svs&&f.svs[i],c=CREW[i];if(!v||!c||v.skip||svDon
   const r=v.s+v.d-now;v.d=(now-v.s)+r*XK;v.x=true;toast(`2ª equipe de ${CREWNAME[c].toLowerCase()} no ${f.depNo}`);dirty=true}
 var waitingCrew=(f,i)=>{const v=f.svs&&f.svs[i];return v&&v.s==null&&v.wait};
 var servProg=f=>!f.svs?0:f.svs.reduce((a,v,i)=>a+svP(f,i)*v.d,0)/Math.max(1e-6,f.svs.reduce((a,v)=>a+v.d,0));   // mesmo cálculo da placa do portão
-var isReady=f=>f.state==="parked"&&!!f.svs&&f.svs.every((_,i)=>svDone(f,i))&&(!f.mnt||f.mnt.done)&&!(f.k&&mxMin(f.k)<=0);
+var isReady=f=>f.state==="parked"&&!!f.svs&&now>=f.depSched-10&&f.svs.every((_,i)=>svDone(f,i))&&(!f.mnt||f.mnt.done)&&!(f.k&&mxMin(f.k)<=0);
 /* ---------- manutenção das aeronaves: motor, freios e pneus gastam a cada pouso ---------- */
 var MXK=['e','b','t'],MXN={e:'Motor',b:'Freios',t:'Pneus'};
 function mxOf(k){camp.mx=camp.mx||{};return camp.mx[k]||(camp.mx[k]={e:100,b:100,t:100})}

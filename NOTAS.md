@@ -288,3 +288,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Air Canada: rota nova GIG–Vancouver (YVR), classe 6, seg/qua/sex 21:50 (em `INTL`).
 - Escala técnica: `VIA={AKL:'SCL'}` e `routePt` (linha e avião no Em Rota passam por Santiago, 90 min parado); Auckland agora 'Auckland via Santiago', 18h30 (DUR 1110).
 - Alitalia: GIG–Milão (MXP) ter/qui/sáb 07:35 e GIG–Veneza via Roma (VCE, escala em FCO, `VIA`) dom/qua 08:40.
+- Partidas: avião não sai mais antes da hora — embarque (malas e passageiros) só começa perto do horário e `isReady` exige no máximo 10 min de antecedência.
