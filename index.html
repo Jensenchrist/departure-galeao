@@ -1576,7 +1576,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797206389';
+var APPV='1797206801';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -4893,12 +4893,12 @@ loadLogos();setInterval(loadLogos,60000);
   /* a barra de chegadas sob o relógio fica só para acompanhar (sem clique) */
   document.addEventListener('click',function(e){if(e.target.closest('#cbar')){e.stopPropagation();e.preventDefault()}},true);
   var APPS=[
-    {n:'Chegadas',s:'[data-t="arr"]'},
-    {n:'Partidas',s:'[data-t="dep"]'},
-    {n:'Mapa',s:'#mapBtn'},
+    {n:'Chegadas',s:'[data-t="arr"]',op:function(){return side.classList.contains('open')&&tab==='arr'}},
+    {n:'Partidas',s:'[data-t="dep"]',op:function(){return side.classList.contains('open')&&tab==='dep'}},
+    {n:'Mapa',s:'#mapBtn',op:function(){return (typeof mapOpen!=='undefined'&&mapOpen)||($('fmap')&&!$('fmap').hidden)}},
     {n:'Acordos',s:'#ovDeal',sub:'acordos'},
-    {n:'Administração',s:'#ovFin'},
-    {n:'Manutenção',s:'#mxTab'},
+    {n:'Administração',s:'#ovFin',op:function(){return !!$('deals')&&!$('deals').hidden}},
+    {n:'Manutenção',s:'#mxTab',op:function(){return (!!$('mxp')&&!$('mxp').hidden)||(!!$('mixer')&&!$('mixer').hidden)}},
     {n:'Passagens',sub:'passagens',sv:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V10a2 2 0 0 0 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V14a2 2 0 0 0 0-4zM15 7.5v1.6h1.6V7.5zm0 3.7v1.6h1.6v-1.6zm0 3.7v1.6h1.6v-1.6zM6 10h6.5v1.5H6zm0 3h4.5v1.5H6z"/></svg>'}
   ];
   var DOCK=[
@@ -4911,7 +4911,10 @@ loadLogos();setInterval(loadLogos,60000);
   var FULLM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   /* primeiro elemento com ícone (o botão de origem) */
   function src(s){var L=document.querySelectorAll(s);for(var i=0;i<L.length;i++){if(L[i].querySelector('svg'))return L[i]}return null}
-  function go(a){audioInit();chime();if(a.pista){lpOpen(false);return}var t=src(a.s);if(a.stay){if(t)t.click();setTimeout(sync,60);return}lpOpen(false);if(a.sub){subOpen(a.sub);return}if(t){t.click();retArm()}}
+  function go(a){audioInit();chime();if(a.pista){lpOpen(false);return}var t=src(a.s);if(a.stay){if(t)t.click();setTimeout(sync,60);return}lpOpen(false);if(a.sub){subOpen(a.sub);return}
+    // se a tela já estava aberta por baixo do menu, só mostra (clicar de novo fecharia e o menu voltaria sozinho)
+    if(a.op&&a.op()){retArm();return}
+    if(t){t.click();retArm()}}
   /* volta ao menu principal quando a tela aberta por ele fecha */
   var RET=0;
   function retArm(){RET=Date.now()}
