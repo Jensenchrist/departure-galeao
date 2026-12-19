@@ -965,8 +965,9 @@ body.neo .yc{background:linear-gradient(145deg,#242529,#1c1d20);border-color:tra
 body.neo .yc.empty{box-shadow:var(--ri);opacity:.55}
 body.neo .yc.ok{box-shadow:var(--ra2),0 0 0 2px var(--gr),0 0 16px rgba(70,224,122,.35)}
 body.neo .yc.run{box-shadow:var(--ra2),0 0 0 2px var(--y),0 0 14px rgba(253,233,52,.3)}
-/* teste: cartões do pátio brancos com texto preto */
-#ydG .yc{background:#fff!important;color:#111}#ydG .yc .yc-n{color:#111}#ydG .yc b{color:#111}#ydG .yc small,#ydG .yc.ok small,#ydG .yc.run small{color:#222}#ydG .yc:disabled,#ydG .yc.empty{opacity:1}#ydG .yc:disabled{color:#111}#ydG .yc.empty b,#ydG .yc.empty small{color:#555}#ydG .yc i{background:var(--y)}
+/* cartões do pátio: branco = avião parado no portão; cinza escuro = livre, chegando ou saindo */
+#ydG .yc{background:#fff!important;color:#111}#ydG .yc .yc-n{color:#111}#ydG .yc b{color:#111}#ydG .yc small,#ydG .yc.ok small,#ydG .yc.run small{color:#222}#ydG .yc i{background:#111;height:5px}
+#ydG .yc:disabled{opacity:1;background:#2e2f34!important;color:#e8e8e8}#ydG .yc:disabled .yc-n{color:#cfcfcf}#ydG .yc:disabled b{color:#f2f2f2}#ydG .yc:disabled small{color:#aaa}#ydG .yc.empty{opacity:1}#ydG .yc.empty b,#ydG .yc.empty small{color:#888}#ydG .yc:disabled .lg{opacity:.85}
 body.neo .yc.idle{box-shadow:var(--ra2),0 0 0 2px #ff9f1a}
 body.neo .yc.bad{box-shadow:var(--ra2),0 0 0 2px var(--r)}
 body.neo .tk.sel,body.neo .fm-card{box-shadow:var(--ra2),0 0 0 2px var(--y),0 0 18px rgba(253,233,52,.25)!important}
@@ -1579,7 +1580,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797710771';
+var APPV='1797711069';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
