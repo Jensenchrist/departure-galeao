@@ -889,7 +889,7 @@ body.cbar.glass #yard,body.cbar.glass #mxp{padding-bottom:calc(var(--panh,0px) +
 .yd-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 .yc{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;border-radius:12px;background:#151515;border:2px solid #2a2a2a;color:#fff;min-height:96px}
 .yc .yc-n{position:absolute;left:6px;top:4px;font-family:Doto,monospace;font-weight:900;font-size:16px;color:var(--y)}
-.yc .ico{width:30px;height:30px;border-radius:7px;margin:12px 0 4px}
+.yc .ico{width:30px;height:30px;border-radius:7px;margin:12px 0 4px}.yc .lg.yc-lg{position:absolute;top:7px;right:7px;width:40px;height:20px;padding:2px 3px;border-radius:5px;object-fit:contain;box-sizing:border-box}
 .yc b{font-size:12px;font-weight:800}.yc small{font-size:10px;color:var(--g);margin-top:1px}
 .yc i{position:absolute;left:0;bottom:0;height:4px;background:var(--y)}
 .yc.empty{opacity:.35}.yc.empty .ico{background:#444}
@@ -1577,7 +1577,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797706831';
+var APPV='1797708264';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3965,7 +3965,7 @@ function drawYard(){
       else{st='idle';t='parado'}}
     else if(f&&['inbound','approach','holding','arriving','moving'].includes(f.state)){st='in';t=f.state==='arriving'||f.state==='moving'?'taxiando':Math.max(0,Math.ceil(f.eta-now))+' min'}
     else if(f&&['departing','lineup'].includes(f.state)){st='go';t='saindo'}
-    return `<button class="yc ${st}" data-st="${s.n}" ${f&&f.state==='parked'?'':'disabled'}><span class="yc-n">${sn(s.n)}</span>${ic('plane')}<b>${f&&f.prio?'⚡':''}${f?f.depNo:'—'}</b><small>${pc?pc+' · ':''}${t}</small>${pc?`<i style="width:${pc}"></i>`:''}</button>`}).join('');
+    return `<button class="yc ${st}" data-st="${s.n}" ${f&&f.state==='parked'?'':'disabled'}><span class="yc-n">${sn(s.n)}</span>${f&&LOGO[f.al]?logo(f.al,'yc-lg'):''}${ic('plane')}<b>${f&&f.prio?'⚡':''}${f?f.depNo:'—'}</b><small>${pc?pc+' · ':''}${t}</small>${pc?`<i style="width:${pc}"></i>`:''}</button>`}).join('');
   $('ydSum').textContent=`${busyN}/${STANDS.length} ocupados`;
 }
 $('ydX').addEventListener('click',()=>openYard(false));
