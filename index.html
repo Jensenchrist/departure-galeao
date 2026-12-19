@@ -629,6 +629,7 @@ body.land #hud .mclock{transform:none}
 #fltPg{display:none}
 body.two #fltPg #fpCount{display:none}
 .fb{background:#08080a;border-radius:18px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #222}
+.fb-k{display:flex;gap:6px;padding:7px 8px;background:#101013;position:sticky;top:0;z-index:2}.fb-k button{flex:1;min-width:0;height:32px;border-radius:999px;border:0;background:#222327;color:#aaa;font:800 12.5px system-ui,sans-serif;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px}.fb-k button em{font-style:normal;font-size:11px;opacity:.7}.fb-k button.on{background:var(--y);color:#111}.fb-k button.on em{opacity:.8}.board .fb-c:has(.fb-cn){display:flex!important;align-items:center;min-width:0}.fb-cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;min-width:0}.fb-int{flex:none;display:inline-block;margin-left:6px;padding:1px 5px;border-radius:5px;background:#2a3a55;color:#9cc4ff;font:800 9.5px system-ui,sans-serif;font-style:normal;vertical-align:2px;letter-spacing:.3px}.fb-int.rem{background:#4a3416;color:#ffc46b}.fb.fb-sd .fb-th{top:46px}
 .fb-tabs{display:flex;gap:6px;padding:8px;background:#141417}.fb-tabs button{flex:1;height:36px;border-radius:12px;border:0;background:#222327;color:#aaa;font:800 14px system-ui,sans-serif}
 .fb-tabs button.on{background:var(--y);color:#111}.fb-tabs #fpX{flex:none;width:36px;font-size:22px;color:var(--y);position:static}
 .fb-hd{display:flex;align-items:center;gap:12px;padding:10px 12px 4px;background:linear-gradient(180deg,#3a3b40,#2a2b2f)}
@@ -1576,7 +1577,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797681337';
+var APPV='1797706831';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3117,14 +3118,19 @@ var boardSig='';
 function boardList(arr){return flights.filter(f=>f.state!=="old"&&(arr?(f.sched>=now-240&&f.sched<=now+720&&!f.pre):(f.state!=="diverted"&&f.depSched>=now-180&&f.depSched<=now+720))).sort((a,b)=>arr?a.sched-b.sched:a.depSched-b.depSched).slice(0,45)}
 // quadro do painel lateral no mesmo estilo dos painéis do aeroporto (Chegadas/Partidas)
 var boardHTML='';
+/* filtro Todos · Nacionais · Internacionais (os dois quadros) */
+var BK='all';
+function kTabs(n,i){const t=(k,l,c)=>`<button type="button" data-k="${k}" class="${BK===k?'on':''}">${l}<em>${c}</em></button>`;return `<div class="fb-k">${t('all','Todos',n)}${t('nat','Nacionais',n-i)}${t('int','Internacionais',i)}</div>`}
+function kTag(f){if(!isIntl(f))return '';const s=f.stand&&STANDS[f.stand-1];if(BK==='int'&&!(s&&s.remote))return '';return `<i class="fb-int${s&&s.remote?' rem':''}">${s&&s.remote?'REM':'INT'}</i>`}
+
 var stTC=t=>{const m={'NO HORÁRIO':'No horário','NO PORTÃO':'No portão','EM VOO':'Em voo','EM ESPERA':'Em espera','NA CABECEIRA':'Cabeceira','SEM VAGA':'Sem vaga'};return m[t]||t.charAt(0)+t.slice(1).toLowerCase()};
 function buildBoard(){boardHTML='';updateBoard()}
 function updateBoard(){
-  const arr=tab==="arr";rowsTab=tab;let list=boardList(arr);{const pst=f=>arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15),k=list.filter(pst).length;if(k>3)list=list.filter(f=>!pst(f)).length?[...list.filter(pst).slice(-3),...list.filter(f=>!pst(f))]:list.slice(-3)}boardSig=list.map(f=>f.i).join(',');
-  let h=`<div class="fb fb-sd"><div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${arr?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>`;
+  const arr=tab==="arr";rowsTab=tab;let list=boardList(arr);const bAll=list,bInt=list.filter(isIntl).length;if(BK==='nat')list=list.filter(f=>!isIntl(f));else if(BK==='int')list=list.filter(isIntl);{const pst=f=>arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15),k=list.filter(pst).length;if(k>3)list=list.filter(f=>!pst(f)).length?[...list.filter(pst).slice(-3),...list.filter(f=>!pst(f))]:list.slice(-3)}boardSig=list.map(f=>f.i).join(',');
+  let h=`<div class="fb fb-sd">${kTabs(bAll.length,bInt)}<div class="fb-r fb-th"><span class="fb-t">Hora</span><span class="fb-c">${arr?'Origem':'Destino'}</span><span class="fb-v">Voo</span><span class="fb-p">Portão</span><span class="fb-s">Status</span></div>`;
   list.forEach((f,i)=>{const [st,c]=arr?arrStatus(f):depStatus(f),cc={bad:'r',hot:'y',ok:'g'}[c]||'',no=arr?f.arrNo:f.depNo;
     const past=arr?(f.tPark!=null&&now>=f.tPark+30):(f.state==="gone"&&now>=f.tOff+15);
-    h+=`<button class="row fb-r${i%2?' alt':''}${past?' past':''}${sel&&sel.i===f.i?' x':''}" data-f="${f.i}"><span class="fb-t">${fmt(arr?f.sched:f.depSched)}</span><span class="fb-c">${CITY[arr?f.ap:dA(f)]||(arr?f.ap:dA(f))}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${no.slice(0,2)}</i>`}<b>${no.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}</span></button>`});
+    h+=`<button class="row fb-r${i%2?' alt':''}${past?' past':''}${sel&&sel.i===f.i?' x':''}" data-f="${f.i}"><span class="fb-t">${fmt(arr?f.sched:f.depSched)}</span><span class="fb-c"><b class="fb-cn">${CITY[arr?f.ap:dA(f)]||(arr?f.ap:dA(f))}</b>${kTag(f)}</span><span class="fb-v">${logo(f.al,'fb-lg')||`<i class="fb-cd">${no.slice(0,2)}</i>`}<b>${no.slice(2)}</b></span><span class="fb-p">${f.stand?sn(f.stand):'---'}</span><span class="fb-s ${cc}">${stTC(st)}</span></button>`});
   h+='</div>';if(h!==boardHTML){boardHTML=h;board.innerHTML=h}
 }
 
@@ -3707,7 +3713,7 @@ document.querySelectorAll('.tab[data-t]').forEach(b=>b.addEventListener('click',
   tab=b.dataset.t;sel=null;side.classList.remove('showDetail');side.classList.add('open');setTabs();drawUI();
   const r=board.querySelector('.row:not(.past)');board.scrollTop=r?r.offsetTop-40:0;
 }));
-board.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;detailMode='data';sel=flights[+r.dataset.f];dirty=true});
+board.addEventListener('click',e=>{const kb=e.target.closest('.fb-k button');if(kb){BK=kb.dataset.k;boardHTML='';updateBoard();return}const r=e.target.closest('.row');if(!r)return;detailMode='data';sel=flights[+r.dataset.f];dirty=true});
 detail.addEventListener('click',e=>{
   if(e.target.closest('#back')){detailMode='data';sel=null;side.classList.remove('showDetail');dirty=true}
   if(e.target.closest('#swap')){tab=tab==="arr"?"dep":"arr";setTabs();dirty=true}
@@ -3872,9 +3878,10 @@ function drawFlt(ap,rd,bk){
   const num=f=>{const n=FBT==='arr'?f.arrNo:f.depNo;return n.slice(2)},code=f=>(FBT==='arr'?f.arrNo:f.depNo).slice(0,2);
   const A=FBT==='arr';let L;
   if(A)L=flights.filter(f=>f.cls&&f.eta!=null&&(['inbound','approach','holding','arriving','diverted'].includes(f.state)||(f.state==='parked'&&f.eta>now-25)))
-        .sort((a,b)=>a.eta-b.eta).slice(0,30);
+        .sort((a,b)=>a.eta-b.eta);
   else L=flights.filter(f=>f.cls&&f.depSched!=null&&(['parked','departing','lineup','takeoff','moving','toHg','fromHg','hangar'].includes(f.state)||(['inbound','approach','holding','arriving'].includes(f.state)&&f.depSched-now<240)))
-        .sort((a,b)=>a.depSched-b.depSched).slice(0,30);
+        .sort((a,b)=>a.depSched-b.depSched);
+  const nAll=L.length,nInt=L.filter(isIntl).length;if(BK==='nat')L=L.filter(f=>!isIntl(f));else if(BK==='int')L=L.filter(isIntl);L=L.slice(0,30);
   const st=f=>{
     if(A){if(f.emerg)return ['MAYDAY','r'];if(f.state==='diverted')return ['Alternado','r'];if(f.state==='holding')return ['Em espera','r'];
       if(f.state==='approach')return [f.stand?'Aproximação':'Sem posição',f.stand?'y':'r'];if(f.state==='arriving')return [now<f.eta?'Pousando':'Taxiando','g'];
@@ -3896,7 +3903,7 @@ function drawFlt(ap,rd,bk){
     return `<div class="fc${need?' need':''}${FBX===f.i?' x':''}" data-a="row" data-f="${f.i}"><div class="fc-i"><div class="fc-h">${logo(f.al,'fc-lg')||`<i class="fb-cd">${code(f)}</i>`}<b>${no}</b></div><div class="fc-d"><span class="fc-t">${fmt(A?f.eta:f.depSched)}</span><span class="fc-c">${CITY[f.ap]||f.ap}</span></div><span class="fc-s ${c}">${t}</span></div><button type="button" class="fc-g${f.stand?'':' no'}"${gA?` data-a="${gA}" data-f="${f.i}"`:''}><small>${A?'Portão':'Portão'}</small><b>${f.stand?sn(f.stand):'--'}</b></button></div>`+(FBX===f.i&&a?`<div class="fb-a">${a}</div>`:'')};
   const msg=A?'Escolha a posição antes do pouso · <i>Pick stand before landing</i>':'Partida após os serviços · <i>Departure after ground services</i>';
   $('fltList').innerHTML=`<div class="fb">
-    <div class="fb-tabs"><button data-a="tab" data-t="arr" class="${A?'on':''}">Chegadas</button><button data-a="tab" data-t="dep" class="${A?'':'on'}">Partidas</button><button id="fpX" aria-label="Fechar">×</button></div>
+    <div class="fb-tabs"><button data-a="tab" data-t="arr" class="${A?'on':''}">Chegadas</button><button data-a="tab" data-t="dep" class="${A?'':'on'}">Partidas</button><button id="fpX" aria-label="Fechar">×</button></div>${kTabs(nAll,nInt)}
     <div class="fb-hd"><span class="fb-ic">${A?'<svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zm7.18-5.73 4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85z"/></svg>'}</span>
       <div><b>${A?'Chegadas':'Partidas'}</b><small>${A?'Arrivals':'Departures'}</small></div></div>
     <div class="fb-clk">${fmt(now)}</div><div class="fb-msg">${msg}</div>
@@ -3906,6 +3913,7 @@ function drawFlt(ap,rd,bk){
 }
 $('fltPg').addEventListener('click',e=>{if(e.target.closest('#fpX')||e.target===$('fltPg'))openFlt(false)});
 $('fltList').addEventListener('click',e=>{
+  const kb=e.target.closest('.fb-k button');if(kb){BK=kb.dataset.k;FBX=null;drawFlt();return}
   const b=e.target.closest('[data-a]');if(!b)return;const f=flights[+b.dataset.f],a=b.dataset.a;
   if(a==='tab'){FBT=b.dataset.t;FBX=null;drawFlt();return}
   if(a==='row'){FBX=FBX===f.i?null:f.i;drawFlt();return}

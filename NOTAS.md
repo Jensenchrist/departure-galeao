@@ -290,3 +290,7 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Alitalia: GIG–Milão (MXP) ter/qui/sáb 07:35 e GIG–Veneza via Roma (VCE, escala em FCO, `VIA`) dom/qua 08:40.
 - Partidas: avião não sai mais antes da hora — embarque (malas e passageiros) só começa perto do horário e `isReady` exige no máximo 10 min de antecedência.
 - Faixa do pátio sem encontro de frente (19/12): pousos andam pela taxiway entre as pistas e entram no pátio pelo conector mais perto do portão (vento 10: meio ou baixo; vento 28: alto ou baixo); esperam na beira (x 371) se houver alguém no sentido contrário (`laneSpan`/`laneOpp`, `P.lk`). Pushback, hangar (ida e volta) e troca de portão também só começam com a faixa livre no sentido contrário; dois pushbacks opostos: sai o mais antigo. Pouso espera no alto se a saída da pista ainda tem fila (`exitBusy`).
+
+## Abas Todos · Nacionais · Internacionais (dez/2026)
+- Quadro lateral (`updateBoard`) e painel de voos (`drawFlt`) têm o filtro `BK` ('all'|'nat'|'int') via `kTabs()`, com contagem. Critério: `isIntl(f)`.
+- Selo `kTag(f)`: INT (azul) ou REM (laranja, internacional em posição remota). Some na aba Internacionais, exceto REM.
