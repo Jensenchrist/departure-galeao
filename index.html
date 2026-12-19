@@ -1576,7 +1576,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797212478';
+var APPV='1797681337';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -2293,12 +2293,14 @@ var segsAlong=(pts,v,segs)=>{let prev=pts[0];for(const q of pts.slice(1)){const 
 /* mapa com 2 pistas: pousa na pista de fora (B, x 57); com vento 10 sai pelo conector de baixo direto para o pátio;
    com vento 28 sai no conector do meio, sobe pela taxiway entre as pistas, cruza a pista de decolagem (A) no alto e desce pela faixa do pátio */
 function landingPathD(f,r,s){
-  const g=LAY.G[0],gb=LAY.G[1],A=LAY.arr,RA=A.ra,down=r==="10",dir=down?1:-1,td=gb.th[r]+dir*110,c=A.exit[r],p=parkPos(f,s);
-  // vento 28: portões ao sul do conector do meio recebem o avião pela taxiway entre as pistas e pelo conector de baixo (sobem a faixa junto com quem sai);
-  // os do norte cruzam a pista de decolagem no alto e descem a faixa
-  const sul=!down&&s.y>g.conn[1];
-  let raw=down?[[RA,c-dir*90],[RA,c],[g.lane,c],[g.lane,s.y]]:sul?[[RA,c-dir*90],[RA,c],[A.mt,c],[A.mt,A.exit["10"]],[g.lane,A.exit["10"]],[g.lane,s.y]]:[[RA,c-dir*90],[RA,c],[A.mt,c],[A.mt,A.uy],[g.lane,A.uy],[g.lane,s.y]];
-  if(Math.abs(s.y-raw[raw.length-2][1])<20)raw.pop();   // vaga em frente ao conector: segue reto
+  const g=LAY.G[0],gb=LAY.G[1],A=LAY.arr,RA=A.ra,down=r==="10",dir=down?1:-1,td=gb.th[r]+dir*110,c=A.exit[r],p=parkPos(f,s),L=g.lane,MT=A.mt;
+  /* quem chega anda pela taxiway entre as pistas e só entra no pátio pelo conector mais perto do portão (fica o mínimo possível na faixa do pátio).
+     vento 10: conector do meio ou de baixo (o de cima é das decolagens); vento 28: conector de cima ou de baixo (o do meio é das decolagens) */
+  const Y={top:A.uy,mid:A.exit["28"],bot:A.exit["10"]},opts=down?['mid','bot']:['top','bot'];
+  const pick=opts.sort((a,b)=>Math.abs(Y[a]-s.y)-Math.abs(Y[b]-s.y))[0],cy=Y[pick];
+  const raw=[[RA,c-dir*90],[RA,c],[MT,c]];if(Math.abs(cy-c)>1)raw.push([MT,cy]);
+  raw.push([L-75,cy],[L,cy],[L,s.y]);   // espera na beira do pátio (L-75) se a faixa estiver ocupada no sentido contrário
+  if(Math.abs(s.y-cy)<20)raw.pop();
   const last=raw[raw.length-1],pre=[last[0]+(p[0]-last[0])*.6,s.y];
   const pts=fillet([...raw,pre],55);
   const segs=[{b:[RA,td],d:1.6,s0:1.9,s:1,a0:1,al:0},{b:pts[0],d:Math.max(.9,Math.abs(pts[0][1]-td)/480),e:'out'}];
@@ -2306,13 +2308,29 @@ function landingPathD(f,r,s){
   segs.push({b:p,d:Math.max(.2,dist(pts[pts.length-1],p)/150),e:'out'});
   const P=mkPath([RA,down?-320:H+320],segs,now,down?180:0);f.g='A';
   {const k=P.segs.findIndex((x,i)=>i>1&&x.b[0]>RA+45);P.offRwy=k>=0?P.segs[k].t+P.segs[k].d:P.segs[2].t+P.segs[2].d}
-  if(!down&&!sul){// cruzamento da pista de decolagem: espera na linha de espera se alguém estiver decolando
-    const kA=P.segs.findIndex((x,i)=>i>1&&x.b[0]>=A.xHold&&Math.abs(x.b[1]-A.uy)<40),kB=P.segs.findIndex((x,i)=>i>kA&&x.b[0]>=A.xClear);
+  if(pick!=='bot'){// cruza a pista de decolagem: espera na linha de espera se alguém estiver decolando
+    const kA=P.segs.findIndex((x,i)=>i>1&&x.b[0]>=A.xHold),kB=P.segs.findIndex((x,i)=>i>kA&&x.b[0]>=A.xClear);
     if(kA>0&&kB>kA){const tA=P.segs[kA].t,w=Math.max(0,(runwayFree.A||0)-tA+.15);
       if(w>0){for(const x of P.segs)if(x.t>=tA-1e-6)x.t+=w;P.end+=w}
       P.xk=[kA,kB]}}
+  {const kE=P.segs.findIndex((x,i)=>i>1&&x.b[0]>=L-76);if(kE>0)P.lk={k:kE,y0:cy,y1:s.y}}
   return P;
 }
+/* faixa do pátio (mão dupla, uma só): nunca dois aviões se encontrando de frente.
+   laneOpp = alguém na faixa (ou saindo de um portão para ela) andando no sentido contrário dentro do trecho y0→y1 */
+// saída da pista de pouso ainda ocupada por quem acabou de pousar (fila na taxiway): o próximo espera no alto antes de pousar
+function exitBusy(r){const A=LAY.arr,ey=A.exit[r];return !!flights&&flights.some(o=>{if(o.state!=='arriving'||!o.path||now<o.path.offRwy-.3)return false;const q=pose(o);return q&&q.x<A.mt+70&&Math.abs(q.y-ey)<170})}
+function laneSpan(o){// trecho da faixa do pátio que o avião ainda vai percorrer (y mín/máx e sentido)
+  const L=LAY.G[0].lane,P=o.path;if(!P||!P.segs)return null;let ys=[];const q=pose(o);if(q&&Math.abs(q.x-L)<6)ys.push(q.y);
+  for(const g of P.segs){if(g.t+g.d<now)continue;if(g.b&&Math.abs(g.b[0]-L)<4)ys.push(g.b[1])}
+  if(o.state==='arriving'&&P.lk&&now<P.segs[P.lk.k].t)ys=[P.lk.y0,P.lk.y1];   // ainda não entrou: o trecho que vai usar
+  if(ys.length<2)return null;const d=Math.sign(ys[ys.length-1]-ys[0]);if(!d)return null;return {lo:Math.min(...ys),hi:Math.max(...ys),d}}
+function laneOpp(f,y0,y1){if(!LAY.dual||!flights)return false;const d=Math.sign(y1-y0)||1,lo=Math.min(y0,y1)-60,hi=Math.max(y0,y1)+60;
+  for(const o of flights){if(o===f||!o.path||!['departing','moving','toHg','fromHg','arriving'].includes(o.state))continue;
+    if(o.state==='arriving'&&o.path.lk&&now<o.path.segs[o.path.lk.k].t+.01)continue;   // pouso que ainda não entrou na faixa (ou está esperando na beira) não reserva nada
+    if(o.state==='departing'&&now<(o.path.pbEnd||0)&&!o._pbOK)continue;                // pushback que ainda não começou também não
+    const sp=laneSpan(o);if(!sp||sp.d*d>=0)continue;if(sp.hi>=lo&&sp.lo<=hi)return true}
+  return false}
 // janela em que algum pouso está cruzando a pista de decolagem
 var xingBusy=(t0,t1)=>!!flights&&flights.some(o=>o.state==='arriving'&&o.path&&o.path.xk&&(()=>{const P=o.path,a=P.segs[P.xk[0]].t-.1,b=P.segs[P.xk[1]].t+P.segs[P.xk[1]].d+.1;return b>t0&&a<t1})());
 function landingPath(f,r,s){
@@ -2438,6 +2456,8 @@ function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
   // mapa de 2 pistas: quem vai cruzar a pista de decolagem espera na linha de espera enquanto houver decolagem rolando ou a pista reservada
   if(LAY.dual)for(const f of flights){if(f.state!=='arriving'||!f.path||!f.path.xk)continue;const tA=f.path.segs[f.path.xk[0]].t;
     if(now>=tA-.02&&now<=tA+dt+.02&&(now<(runwayFree.A||0)||flights.some(o=>o.state==='takeoff'&&(()=>{const q=pose(o);return q&&q.y>LAY.arr.uy-40&&q.y<H})())))holdPath(f,dt)}
+  if(LAY.dual)for(const f of flights){if(f.state!=='arriving'||!f.path||!f.path.lk)continue;const z=f.path.lk,t0=f.path.segs[z.k].t;
+    if(now>=t0-.02&&now<=t0+dt+.02&&laneOpp(f,z.y0,z.y1))holdPath(f,dt)}
   const G=[];for(const f of flights){if(!f.path||!['arriving','departing','moving','toHg','fromHg','lineup'].includes(f.state))continue;
     const q=pose(f);if(!q)continue;const g=gid(f.g||'A');if(LAY.dual?((Math.abs(q.x-g.rx)<45&&q.y<g.th['28']+100)||Math.abs(q.x-LAY.arr.ra)<45):Math.abs(q.x-g.rx)<45)continue;   // na pista não entra na conta
     const sp=spr(f)[f.cls-1],pb=f.state==='departing'&&now<(f.path.pbEnd||0);
@@ -2455,6 +2475,12 @@ function taxiSep(dt){if(!LAY.land||!flights||dt<=0)return;
         if(!A.pb&&B.pbGo&&B.Z){const zx=B.Z[0]-A.q.x,zy=B.Z[1]-A.q.y,za=zx*vx+zy*vy,zl=Math.abs(zx*vy-zy*vx);
           if(za>-B.L*.3&&za<A.L/2+B.L+60&&zl<(A.Wd+B.Wd)*.6)add(A,B)}}}
     // pushback ainda não começou: espera a faixa ficar livre antes de empurrar
+    if(LAY.dual&&A.pb&&!A.pbGo&&A.f.stand){const st=STANDS[A.f.stand-1],g0=LAY.G[0],cD=A.f.rwy==='28'?g0.conn[g0.conn.length-1]:g0.conn[0];
+      let w=laneOpp(A.f,st.y,cD);
+      if(!w)for(const B of G){if(B===A||!B.pb||B.pbGo||B.f.i>A.f.i||!B.f.stand)continue;   // dois pushbacks em sentidos contrários: sai o mais antigo
+        const sb=STANDS[B.f.stand-1],cB=B.f.rwy==='28'?g0.conn[g0.conn.length-1]:g0.conn[0],dA=Math.sign(cD-st.y),dB=Math.sign(cB-sb.y);
+        if(dA*dB<0&&Math.max(st.y,cD)+60>=Math.min(sb.y,cB)&&Math.min(st.y,cD)-60<=Math.max(sb.y,cB)){w=true;break}}
+      if(w){const B=G.find(B=>B!==A)||A;add(A,B);continue}}
     if(A.pb&&!A.pbGo&&A.Z)for(const B of G){if(B===A)continue;let d=Math.hypot(B.q.x-A.Z[0],B.q.y-A.Z[1]);if(B.pb&&B.Z)d=Math.min(d,Math.hypot(B.Z[0]-A.Z[0],B.Z[1]-A.Z[1]));let e=1e9;for(const P of A.P||[]){e=Math.min(e,Math.hypot(B.q.x-P[0],B.q.y-P[1]));if(B.pb&&B.P)for(const Q of B.P)e=Math.min(e,Math.hypot(Q[0]-P[0],Q[1]-P[1]))}if(d<A.L/2+B.L/2+90||e<A.L/2+B.L/2+30){add(A,B);break}}}
   // T2: o trecho da faixa ao sul do conector (portões B) é mão única por vez — quem sai do T2 tem a vez até passar o cruzamento;
   // quem vem para o cruzamento espera antes dele, e o pushback no T2 só começa sem ninguém entrando no trecho
@@ -2632,6 +2658,7 @@ function step(){
         if(!f.emerg&&left<=8){f.emerg=true;score.emerg++;toast(`MAYDAY · ${f.arrNo} com pouco combustível!`);if(pk('mayday')!=='off'&&now-(lastMay||-99)>20){lastMay=now;play(pk('mayday'),{dur:2})}}
         else if(f.emerg&&left<=-4)divert(f);
         dirty=true}
+      else if(LAY.dual&&exitBusy(activeRwy())){f.eta=now+.8}
       else if(now<(runwayFree[LAY.dual?'B':grpOf(STANDS[f.stand-1]).id]||0)){f.eta=runwayFree[LAY.dual?'B':grpOf(STANDS[f.stand-1]).id]+1.3}
       else if(LAY.land&&!LAY.dual&&flights.some(o=>o.state==='lineup'&&!(o.hq>0)&&(!o.path||now>=o.path.end)&&now-(o.tLine||now)>2&&(o.g||'A')===grpOf(STANDS[f.stand-1]).id)){f.eta=now+2.6}
       else{f.rwy=r;f.path=landingPath(f,r,STANDS[f.stand-1]);f.state="arriving";runwayFree[LAY.dual?'B':f.g]=f.path.offRwy+.2;jet("approach");dirty=true}
@@ -2702,7 +2729,8 @@ var hgEntry=(g,hy)=>nearest(g.entry||g.conn,hy);
 function rwyBlock(f,P,pt){const g=grpOf(STANDS[0]);let t=now;for(const x of P.segs){t=x.t+x.d;if(Math.abs(x.b[0]-pt[0])<.5&&Math.abs(x.b[1]-pt[1])<.5)break}
   const id=f.g||g.id||'A';runwayFree[id]=Math.max(runwayFree[id]||0,t+.2)}
 function hgRoute(f,from,to,y0,y1){const g=LAY.G[0],c=nearest(g.conn,(y0+y1)/2);return [[g.lane,y0],[g.lane,c],[g.twy,c],[g.twy,y1]]}
-function toHangarV(f){if(LAY.dual&&flights.some(o=>o!==f&&['fromHg','toHg'].includes(o.state)))return false;const s=STANDS[f.stand-1],g=grpOf(s);const fr=LAY.hgV.map((v,k)=>k).filter(k=>!hgBusy(k)).sort((a,b)=>Math.abs(LAY.hgV[a].door-s.y)-Math.abs(LAY.hgV[b].door-s.y));if(!fr.length)return false;
+function toHangarV(f){if(LAY.dual&&flights.some(o=>o!==f&&['fromHg','toHg'].includes(o.state)))return false;const s=STANDS[f.stand-1],g=grpOf(s);
+  if(LAY.dual&&laneOpp(f,s.y,LAY.hgJ))return false;const fr=LAY.hgV.map((v,k)=>k).filter(k=>!hgBusy(k)).sort((a,b)=>Math.abs(LAY.hgV[a].door-s.y)-Math.abs(LAY.hgV[b].door-s.y));if(!fr.length)return false;
   const i=fr[0],v=LAY.hgV[i],a=parkPos(f,s),b=hgPos(f,i),hd=headOf(s);s.res=null;f.stand=null;f.hg=i;
   // empurra até a faixa do pátio, segue a linha amarela e entra de bico no hangar
   const L=spr(f)[f.cls-1][1]*PS(),ap=[v.x,v.door-v.dir*(L+40)],pa=s.ax?pushB(f,s):pushArc(f,s,v.dir<0?-1:1,pbR(f)),segs=pa.segs;
@@ -2717,7 +2745,8 @@ function toHangar(f){if(LAY.hgV)return toHangarV(f);const s=STANDS[f.stand-1],g=
   const segs=[{b:[g.lane,s.y],d:1,e:'io',h:hd}];let prev=[g.lane,s.y];
   for(const q of [[g.lane,e],[g.twy,e],[g.rx,e],[g.rx,hy],ap]){const d=dist(prev,q);if(d>1)segs.push({b:q,d:Math.max(.2,d/260)});prev=q}
   segs.push({b,d:Math.max(.3,dist(prev,b)/110),e:'out'});f.path=mkPath(a,segs,now,hd);rwyBlock(f,f.path,ap);f.state='toHg';f.svs=null;dirty=true;return true}
-function fromHangar(f){if(LAY.dual&&flights.some(o=>o!==f&&['fromHg','toHg'].includes(o.state)))return false;   // um de cada vez na frente dos hangares
+function fromHangar(f){if(LAY.dual&&flights.some(o=>o!==f&&['fromHg','toHg'].includes(o.state)))return false;
+  if(LAY.dual){const fr0=STANDS.filter(x=>x.res==null&&fits(x,f)).sort((a,b)=>b.y-a.y)[0];if(fr0&&laneOpp(f,LAY.hgJ,fr0.y))return false}   // um de cada vez na frente dos hangares
   const fr=STANDS.filter(x=>x.res==null&&fits(x,f)).sort((a,b)=>(a.remote?1:0)-(b.remote?1:0)||a.max-b.max);const s=fr[0];if(!s)return false;
   if(LAY.hgV){const g=grpOf(s),v=LAY.hgV[f.hg],a=hgPos(f,f.hg),L=spr(f)[f.cls-1][1]*PS(),hd=hgHd(f.hg),o=[v.x,v.door-v.dir*(L+40)];s.res=f.i;f.stand=s.n;
     // sai de ré do hangar e volta pela faixa do pátio
@@ -2768,6 +2797,7 @@ function assign(f,s){
 var tMsg=(s,f)=>s.t2?`${sn(s.n)} é Terminal 2 · só voos internacionais`:`${f.arrNo||f.depNo} é internacional · vai para o Terminal 2 ou para uma remota`;
 function moveTo(f,s){
   if(s.n===f.stand){assignFor=null;dirty=true;return}
+  if(LAY.dual&&f.stand&&laneOpp(f,STANDS[f.stand-1].y,s.y)){if(!camp.auto)toast('Faixa do pátio ocupada no sentido contrário · tente em instantes');return}
   if(!okT(s,f))return toast(tMsg(s,f));if(!fits(s,f.cls))return toast(`Posição ${sn(s.n)} não serve: ${f.depNo} é classe ${f.cls}`);
   if(s.res!=null)return toast(`Posição ${sn(s.n)} está ocupada`);
   const old=STANDS[f.stand-1];
