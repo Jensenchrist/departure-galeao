@@ -1580,7 +1580,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797711069';
+var APPV='1797780781';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1684,6 +1684,7 @@ chk();document.addEventListener('visibilitychange',function(){if(!document.hidde
     <button class="mb" id="mixBtn2" aria-label="Mixer de som"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span></button>
     <button class="mb" id="saveBtn2" aria-label="Salvar jogo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z"/></svg></span></button>
     <button class="mb" id="loadBtn2" aria-label="Carregar jogo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span></button>
+    <button class="mb" id="dateBtn2" aria-label="Data de hoje" hidden></button>
     <button class="mb" id="homeBtn2" aria-label="Início"><span class="ico"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span></button>
   </nav>
 </div>
@@ -4672,6 +4673,24 @@ $('closeSide').addEventListener('click',()=>{side.classList.remove('open');sel=n
 $('snd1').addEventListener('click',()=>setSound(!soundOn));
 /* ---------- salvar campanha: 5 posições + automático ---------- */
 var AUTO_KEY='departure_save_v1',SLOT_KEY=n=>'departure_slot_'+n;
+/* Ajustes › Data de hoje: leva a data do calendário do jogo para o dia real, sem mexer no progresso (dinheiro, acordos, frota, histórico) */
+function resetDate(){
+  const td=new Date(),today=new Date(td.getFullYear(),td.getMonth(),td.getDate()),dd=dayOf(now),cur=dateOf(dd);
+  const same=cur.getFullYear()===today.getFullYear()&&cur.getMonth()===today.getMonth()&&cur.getDate()===today.getDate();
+  const fmtD=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+  if(same){toast('A data do jogo já é a de hoje');return}
+  const b=$('dateBtn2');
+  if(!b.dataset.ask){b.dataset.ask=1;toast(`Jogo em ${fmtD(cur)}. Toque de novo para voltar a ${fmtD(today)} (o progresso não muda)`);clearTimeout(b._t);b._t=setTimeout(()=>{delete b.dataset.ask},5000);return}
+  delete b.dataset.ask;
+  camp.t0=today.getTime()-dd*864e5;
+  // os voos que ainda não chegaram dependem do dia da semana: refaz a grade de hoje (a partir de 1h) e dos próximos dias
+  flights.forEach((f,i)=>{if(f&&f.state==='inbound'&&f.sched>=now+60){if(f.stand!=null){const st=STANDS[f.stand-1];if(st&&st.res===f.i)st.res=null}flights[i]={i,state:'old',sched:f.sched,depSched:f.depSched}}});
+  for(const ln of LINES)if(runs(ln,dd)&&dd*1440+ln.arr>=now+60)mkRot(ln,dd);
+  for(let d=dd+1;d<=camp.gen;d++)for(const ln of LINES)if(runs(ln,d))mkRot(ln,d);
+  rowsTab=null;boardHTML='';dirty=true;try{drawLights()}catch(e){}
+  toast('Data do jogo: '+fmtD(dateOf(dd)));
+}
+$('dateBtn2').addEventListener('click',resetDate);
 function snapshot(){return {v:2,diff:DIFF,camp,storms,dayOver,now,speed,ROT,runwayFree,score,stands:STANDS.map(x=>x.res),flights:flights.map(f=>f.state==='gone'?{...f,path:null}:{...f}),at:Date.now()}}
 function writeKey(k,manual){
   if(SPEC)return true;
@@ -5185,7 +5204,7 @@ loadLogos();setInterval(loadLogos,60000);
     ajustes:{t:'Ajustes',sec:[
       {h:'Velocidade',it:[{n:'Normal',s:'#ovOpt [data-sp="1"]',tx:'1×'},{n:'Rápido',s:'#ovOpt [data-sp="10"]',tx:'10×'},{n:'Turbo',s:'#ovOpt [data-sp="60"]',tx:'60×'}]},
       {h:'Som',it:[{n:'Som',s:'#sndE'},{n:'Mixer',s:'#mixBtn2',x:1,r:1}]},
-      {h:'Jogo',it:[{n:'Salvar',s:'#saveBtn2',x:1,r:1},{n:'Carregar',s:'#loadBtn2',x:1,r:1},{n:'Reiniciar',s:'#rstE',x:1,sv:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'},{n:'Início',s:'#homeBtn2',x:1}]}
+      {h:'Jogo',it:[{n:'Salvar',s:'#saveBtn2',x:1,r:1},{n:'Carregar',s:'#loadBtn2',x:1,r:1},{n:'Data de hoje',s:'#dateBtn2',sv:'<svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>'},{n:'Reiniciar',s:'#rstE',x:1,sv:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'},{n:'Início',s:'#homeBtn2',x:1}]}
     ]}
   };
   SUBS.radio={t:'Rádio',sec:[

@@ -294,3 +294,7 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 ## Abas Todos · Nacionais · Internacionais (dez/2026)
 - Quadro lateral (`updateBoard`) e painel de voos (`drawFlt`) têm o filtro `BK` ('all'|'nat'|'int') via `kTabs()`, com contagem. Critério: `isIntl(f)`.
 - Selo `kTag(f)`: INT (azul) ou REM (laranja, internacional em posição remota). Some na aba Internacionais, exceto REM.
+
+## Ajustes › Data de hoje (dez/2026)
+- `resetDate()` (botão escondido `#dateBtn2`, item no submenu Ajustes › Jogo). Move `camp.t0` para que o dia atual do jogo caia na data real; não mexe em dinheiro, acordos, frota nem histórico (as datas do histórico acompanham). Dois toques para confirmar (5 s).
+- Como `runs()` depende do dia da semana, os voos `inbound` com chegada a partir de +1 h são trocados por `old` e a grade de hoje e dos dias já gerados é refeita (`mkRot`). Vagas reservadas por voos removidos são liberadas.
