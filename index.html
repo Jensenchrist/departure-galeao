@@ -1580,7 +1580,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797780781';
+var APPV='1797780958';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -1805,7 +1805,7 @@ var FLEETR={
  DL:["767-300ER","A330-900","A350-900"],
  AC:["787-9","A330-300","777-300ER"],
  CM:["737-800","737 MAX 9"],
- AV:["A320","A320neo","787-8"],
+ AV:["A319","A320","A320neo","A330-200","787-8"],
  H2:["A320neo","A321neo"],
  JA:["A320","A320neo","A321neo"],
  AM:["E190","737 MAX 8","787-8","787-9"],
@@ -1818,7 +1818,7 @@ var FLEETR={
 // frota clássica das companhias atuais (escolhida por rota nos Acordos)
 var FLEETC={AF:["Caravelle","707-320B","A300","747-200","Concorde"],BA:["707-320B","L-1011 TriStar","747-200","747-400","Concorde"],LH:["727-200","707-320B","A310","DC-10-30","747-200"],KL:["DC-8","DC-10-30","MD-11","747-300"],
  IB:["727-200","DC-8","DC-10-30","747-200"],AZ:["MD-80","DC-8","DC-10-30","MD-11","747-200"],TP:["727-200","707-320B","L-1011 TriStar","A310"],AR:["737-200","727-200","707-320B","MD-80","747-200"],
- JJ:["Fokker 50","Fokker 100","A330-200","MD-11"],LA:["737-200","707-320B","767-300ER"],AV:["727-200","707-320B","MD-80","747-200"],AA:["727-200","MD-80","707-320B","DC-10-30"],UA:["727-200","DC-8","DC-10-30","747-200"],
+ JJ:["Fokker 50","Fokker 100","A330-200","MD-11"],LA:["737-200","707-320B","767-300ER"],AA:["727-200","MD-80","707-320B","DC-10-30"],UA:["727-200","DC-8","DC-10-30","747-200"],
  DL:["MD-80","DC-8","L-1011 TriStar","MD-11"],AC:["DC-8","L-1011 TriStar","747-200"],AM:["MD-80","DC-8","DC-10-30"],CM:["737-200"],QF:["707-320B","747SP","747-400"],SQ:["A310","747-400"],SA:["707-320B","747SP","A300"],
  TK:["DC-10-30","A310","A340-300"],ET:["707-320B","767-300ER"],AT:["727-200","707-320B","747-200"],EK:["A310","A340-300","747-400"],QR:["A300","A340-600"],CA:["747SP","747-400"],LX:["MD-80","A310","MD-11","747-300"],OB:["727-200","737-200"]};
 var kitC=k=>!!(camp.kit&&camp.kit[String(k).split('#')[0]]==='c');
