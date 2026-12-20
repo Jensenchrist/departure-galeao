@@ -298,3 +298,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 ## Ajustes › Data de hoje (dez/2026)
 - `resetDate()` (botão escondido `#dateBtn2`, item no submenu Ajustes › Jogo). Move `camp.t0` para que o dia atual do jogo caia na data real; não mexe em dinheiro, acordos, frota nem histórico (as datas do histórico acompanham). Dois toques para confirmar (5 s).
 - Como `runs()` depende do dia da semana, os voos `inbound` com chegada a partir de +1 h são trocados por `old` e a grade de hoje e dos dias já gerados é refeita (`mkRot`). Vagas reservadas por voos removidos são liberadas.
+
+## Foto do aeroporto no mapa-múndi (dez/2026)
+- Toque numa bolinha (só aeroportos ativos, `fmApts` guardado no desenho) abre `#aptV` em tela cheia: `aptOpen(k)` / `aptPaint(k)`.
+- Foto de licença livre via `aptFetch` (Commons, depois Openverse), cache em `localStorage.departure_aptph` (só guarda quando acha). Botão ↻ troca a foto.
+- Embaixo: código IATA em Doto amarelo, nome, cidade, duração desde o Galeão e logos das companhias que operam (`LINES`).

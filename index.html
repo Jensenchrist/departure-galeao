@@ -629,6 +629,16 @@ body.land #hud .mclock{transform:none}
 #fltPg{display:none}
 body.two #fltPg #fpCount{display:none}
 .fb{background:#08080a;border-radius:18px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #222}
+#aptV{position:fixed;inset:0;z-index:9000;background:#000;opacity:0;transition:opacity .25s}#aptV.on{opacity:1}#aptV[hidden]{display:none}
+#aptV .av-bg{position:absolute;inset:0}#aptV .av-bg img{width:100%;height:100%;object-fit:cover;animation:avZ 18s ease-out forwards}#aptV .av-bg.none{background:radial-gradient(circle at 50% 35%,#2a2b30,#0b0b0d)}
+@keyframes avZ{from{transform:scale(1.08)}to{transform:scale(1)}}
+#aptV:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 28%,rgba(0,0,0,0) 55%),linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0) 18%);pointer-events:none}
+#aptV .av-x,#aptV .av-n{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 14px);width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,20,22,.7);color:#fff;font-size:26px;backdrop-filter:blur(8px)}#aptV .av-x{right:16px}#aptV .av-n{right:72px;font-size:20px}
+#aptV .av-tx{position:absolute;z-index:2;left:22px;right:22px;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;flex-direction:column;gap:4px;color:#fff}
+#aptV .av-c{font-family:Doto,monospace;font-weight:900;font-size:76px;line-height:.9;color:var(--y);letter-spacing:2px;text-shadow:0 0 18px rgba(253,233,52,.45)}
+#aptV .av-nm{font:800 24px 'Inter Tight',system-ui,sans-serif;border-top:3px solid var(--y);padding-top:8px;margin-top:6px}#aptV .av-ct{font:700 13px system-ui,sans-serif;letter-spacing:1.5px;color:#ccc}
+#aptV .av-al{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#aptV .av-al .lg{height:24px;width:64px;object-fit:contain;box-sizing:border-box}#aptV .av-al i{font:800 11px system-ui;font-style:normal;background:#fff;color:#111;border-radius:4px;padding:5px 7px}
+#aptV small{margin-top:10px;font-size:10px;color:#999}
 .fb-k{display:flex;gap:6px;padding:7px 8px;background:#101013;position:sticky;top:0;z-index:2}.fb-k button{flex:1;min-width:0;height:32px;border-radius:999px;border:0;background:#222327;color:#aaa;font:800 12.5px system-ui,sans-serif;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px}.fb-k button em{font-style:normal;font-size:11px;opacity:.7}.fb-k button.on{background:var(--y);color:#111}.fb-k button.on em{opacity:.8}.board .fb-c:has(.fb-cn){display:flex!important;align-items:center;min-width:0}.fb-cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;min-width:0}.fb-int{flex:none;display:inline-block;margin-left:6px;padding:1px 5px;border-radius:5px;background:#2a3a55;color:#9cc4ff;font:800 9.5px system-ui,sans-serif;font-style:normal;vertical-align:2px;letter-spacing:.3px}.fb-int.rem{background:#4a3416;color:#ffc46b}.fb.fb-sd .fb-th{top:46px}
 .fb-tabs{display:flex;gap:6px;padding:8px;background:#141417}.fb-tabs button{flex:1;height:36px;border-radius:12px;border:0;background:#222327;color:#aaa;font:800 14px system-ui,sans-serif}
 .fb-tabs button.on{background:var(--y);color:#111}.fb-tabs #fpX{flex:none;width:36px;font-size:22px;color:var(--y);position:static}
@@ -1580,7 +1590,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797780958';
+var APPV='1797781121';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3489,7 +3499,7 @@ function profile(o){
   if(el<cl){k=el/cl;phase="Subindo para a altitude de cruzeiro"}else if(rem<de){k=rem/de;phase=`Descendo para ${APT[o.to][3]}`}
   return{alt:Math.round((2500+(cr-2500)*k)/100)*100,spd:Math.round(290+(vs-290)*Math.min(1,k*1.25)),phase};
 }
-var mapOpen=false,mapSelId=null,world=null,worldState="idle",baseCv=null,baseKey="",fmRect=null,fmPlanes=[],fmPan=null,fmBW=0,fmZ=1,fmPanY=0,fmTouchT=0,fmRB=null;
+var fmApts=[],mapOpen=false,mapSelId=null,world=null,worldState="idle",baseCv=null,baseKey="",fmRect=null,fmPlanes=[],fmPan=null,fmBW=0,fmZ=1,fmPanY=0,fmTouchT=0,fmRB=null;
 var fmap=$('fmap'),fcv=$('fmCanvas'),fctx=fcv.getContext('2d');
 $('fmIco').innerHTML=ic('radar');
 function decodeWorld(json){
@@ -3606,7 +3616,9 @@ function drawFM(t){
   }
   c.restore();
   // aeroportos
+  fmApts=[];
   for(const k of active){const a=APT[k],[x,y]=projF(a[0],a[1],r),home=k===HOME();
+    fmApts.push({k,x,y});
     // todos os nossos destinos piscam (cada um num tempo)
     {const ph=home?0:(k.charCodeAt(0)*7+k.charCodeAt(1)*3+k.charCodeAt(2))%20/20,pl=((t/1000)/2+ph)%1;
      c.strokeStyle=`rgba(29,43,58,${(1-pl)*(home?.5:.4)})`;c.lineWidth=home?1.5:1.2;c.beginPath();c.arc(x,y,(home?9:6)+pl*(home?16:12),0,7);c.stroke()}
@@ -3701,9 +3713,40 @@ $('fmChips').addEventListener('click',e=>{const b=e.target.closest('.fm-chip');i
 fcv.addEventListener('click',e=>{
   const rc=fcv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
   let best=null,bd=30;for(const q of fmPlanes){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=q}}
+  let ap=null,ad=20;for(const q of fmApts){const d=Math.hypot(q.x-x,q.y-y);if(d<ad){ad=d;ap=q}}
+  if(ap&&(!best||ad<bd)){aptOpen(ap.k);return}
   if(best){mapSelId=best.o.f.i;drawFMPanel();if(fmap.classList.contains('mob'))fmDet(true)}
 });
 document.addEventListener('keydown',e=>{if(e.key==="Escape"&&mapOpen)closeMap()});
+/* ---------- foto do aeroporto em tela cheia (toque na bolinha do mapa) ---------- */
+var APH={};try{APH=JSON.parse(localStorage.getItem('departure_aptph')||'{}')}catch(e){}
+async function aptFetch(k){const a=APT[k],nm=a[2],ct=a[3],strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),out=[];
+  const BAD=/(map|diagram|chart|plan|logo|sign|ticket|interior|terminal map|layout|svg|aerial chart|crash|wreck|stamp|poster)/,OK=/(airport|aeroporto|aeroporti|aéroport|aeropuerto|flughafen|lufthavn|flygplats|lentoasema|terminal|runway|apron|aerial)/;
+  for(const q of [`${nm} airport ${ct}`,`${ct} airport`,`${nm} ${ct}`]){
+    try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
+      const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((x,y)=>x.index-y.index);
+      for(const p of P){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<1000)continue;const t=p.title.toLowerCase().replace(/_/g,' '),m=ii.extmetadata||{},cat=String((m.Categories||{}).value||'').toLowerCase();
+        if(BAD.test(t)||!OK.test(t+' '+cat))continue;const sc=(t.includes(ct.toLowerCase())||t.includes(nm.toLowerCase())?2:0)+(/terminal|aerial|apron|runway/.test(t)?1:0);
+        out.push({sc,u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),s:'Wikimedia Commons'})}
+      if(out.length>=3)break}catch(e){}}
+  if(!out.length)try{const j=await (await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&aspect_ratio=wide&q='+encodeURIComponent(ct+' airport'))).json();
+    for(const r of j.results||[]){const t=((r.title||'')+' '+(r.tags||[]).map(x=>x.name).join(' ')).toLowerCase();if(!r.url||BAD.test(t)||!OK.test(t))continue;const src=r.source||r.provider||'Openverse';
+      out.push({sc:0,u:r.url,a:strip(r.creator||'').slice(0,48)||src,l:((r.license||'').toUpperCase().replace(/^BY/,'CC BY')+' '+(r.license_version||'')).trim(),s:src[0].toUpperCase()+src.slice(1)})}}catch(e){}
+  const seen=new Set(),L=out.sort((x,y)=>y.sc-x.sc).filter(x=>!seen.has(x.u)&&seen.add(x.u)).slice(0,8).map(({sc,...x})=>x);
+  return L.length?{alt:L,i:0}:{alt:[],i:0}}
+function aptOpen(k){const a=APT[k];if(!a)return;let el=$('aptV');if(!el){el=document.createElement('div');el.id='aptV';document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target.closest('.av-n')){const v=APH[el.dataset.k];if(v&&v.alt.length>1){v.i=(v.i+1)%v.alt.length;try{localStorage.setItem('departure_aptph',JSON.stringify(APH))}catch(_){}aptPaint(el.dataset.k)}return}el.classList.remove('on');setTimeout(()=>{el.hidden=true},250)})}
+  el.dataset.k=k;el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));aptPaint(k);
+  if(!APH[k]||!APH[k].alt||!APH[k].alt.length)aptFetch(k).then(v=>{APH[k]=v;if(v.alt.length)try{localStorage.setItem('departure_aptph',JSON.stringify(APH))}catch(_){}if(el.dataset.k===k)aptPaint(k)})}
+function aptPaint(k){const el=$('aptV'),a=APT[k],v=APH[k],ph=v&&v.alt&&v.alt[v.i||0],home=k===HOME();
+  const als=[...new Set(LINES.filter(l=>l.ap===k||l.to===k).map(l=>l.al))];
+  const dur=DUR[k],dtx=dur?`${Math.floor(dur/60)}h${String(dur%60).padStart(2,'0')} desde o Galeão`:'';
+  el.innerHTML=`<div class="av-bg${ph?'':' none'}">${ph?`<img src="${ph.u}" referrerpolicy="no-referrer" alt="">`:''}</div><button class="av-x" aria-label="Fechar">×</button>
+   ${v&&v.alt&&v.alt.length>1?'<button class="av-n" aria-label="Outra foto">↻</button>':''}
+   <div class="av-tx"><b class="av-c">${k}</b><span class="av-nm">${a[2]}</span><span class="av-ct">${(a[3]||CITY[k]||'').toUpperCase()}${dtx&&!home?' · '+dtx:''}</span>
+   ${als.length&&!home?`<div class="av-al">${als.map(x=>LOGO[x]?logo(x):`<i>${AIRLINES[x]||x}</i>`).join('')}</div>`:''}
+   <small>${ph?`© ${ph.a.replace(/</g,'')}${ph.l?' · '+ph.l:''} · ${ph.s}`:v?'Sem foto de licença livre para este aeroporto':'Buscando foto…'}</small></div>`}
+
 
 /* ---------- interação ---------- */
 var mobile=()=>matchMedia('(max-width:820px)').matches||document.body.classList.contains('land');
