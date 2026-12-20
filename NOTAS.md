@@ -301,5 +301,5 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 
 ## Foto do aeroporto no mapa-múndi (dez/2026)
 - Toque numa bolinha (só aeroportos ativos, `fmApts` guardado no desenho) abre `#aptV` em tela cheia: `aptOpen(k)` / `aptPaint(k)`.
-- Foto de licença livre via `aptFetch` (Commons, depois Openverse), cache em `localStorage.departure_aptph` (só guarda quando acha). Botão ↻ troca a foto.
+- Foto via `aptFetch`: imagens do artigo do aeroporto na Wikipédia em inglês (imagem principal primeiro, filtro BAD tira mapas, logos e fotos de gente; arquivos NonFree fora). Cache em `localStorage.departure_aptph2` (só guarda quando acha). Botão ↻ troca a foto.
 - Embaixo: código IATA em Doto amarelo, nome, cidade, duração desde o Galeão e logos das companhias que operam (`LINES`).

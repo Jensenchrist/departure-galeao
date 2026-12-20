@@ -1590,7 +1590,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797781121';
+var APPV='1797781510';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3719,25 +3719,34 @@ fcv.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==="Escape"&&mapOpen)closeMap()});
 /* ---------- foto do aeroporto em tela cheia (toque na bolinha do mapa) ---------- */
-var APH={};try{APH=JSON.parse(localStorage.getItem('departure_aptph')||'{}')}catch(e){}
-async function aptFetch(k){const a=APT[k],nm=a[2],ct=a[3],strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),out=[];
-  const BAD=/(map|diagram|chart|plan|logo|sign|ticket|interior|terminal map|layout|svg|aerial chart|crash|wreck|stamp|poster)/,OK=/(airport|aeroporto|aeroporti|aéroport|aeropuerto|flughafen|lufthavn|flygplats|lentoasema|terminal|runway|apron|aerial)/;
-  for(const q of [`${nm} airport ${ct}`,`${ct} airport`,`${nm} ${ct}`]){
-    try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
-      const j=await (await fetch(u)).json(),P=Object.values((j.query||{}).pages||{}).sort((x,y)=>x.index-y.index);
-      for(const p of P){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<1000)continue;const t=p.title.toLowerCase().replace(/_/g,' '),m=ii.extmetadata||{},cat=String((m.Categories||{}).value||'').toLowerCase();
-        if(BAD.test(t)||!OK.test(t+' '+cat))continue;const sc=(t.includes(ct.toLowerCase())||t.includes(nm.toLowerCase())?2:0)+(/terminal|aerial|apron|runway/.test(t)?1:0);
-        out.push({sc,u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikimedia Commons',l:strip(m.LicenseShortName&&m.LicenseShortName.value),s:'Wikimedia Commons'})}
-      if(out.length>=3)break}catch(e){}}
-  if(!out.length)try{const j=await (await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&aspect_ratio=wide&q='+encodeURIComponent(ct+' airport'))).json();
-    for(const r of j.results||[]){const t=((r.title||'')+' '+(r.tags||[]).map(x=>x.name).join(' ')).toLowerCase();if(!r.url||BAD.test(t)||!OK.test(t))continue;const src=r.source||r.provider||'Openverse';
-      out.push({sc:0,u:r.url,a:strip(r.creator||'').slice(0,48)||src,l:((r.license||'').toUpperCase().replace(/^BY/,'CC BY')+' '+(r.license_version||'')).trim(),s:src[0].toUpperCase()+src.slice(1)})}}catch(e){}
-  const seen=new Set(),L=out.sort((x,y)=>y.sc-x.sc).filter(x=>!seen.has(x.u)&&seen.add(x.u)).slice(0,8).map(({sc,...x})=>x);
-  return L.length?{alt:L,i:0}:{alt:[],i:0}}
+var APH={};try{APH=JSON.parse(localStorage.getItem('departure_aptph2')||'{}')}catch(e){}
+async function aptFetch(k){const a=APT[k],nm=a[2],ct=a[3],strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  // fotos do próprio artigo do aeroporto na Wikipédia (só arquivos livres; os de uso justo ficam de fora)
+  const W='https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&';
+  const BAD=/(\bmaps?\b|\bmapa\b|diagram|\bchart|\bplan\b|layout|logo|\bsigns?\b|\bseal\b|emblem|\bflag|\bicon\b|locator|location map|\.svg|ribbon|ceremony|portrait|president|mayor|governor|senator|secretary|official|meeting|\bvisit|crash|wreck|accident|memorial|statue|stamp|poster|ticket|boarding pass|\bseats?\b)/i,
+    GOOD=/(terminal|aerial|airport|aeroporto|aeropuerto|aéroport|flughafen|aeroporti|lufthavn|flygplats|runway|apron|tower|airside|landside|overview|view)/i;
+  let title=null,lead=null;
+  for(const q of [`${nm} Airport ${ct}`,`${ct} airport ${nm}`,`${k} airport`]){
+    try{const j=await (await fetch(W+'generator=search&gsrlimit=1&prop=pageimages&piprop=name&gsrsearch='+encodeURIComponent(q))).json(),P=Object.values((j.query||{}).pages||{});
+      if(P[0]&&/airport|aeroporto|aeropuerto|aéroport|flughafen|aeroporti/i.test(P[0].title+' '+q)){title=P[0].title;lead=P[0].pageimage||null;break}}catch(e){}}
+  if(!title)return {alt:[],i:0};
+  let names=[];
+  try{const j=await (await fetch(W+'prop=images&imlimit=60&titles='+encodeURIComponent(title))).json();for(const p of Object.values((j.query||{}).pages||{}))for(const im of p.images||[])names.push(im.title)}catch(e){}
+  names=names.filter(n=>/\.(jpe?g|png|webp)$/i.test(n)&&!BAD.test(n));
+  if(lead){names=names.filter(n=>n.replace(/^[^:]+:/,'').replace(/ /g,'_')!==lead);names.unshift('File:'+lead)}
+  names.sort((x,y)=>(GOOD.test(y)?1:0)-(GOOD.test(x)?1:0));if(lead){const L='File:'+lead;names=[L,...names.filter(n=>n!==L)]}
+  const out=[];
+  for(let b=0;b<Math.min(names.length,30);b+=15){
+    try{const j=await (await fetch(W+'prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&titles='+encodeURIComponent(names.slice(b,b+15).join('|')))).json();
+      for(const p of Object.values((j.query||{}).pages||{})){const ii=(p.imageinfo||[])[0];if(!ii||!ii.thumburl||ii.width<900||ii.width<ii.height*1.05)continue;const m=ii.extmetadata||{};
+        if(m.NonFree&&String(m.NonFree.value)!=='false')continue;const cat=String((m.Categories||{}).value||'');if(BAD.test(cat.replace(/airport maps?/i,'')))continue;
+        out.push({o:names.indexOf(p.title),u:ii.thumburl,a:strip(m.Artist&&m.Artist.value).slice(0,48)||'Wikipedia',l:strip(m.LicenseShortName&&m.LicenseShortName.value),s:'Wikipedia'})}}catch(e){}}
+  const L=out.sort((x,y)=>(x.o<0?99:x.o)-(y.o<0?99:y.o)).slice(0,8).map(({o,...x})=>x);
+  return {alt:L,i:0}}
 function aptOpen(k){const a=APT[k];if(!a)return;let el=$('aptV');if(!el){el=document.createElement('div');el.id='aptV';document.body.appendChild(el);
-    el.addEventListener('click',e=>{if(e.target.closest('.av-n')){const v=APH[el.dataset.k];if(v&&v.alt.length>1){v.i=(v.i+1)%v.alt.length;try{localStorage.setItem('departure_aptph',JSON.stringify(APH))}catch(_){}aptPaint(el.dataset.k)}return}el.classList.remove('on');setTimeout(()=>{el.hidden=true},250)})}
+    el.addEventListener('click',e=>{if(e.target.closest('.av-n')){const v=APH[el.dataset.k];if(v&&v.alt.length>1){v.i=(v.i+1)%v.alt.length;try{localStorage.setItem('departure_aptph2',JSON.stringify(APH))}catch(_){}aptPaint(el.dataset.k)}return}el.classList.remove('on');setTimeout(()=>{el.hidden=true},250)})}
   el.dataset.k=k;el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));aptPaint(k);
-  if(!APH[k]||!APH[k].alt||!APH[k].alt.length)aptFetch(k).then(v=>{APH[k]=v;if(v.alt.length)try{localStorage.setItem('departure_aptph',JSON.stringify(APH))}catch(_){}if(el.dataset.k===k)aptPaint(k)})}
+  if(!APH[k]||!APH[k].alt||!APH[k].alt.length)aptFetch(k).then(v=>{APH[k]=v;if(v.alt.length)try{localStorage.setItem('departure_aptph2',JSON.stringify(APH))}catch(_){}if(el.dataset.k===k)aptPaint(k)})}
 function aptPaint(k){const el=$('aptV'),a=APT[k],v=APH[k],ph=v&&v.alt&&v.alt[v.i||0],home=k===HOME();
   const als=[...new Set(LINES.filter(l=>l.ap===k||l.to===k).map(l=>l.al))];
   const dur=DUR[k],dtx=dur?`${Math.floor(dur/60)}h${String(dur%60).padStart(2,'0')} desde o Galeão`:'';
