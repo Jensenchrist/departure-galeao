@@ -1590,7 +1590,7 @@ if(!window.PointerEvent){(function(){
 })()}
 </script>
 <script>
-var APPV='1797781510';
+var APPV='1797781678';
 (function(){function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==APPV){var k='departure_reload_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+v)}}}).catch(function(){})}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
@@ -3720,6 +3720,7 @@ fcv.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==="Escape"&&mapOpen)closeMap()});
 /* ---------- foto do aeroporto em tela cheia (toque na bolinha do mapa) ---------- */
 var APH={};try{APH=JSON.parse(localStorage.getItem('departure_aptph2')||'{}')}catch(e){}
+var APTIMG={JFK:1};   /* imagens próprias do jogo em apt/XXX.jpg (vêm antes da Wikipédia) */
 async function aptFetch(k){const a=APT[k],nm=a[2],ct=a[3],strip=h=>(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   // fotos do próprio artigo do aeroporto na Wikipédia (só arquivos livres; os de uso justo ficam de fora)
   const W='https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&';
@@ -3744,10 +3745,10 @@ async function aptFetch(k){const a=APT[k],nm=a[2],ct=a[3],strip=h=>(h||'').repla
   const L=out.sort((x,y)=>(x.o<0?99:x.o)-(y.o<0?99:y.o)).slice(0,8).map(({o,...x})=>x);
   return {alt:L,i:0}}
 function aptOpen(k){const a=APT[k];if(!a)return;let el=$('aptV');if(!el){el=document.createElement('div');el.id='aptV';document.body.appendChild(el);
-    el.addEventListener('click',e=>{if(e.target.closest('.av-n')){const v=APH[el.dataset.k];if(v&&v.alt.length>1){v.i=(v.i+1)%v.alt.length;try{localStorage.setItem('departure_aptph2',JSON.stringify(APH))}catch(_){}aptPaint(el.dataset.k)}return}el.classList.remove('on');setTimeout(()=>{el.hidden=true},250)})}
+    el.addEventListener('click',e=>{if(e.target.closest('.av-n')){const v=APH[el.dataset.k];const kk=el.dataset.k;if(APTIMG[kk]){const w=APH[kk]||(APH[kk]={alt:[],i:0}),n=w.alt.length+1;w.io=((w.io||0)+1)%n;aptPaint(kk);return}if(v&&v.alt.length>1){v.i=(v.i+1)%v.alt.length;try{localStorage.setItem('departure_aptph2',JSON.stringify(APH))}catch(_){}aptPaint(el.dataset.k)}return}el.classList.remove('on');setTimeout(()=>{el.hidden=true},250)})}
   el.dataset.k=k;el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));aptPaint(k);
   if(!APH[k]||!APH[k].alt||!APH[k].alt.length)aptFetch(k).then(v=>{APH[k]=v;if(v.alt.length)try{localStorage.setItem('departure_aptph2',JSON.stringify(APH))}catch(_){}if(el.dataset.k===k)aptPaint(k)})}
-function aptPaint(k){const el=$('aptV'),a=APT[k],v=APH[k],ph=v&&v.alt&&v.alt[v.i||0],home=k===HOME();
+function aptPaint(k){const el=$('aptV'),a=APT[k],v0=APH[k],own=APTIMG[k]?{u:'apt/'+k+'.jpg?v='+APTIMG[k],a:'DEPARTURE',l:'',s:'imagem do jogo'}:null,v=own?{alt:[own].concat(v0&&v0.alt||[]),i:(v0&&v0.io)||0}:v0,ph=v&&v.alt&&v.alt[v.i||0],home=k===HOME();
   const als=[...new Set(LINES.filter(l=>l.ap===k||l.to===k).map(l=>l.al))];
   const dur=DUR[k],dtx=dur?`${Math.floor(dur/60)}h${String(dur%60).padStart(2,'0')} desde o Galeão`:'';
   el.innerHTML=`<div class="av-bg${ph?'':' none'}">${ph?`<img src="${ph.u}" referrerpolicy="no-referrer" alt="">`:''}</div><button class="av-x" aria-label="Fechar">×</button>
