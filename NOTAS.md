@@ -319,3 +319,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Preço por voo diário (P 30, M 45, G 75, GG 95 mil × distância × dias/7), +2,5% por acordo que o aeroporto já tem (`SUBE`).
 - `migra()` converte jogos antigos: cada acordo vira os voos que fazia por dia.
 - O jogador escolhe o portão de cada avião (`r.pt`), antes ou depois de chegar, como no Departure 1. Portão ocupado pode ser reservado. Só com gerente o pouso é automático.
+
+### Departure II: dia e noite no mapa (22/12/2026)
+- `mapa.js`: `sol()` dá a posição do Sol pela hora do jogo (Brasília = UTC-3; dia 1 = solstício de dezembro), `sombra()` multiplica o mapa por uma máscara do mundo de 256x142, `luzes()` desenha as cidades de `cidades.json` (GeoNames, CC BY 4.0; [x, y, mil habitantes] em ordem de tamanho).
+- Opções: `O.noi` (liga/desliga) e `O.luz` (0 discretas, 1 cheias, 2 sem luzes).
+- O fundo do mapa fica guardado em `Fc`, com folga de 90 px, e só é refeito quando preciso.
