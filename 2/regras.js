@@ -73,6 +73,9 @@ function precisa(r){return r.st==='gate'&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some
 // próximo momento em que o jogador terá algo a fazer
 function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='in'?r.arr:Math.max.apply(null,r.sv);if(t>G.t&&(n===null||t<n))n=t});return n}
 // tempo que passou com o jogo fechado, na velocidade normal: só os gerentes trabalham
+// contratar paga o dia na hora; à meia-noite paga o seguinte. Ligar e desligar no mesmo dia não cobra de novo
+function gerente(k,on){var a=G.air[k],d=Math.floor(G.t/DIA);if(!on){a.mgr=false;return 0}a.mgr=true;if(a.pg===d)return 0;var v=salario(k);if(G.money<v){a.mgr=false;return -v}din(k,-v);a.pg=d;return v}
+function temGerente(){return donos().some(function(k){return G.air[k].mgr})}
 function fora(min){min=Math.min(3*DIA,min);if(min<2)return null;var a=G.money;FORA=true;for(var i=0;i<min;i++)passo(1);FORA=false;EV=[];G.rt.forEach(function(r){if(r.st==='gate'&&!G.air[r.o].mgr)r.dep=Math.max(r.dep,G.t+GRP[MD[r.m][0]].tat)});return {min:Math.floor(min),v:G.money-a}}
 function salario(k){var n=donos().filter(function(x){return G.air[x].mgr}).length;return Math.round(PORTE[AP[k][5]].ger*(1+.1*(Math.max(1,n)-1)))}
 function requis(k){var P=PORTE[AP[k][5]];return {P:P,rota:G.rt.some(function(r){return r.d===k}),pts:G.pp[k]||0,st:Math.max.apply(null,donos().map(nivel)),
@@ -84,7 +87,7 @@ function vender(k,on){if(on&&donos().length<2)return false;G.air[k].sale=on?{nex
 function pedir(k,i){var o=G.air[k].sale.of[i];if(!o||o.up)return;if(Math.random()<BUY[o.b].up){o.up=1;o.v=Math.round(o.v*1.1/1e4)*1e4;return true}G.air[k].sale.of.splice(i,1);return false}
 function aceitar(k,i){var a=G.air[k],o=a.sale.of[i];if(BUY[o.b].pay){a.pend={b:o.b,v:o.v,due:G.t+BUY[o.b].pay*DIA};a.sale=null;return 'pend'}sair(k,o.v);return 'ok'}
 function sair(k,v){G.money+=v;delete G.air[k];G.rt=G.rt.filter(function(r){return r.o!==k&&r.via!==k});ev('vendeu',{k:k,v:v})}
-function virada(){donos().forEach(function(k){var a=G.air[k];if(a.mgr)din(k,-salario(k))});
+function virada(){donos().forEach(function(k){var a=G.air[k];if(a.mgr){din(k,-salario(k));a.pg=Math.floor(G.t/DIA)}});
  donos().forEach(function(k){var a=G.air[k];a.last=a.day;a.day=0});
  G.hist.push(Math.round(G.day));if(G.hist.length>30)G.hist.shift();G.day=0;
  if(G.money<0&&!FORA){G.neg++;ev('neg',{n:G.neg});if(G.dif==='dificil'&&G.neg>=7){G.over=true;ev('fim')}}else if(!FORA)G.neg=0;
