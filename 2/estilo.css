@@ -34,6 +34,7 @@ small{font-size:13px;color:var(--m)}.amb{color:var(--a)}.dir{text-align:right}
 #folha{position:absolute;left:0;right:0;bottom:0;background:var(--f);border-top:1px solid var(--a);border-radius:28px 28px 0 0;padding:16px 12px calc(94px + var(--sb));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:5;display:flex;flex-direction:column;gap:11px;animation:sobe .28s ease-out}
 #folha.cheia{top:0;border-radius:0;border-top:0;padding-top:calc(20px + var(--st))}
 #folha>*{flex:none}
+#pe{position:absolute;left:0;right:0;bottom:0;height:calc(94px + var(--sb));background:var(--f);z-index:5;display:none}#folha:not([hidden])+#pe{display:block}
 @keyframes sobe{from{transform:translateY(40px);opacity:0}}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px}
 h2{margin:0;font-size:25px;line-height:29px;font-weight:500;text-wrap:balance}.cab small{display:block;font-size:14px;line-height:18px}
@@ -68,7 +69,7 @@ h2{margin:0;font-size:25px;line-height:29px;font-weight:500;text-wrap:balance}.c
 .ruim2{color:#FF9B86}
 input[type=search]{width:100%;height:48px;border-radius:24px;border:1px solid #4A4B51;background:var(--p);padding:0 18px;font-size:16px;-webkit-appearance:none;user-select:text;-webkit-user-select:text}
 .rol{display:flex;gap:8px;overflow-x:auto;margin:0 -12px;padding:0 12px;scrollbar-width:none}.rol::-webkit-scrollbar{display:none}
-.rol button{flex:none;border-radius:16px;border:3px solid transparent;padding:0;opacity:.62}.rol .logo{width:108px;height:48px}.rol .on{border-color:var(--a);opacity:1}.rol.ch button{border:1px solid #4A4B51;opacity:1;min-height:44px;border-radius:22px;padding:0 16px;font-size:14px;font-weight:500;background:var(--p)}.rol.ch .on{background:var(--g);color:var(--k);border-color:transparent}
+.rol button{flex:none;border-radius:16px;border:3px solid transparent;padding:0}.rol .logo{width:108px;height:48px}.rol .on{border-color:var(--a);opacity:1}.rol.ch button{border:1px solid #4A4B51;opacity:1;min-height:44px;border-radius:22px;padding:0 16px;font-size:14px;font-weight:500;background:var(--p)}.rol.ch .on{background:var(--g);color:var(--k);border-color:transparent}
 .avi{width:100%;border-radius:18px;border:1px solid var(--l);background:var(--p);padding:11px 16px 12px;text-align:left;display:block}
 .avi.on{background:#33291C;border-color:var(--a)}.avi.nao{color:#A8A298}.avi b{font-size:16px;font-weight:500}.avi span{font-size:13.5px;text-align:right}
 .alc{position:relative;height:14px;margin-top:7px}.alc::before{content:"";position:absolute;inset:4px 0;border-radius:3px;background:#3A3B40}.alc i{position:absolute;left:0;top:4px;height:6px;border-radius:3px;background:linear-gradient(90deg,#E99C4C,#FFDBA6)}.nao .alc i{background:#7C7568}.alc u{position:absolute;top:0;width:2px;height:14px;background:#FFF3DC}

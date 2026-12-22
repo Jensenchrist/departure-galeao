@@ -37,7 +37,7 @@ function multDist(d){for(var i=0;i<DIST.length;i++)if(d<=DIST[i][0])return DIST[
 function inter(a,b){return AP[a][4]!==AP[b][4]}
 // status que a rota exige: no Brasil começa pelos voos nacionais; fora, pelo continente
 function nivRota(o,d){var p=AP[o][4],q=AP[d][4],D=km(o,d);if(p===q)return 1;var c=CONTD[p]===CONTD[q];if(p==='BR')return c?2:D<=10500?3:4;return c?1:D<=10500?2:3}
-function cias(o,d){var p=AP[o][4],q=AP[d][4];return Object.keys(AL).filter(function(a){var c=AL[a][1];return c===p||c===q})}
+function cias(o,d){var p=AP[o][4],q=AP[d][4];return Object.keys(AL).filter(function(a){var c=AL[a][1];return AL[a][3]&&(c===p||c===q||(a==='LA'&&(p==='BR'||q==='BR')))})}
 // melhor forma de o modelo fazer a rota: direta ou com conexão em aeroporto comprado
 function caminho(o,d,m){var R=MD[m][1];if(km(o,d)<=R)return {via:null,km:km(o,d)};var b=null;donos().forEach(function(v){if(v===o||v===d||PORTE[AP[v][5]].big<MD[m][0])return;var a=km(o,v),c=km(v,d);if(a<=R&&c<=R&&(!b||a+c<b.km))b={via:v,km:a+c}});return b}
 function precoRota(o,d,m){return GRP[MD[m][0]].ac*multDist(km(o,d))}
