@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Jogo de administração de aeroportos e rotas aéreas em um mapa-múndi dourado. O jogador começa com um aeroporto, fecha acordos com companhias, cuida dos serviços de cada avião nos portões, junta pontos e dinheiro e compra outros aeroportos. Simulador de empresa aérea, estilo tycoon.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141517">
-<link rel="icon" type="image/png" href="icone-180.png">
-<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone2-180.png">
+<link rel="apple-touch-icon" href="icone2-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Departure II">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="estilo.css?v=1797949410">
+<link rel="stylesheet" href="estilo.css?v=1797952617">
 </head>
 <body>
 <canvas id="mapa" aria-label="Mapa-múndi com aeroportos, rotas e aviões"></canvas>
@@ -46,13 +46,13 @@
 var ALT=innerHeight;function altura(){var h=innerHeight;if(navigator.standalone){var a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),t=innerWidth>innerHeight?b:a;if(t>h&&t-h<130)h=t}ALT=h;document.documentElement.style.setProperty('--H',h+'px')}
 altura();addEventListener('resize',altura);addEventListener('scroll',function(){var e=document.activeElement;if((scrollX||scrollY)&&!(e&&/INPUT|TEXTAREA/.test(e.tagName)))scrollTo(0,0)});addEventListener('orientationchange',function(){setTimeout(altura,300)});addEventListener('focusout',function(){setTimeout(function(){scrollTo(0,0);altura()},60)});
 </script>
-<script>var VER='1797949410';
+<script>var VER='1797952617';
 // aviso de versão nova: recarrega quando o site foi atualizado
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():VER}).then(function(v){v=v.trim();if(/^\d+$/.test(v)&&v!==VER&&location.search.indexOf(v)<0)location.replace('?v='+v)}).catch(function(){});</script>
-<script src="dados.js?v=1797949410"></script>
-<script src="regras.js?v=1797949410"></script>
-<script src="som.js?v=1797949410"></script>
-<script src="mapa.js?v=1797949410"></script>
-<script src="tela.js?v=1797949410"></script>
+<script src="dados.js?v=1797952617"></script>
+<script src="regras.js?v=1797952617"></script>
+<script src="som.js?v=1797952617"></script>
+<script src="mapa.js?v=1797952617"></script>
+<script src="tela.js?v=1797952617"></script>
 </body>
 </html>
