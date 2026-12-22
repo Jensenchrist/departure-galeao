@@ -308,3 +308,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 
 ## Departure II (22/12/2026)
 - Jogo novo na pasta `2/` (mapa-múndi, compra de aeroportos). Não mexe no Departure 1. Guia em `2/LEIA-ME.md`.
+
+### Departure II: fila de pouso (22/12/2026)
+- Acordo é do aeroporto, não do portão: até 2 por portão (`limite`). O avião só ocupa portão no chão (`st:'gate'`); sem vaga fica em `st:'fila'`, dando voltas no mapa. `escolher/pousa/prioridade/aloca` em `2/regras.js`.
+- Voltas com intervalo sorteado (72% a 128% do ciclo). Voos por dia: P 4, M 3, G 2. Aeroportos custam o dobro e pedem 1,5x os pontos.
+- Fechado, o jogo só anda com gerente; salário pago na contratação e à meia-noite. 5 jogos salvos (`departure2_jogo`, `_2`…`_5`). Mapa sem brilho no contorno.

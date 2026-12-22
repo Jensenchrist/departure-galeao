@@ -1,15 +1,15 @@
 // Departure II · regras do jogo (sem nada de tela, para poder testar sozinho)
 var GRP=[
- {n:'P', nome:'Pequeno', rec:8000, sv:2000,ac:60000, cap:6,pt:1,tat:45,sd:[12,10,8]},
- {n:'M', nome:'Médio',   rec:12000,sv:3000,ac:90000, cap:4,pt:2,tat:60,sd:[18,15,12]},
+ {n:'P', nome:'Pequeno', rec:8000, sv:2000,ac:60000, cap:4,pt:1,tat:45,sd:[12,10,8]},
+ {n:'M', nome:'Médio',   rec:12000,sv:3000,ac:90000, cap:3,pt:2,tat:60,sd:[18,15,12]},
  {n:'G', nome:'Grande',  rec:20000,sv:5000,ac:150000,cap:2,pt:5,tat:90,sd:[28,24,20]},
  {n:'GG',nome:'Gigante', rec:26000,sv:7000,ac:190000,cap:2,pt:7,tat:110,sd:[35,30,25]}];
 var PORTE=[ // max = portões, big = maior grupo de avião
- {n:'Regional',    max:4, big:1,pts:60,  st:2,pr:1e6, ger:15000},
- {n:'Médio',       max:7, big:2,pts:120, st:2,pr:2e6, ger:30000},
- {n:'Grande',      max:11,big:3,pts:300, st:3,pr:4e6, ger:60000},
- {n:'Muito grande',max:16,big:3,pts:600, st:3,pr:8e6, ger:100000},
- {n:'Mega',        max:22,big:3,pts:1000,st:4,pr:15e6,ger:160000}];
+ {n:'Regional',    max:4, big:1,pts:90,  st:2,pr:2e6, ger:15000},
+ {n:'Médio',       max:7, big:2,pts:180, st:2,pr:4e6, ger:30000},
+ {n:'Grande',      max:11,big:3,pts:450, st:3,pr:8e6, ger:60000},
+ {n:'Muito grande',max:16,big:3,pts:900, st:3,pr:16e6, ger:100000},
+ {n:'Mega',        max:22,big:3,pts:1500,st:4,pr:30e6,ger:160000}];
 var DIST=[[1500,1],[4000,2],[9000,4],[13000,8],[1e9,12]];
 var CONT={SA:'BR AR CL PE EC VE CO BO PY UY SR GY',NA:'US CA MX PA CU JM SV CR TT',EU:'IT NO SE DE GB CH DK IE FI AT BE PL IS PT GR HU RS CZ FR ES NL RU TR',AF:'AO ET MA EG CV ZA MZ KE DZ TN MU RW SN CI TZ UG NG CD NA GA',AS:'JP AE SA IL JO LB OM KW IR CN ID PH VN IN PK LK UZ KZ SG MY TH TW KR BH QA HK',OC:'AU PF FJ NZ'};
 var CONTD={};for(var _c in CONT)CONT[_c].split(' ').forEach(function(p){CONTD[p]=_c});
@@ -49,13 +49,23 @@ function opcao(o,d,a,m){var g=MD[m][0],c=caminho(o,d,m),w='';
  else if(g===3&&nivel(o)<4)w='Libera no status 4';
  else if(!c)w='Só com conexão';
  return {m:m,g:g,ok:!w,why:w,via:c&&c.via,preco:precoRota(o,d,m),lucro:lucroVoo(o,d,m)}}
-function livres(o){var u={};G.rt.forEach(function(r){if(r.o===o)u[r.gt]=1});var l=[];for(var i=0;i<G.air[o].g;i++)if(!u[i])l.push(i);return l}
+// o acordo é do aeroporto, não do portão: o avião ocupa um portão só enquanto está no chão. Até 2 acordos por portão
+function limite(o){return G.air[o].g*2}
+function acordos(o){return G.rt.filter(function(r){return r.o===o}).length}
+function fila(o){return G.rt.filter(function(r){return r.o===o&&r.st==='fila'}).sort(function(a,b){return (b.pri?1:0)-(a.pri?1:0)||a.dep-b.dep})}
+// há portão livre e mais aviões esperando do que portões: quem decide é o jogador
+function escolher(o){var f=fila(o);return !G.air[o].mgr&&f.length>0&&livres(o).length>0}
+function pousa(r,gt){var L=livres(r.o);if(r.st!=='fila'||!L.length)return false;r.gt=L.indexOf(gt)<0?L[0]:gt;r.st='gate';r.in=G.t;r.sv=[0,0,0];r.pri=0;if(!G.air[r.o].mgr)ev('chegou',{r:r});return true}
+function prioridade(r){var p=!r.pri;G.rt.forEach(function(x){if(x.o===r.o)x.pri=0});r.pri=p?1:0}
+// vaga e fila: sem disputa, pousa sozinho; com prioridade marcada, ela vai primeiro; com gerente, ele escolhe
+function aloca(o){for(;;){var L=livres(o).length,f=fila(o);if(!L||!f.length)return;if(!G.air[o].mgr&&f.length>L&&!f[0].pri)return;pousa(f[0])}}
+function livres(o){var u={};G.rt.forEach(function(r){if(r.o===o&&r.st==='gate')u[r.gt]=1});var l=[];for(var i=0;i<G.air[o].g;i++)if(!u[i])l.push(i);return l}
 function repetida(o,d,a){return G.rt.filter(function(r){return r.o===o&&r.d===d&&r.al===a}).length}
 function dur(r){return Math.round(((r.via?km(r.o,r.via)+km(r.via,r.d):km(r.o,r.d))/850*60)+30+(r.via?80:0))}
-function abrir(o,d,a,m,gt){var q=opcao(o,d,a,m),L=livres(o);
- if(!q.ok)return q.why;if(nivel(o)<nivRota(o,d))return 'Falta status';if(!L.length)return 'Sem portão livre';if(repetida(o,d,a)>=2)return 'Limite de 2 acordos iguais';if(G.money<q.preco)return 'Falta dinheiro';
- G.money-=q.preco;if(L.indexOf(gt)<0)gt=L[0];
- var r={id:G.nid++,o:o,d:d,via:q.via||null,al:a,m:m,gt:gt,st:'in',arr:G.t+20,dep:0,sv:[0,0,0],out:[],n:0,late:0};G.rt.push(r);ev('rota',{r:r});return null}
+function abrir(o,d,a,m){var q=opcao(o,d,a,m);
+ if(!q.ok)return q.why;if(nivel(o)<nivRota(o,d))return 'Falta status';if(acordos(o)>=limite(o))return 'Limite de acordos';if(repetida(o,d,a)>=2)return 'Limite de 2 acordos iguais';if(G.money<q.preco)return 'Falta dinheiro';
+ G.money-=q.preco;
+ var r={id:G.nid++,o:o,d:d,via:q.via||null,al:a,m:m,gt:-1,pri:0,st:'in',arr:G.t+15+Math.round(Math.random()*30),dep:0,sv:[0,0,0],out:[],n:0,late:0};G.rt.push(r);ev('rota',{r:r});return null}
 function fechar(id){G.rt=G.rt.filter(function(r){return r.id!==id})}
 function servir(r,i){if(r.st!=='gate'||r.sv[i])return false;r.sv[i]=G.t+GRP[MD[r.m][0]].sd[i];var c=GRP[MD[r.m][0]].sv/3;din(r.o,-c);return true}
 function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
@@ -64,19 +74,19 @@ function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k
  else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
 function liberar(r){if(!pronto(r))return null;var g=GRP[MD[r.m][0]],at=G.t-r.dep>DIF[G.dif].tol,v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
  din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
- r.out.push([G.t,G.t+dur(r)]);r.st='in';r.arr=Math.max(r.arr+DIA/g.cap,G.t+25);r.sv=[0,0,0];
+ r.out.push([G.t,G.t+dur(r)]);r.st='in';r.gt=-1;r.arr=Math.max(r.arr+DIA/g.cap*(.72+Math.random()*.56),G.t+25);r.sv=[0,0,0];
  ev('saiu',{r:r,v:v,late:at});return v}
 // quanto falta de cada serviço (0 a 1)
 function prog(r,i){var s=r.sv[i];return s?Math.min(1,Math.max(0,1-(s-G.t)/GRP[MD[r.m][0]].sd[i])):0}
 // avião que precisa do jogador agora
-function precisa(r){return r.st==='gate'&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some(function(s){return !s}))}
+function precisa(r){return r.st==='fila'?escolher(r.o):r.st==='gate'&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some(function(s){return !s}))}
 // próximo momento em que o jogador terá algo a fazer
-function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='in'?r.arr:Math.max.apply(null,r.sv);if(t>G.t&&(n===null||t<n))n=t});return n}
+function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='fila'?0:r.st==='in'?(livres(r.o).length?r.arr:0):Math.max.apply(null,r.sv);if(t>G.t&&(n===null||t<n))n=t});return n}
 // tempo que passou com o jogo fechado, na velocidade normal: só os gerentes trabalham
 // contratar paga o dia na hora; à meia-noite paga o seguinte. Ligar e desligar no mesmo dia não cobra de novo
 function gerente(k,on){var a=G.air[k],d=Math.floor(G.t/DIA);if(!on){a.mgr=false;return 0}a.mgr=true;if(a.pg===d)return 0;var v=salario(k);if(G.money<v){a.mgr=false;return -v}din(k,-v);a.pg=d;return v}
 function temGerente(){return donos().some(function(k){return G.air[k].mgr})}
-function fora(min){min=Math.min(3*DIA,min);if(min<2)return null;var a=G.money;FORA=true;for(var i=0;i<min;i++)passo(1);FORA=false;EV=[];G.rt.forEach(function(r){if(r.st==='gate'&&!G.air[r.o].mgr)r.dep=Math.max(r.dep,G.t+GRP[MD[r.m][0]].tat)});return {min:Math.floor(min),v:G.money-a}}
+function fora(min){min=Math.min(3*DIA,min);if(min<2)return null;var a=G.money;FORA=true;for(var i=0;i<min;i++)passo(1);FORA=false;EV=[];G.rt.forEach(function(r){if(r.st!=='in'&&!G.air[r.o].mgr)r.dep=Math.max(r.dep,G.t+GRP[MD[r.m][0]].tat)});return {min:Math.floor(min),v:G.money-a}}
 function salario(k){var n=donos().filter(function(x){return G.air[x].mgr}).length;return Math.round(PORTE[AP[k][5]].ger*(1+.1*(Math.max(1,n)-1)))}
 function requis(k){var P=PORTE[AP[k][5]];return {P:P,rota:G.rt.some(function(r){return r.d===k}),pts:G.pp[k]||0,st:Math.max.apply(null,donos().map(nivel)),
  get ok(){return this.rota&&this.pts>=P.pts&&this.st>=P.st&&G.money>=P.pr}}}
@@ -92,11 +102,12 @@ function virada(){donos().forEach(function(k){var a=G.air[k];if(a.mgr){din(k,-sa
  G.hist.push(Math.round(G.day));if(G.hist.length>30)G.hist.shift();G.day=0;
  if(G.money<0&&!FORA){G.neg++;ev('neg',{n:G.neg});if(G.dif==='dificil'&&G.neg>=7){G.over=true;ev('fim')}}else if(!FORA)G.neg=0;
  ev('dia')}
-function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();
+function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();var novos=[];
  for(var i=0;i<G.rt.length;i++){var r=G.rt[i];
   if(r.out.length&&r.out[0][1]<=G.t)r.out.shift();
-  if(r.st==='in'){if(G.t>=r.arr){r.st='gate';r.in=G.t;r.dep=G.t+GRP[MD[r.m][0]].tat;r.sv=[0,0,0];if(!G.air[r.o].mgr)ev('chegou',{r:r})}}
-  else if(G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(G.t>=r.dep&&pronto(r))liberar(r)}}
+  if(r.st==='in'){if(G.t>=r.arr){r.st='fila';r.gt=-1;r.fi=G.t;r.pri=r.pri||0;r.dep=G.t+GRP[MD[r.m][0]].tat;novos.push(r)}}
+  else if(r.st==='gate'&&G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(pronto(r)&&(G.t>=r.dep||fila(r.o).length))liberar(r)}}
+ donos().forEach(aloca);novos.forEach(function(r){if(r.st==='fila'&&!G.air[r.o].mgr)ev('fila',{r:r})});
  donos().forEach(function(k){var a=G.air[k],s=a.sale;
   if(a.pend&&G.t>=a.pend.due){var p=a.pend;a.pend=null;if(Math.random()<.2)ev('desistiu',{k:k,b:p.b});else if(donos().length>1)sair(k,p.v);return}
   if(!s)return;s.of=s.of.filter(function(o){return o.exp>G.t});
