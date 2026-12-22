@@ -103,3 +103,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-width:380px){.pg{gap:16px}.mos{width:140px;height:140px}}
 #dlg textarea{display:block;width:100%;margin-top:12px;border-radius:14px;border:1px solid #4A4B51;background:var(--p);padding:10px 12px;font-size:16px;line-height:20px;resize:none;word-break:break-all;color:var(--t);font-family:inherit;user-select:text;-webkit-user-select:text}
 #opc2{display:flex;flex-direction:column;gap:11px}#opc2>*{flex:none;width:100%;max-width:430px;margin-inline:auto}
+
+.jg>.lin b,.vz b{font-weight:500;font-size:16px}.jg,.vz{padding:14px 16px}.jg.at{border-color:var(--a)}.vz .b2{flex:none;width:auto;padding:0 20px;min-height:44px}.jg .bt,.jg .b2{min-height:46px}.jg :disabled{opacity:.4}#menu .g2 .b2{padding:0 4px;font-size:15px}
