@@ -53,7 +53,21 @@ function navv(){$('#nav').innerHTML=[['mapa','Mapa'],['port','Portões'],['rota'
 function abreF(v,a,cheia,topoPx){if($('#folha').hidden)$('#avisos').innerHTML='';var nova=vista!==v||$('#folha').hidden;vista=v;arg=a||{};var f=$('#folha');f.className=cheia?'cheia':'';f.style.top=cheia?'0':'calc('+topoPx+' + var(--st))';f.hidden=false;if(nova){f.scrollTop=0;f.style.animation='none';f.offsetHeight;f.style.animation=''}$('#base').hidden=$('#voo').hidden=true;$('#barra').hidden=true;if(cheia||topoPx==='90px')$('#topo').hidden=cheia;else $('#topo').hidden=false;MAPA.sel(null);navv();pinta()}
 function mapa(){vista='mapa';$('#avisos').className='';$('#folha').hidden=true;$('#base').hidden=$('#barra').hidden=$('#topo').hidden=false;navv();base()}
 var fh='';
-function pinta(forca){if($('#folha').hidden)return;var h=gal(PG[vista]());if(h===fh&&!forca)return;setTimeout(function(){animaP()},0);fh=h;var f=$('#folha'),s=f.scrollTop,r=[].map.call(f.querySelectorAll('.rol'),function(e){return e.scrollLeft}),a=document.activeElement,id=a&&a.id;f.innerHTML=h;f.scrollTop=s;[].forEach.call(f.querySelectorAll('.rol'),function(e,i){if(r[i])e.scrollLeft=r[i]});if(id==='busca'){var b=$('#busca');b.focus();b.setSelectionRange(b.value.length,b.value.length)}}
+// atualiza só o que mudou na tela, sem recriar botões, imagens e linhas (recriar tudo fazia piscar)
+function troca(v,n){
+ if(v.nodeType!==n.nodeType||v.nodeName!==n.nodeName||v.type!==n.type){v.parentNode.replaceChild(n,v);return}
+ if(v.nodeType!==1){if(v.nodeValue!==n.nodeValue)v.nodeValue=n.nodeValue;return}
+ if(/^(arc|[fb]\d)$/.test(v.id)&&v.id===n.id)return; // estes a animação controla
+ if(/^e\d$/.test(v.id)&&v.id===n.id&&n.textContent==='Fazendo'&&/ min$/.test(v.textContent))return;
+ var A=v.attributes,B=n.attributes,i;for(i=A.length-1;i>=0;i--)if(!n.hasAttribute(A[i].name))v.removeAttribute(A[i].name);
+ for(i=0;i<B.length;i++)if(v.getAttribute(B[i].name)!==B[i].value)v.setAttribute(B[i].name,B[i].value);
+ if((v.nodeName==='INPUT'||v.nodeName==='SELECT')&&v!==document.activeElement&&v.value!==n.value&&v.type!=='search')v.value=n.value;
+ filhos(v,n)}
+function filhos(v,n){var a=[].slice.call(v.childNodes),b=[].slice.call(n.childNodes),i;for(i=0;i<b.length;i++)if(a[i])troca(a[i],b[i]);else v.appendChild(b[i]);for(;i<a.length;i++)v.removeChild(a[i])}
+var ftela='';
+function pinta(forca){if($('#folha').hidden)return;var h=gal(PG[vista]());if(h===fh&&!forca)return;fh=h;var f=$('#folha'),t=vista+(arg.d||'')+(arg.k||arg.o||'');
+ if(t!==ftela||!f.firstChild){ftela=t;f.innerHTML=h}else{var n=f.cloneNode(false);n.innerHTML=h;filhos(f,n)}
+ fios();animaP()}
 function cab(t,s,x){return '<div class="cab"><div><h2>'+t+'</h2>'+(s?'<small>'+s+'</small>':'')+'</div>'+(x===0?'':'<button class="rd x" data-a="fecha" aria-label="Fechar">'+X+'</button>')+'</div>'}
 var PG={};
 /* portões */
