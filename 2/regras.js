@@ -1,0 +1,99 @@
+// Departure II · regras do jogo (sem nada de tela, para poder testar sozinho)
+var GRP=[
+ {n:'P', nome:'Pequeno', rec:8000, sv:2000,ac:60000, cap:6,pt:1,tat:45,sd:[12,10,8]},
+ {n:'M', nome:'Médio',   rec:12000,sv:3000,ac:90000, cap:4,pt:2,tat:60,sd:[18,15,12]},
+ {n:'G', nome:'Grande',  rec:20000,sv:5000,ac:150000,cap:2,pt:5,tat:90,sd:[28,24,20]},
+ {n:'GG',nome:'Gigante', rec:26000,sv:7000,ac:190000,cap:2,pt:7,tat:110,sd:[35,30,25]}];
+var PORTE=[ // max = portões, big = maior grupo de avião
+ {n:'Regional',    max:4, big:1,pts:60,  st:2,pr:1e6, ger:15000},
+ {n:'Médio',       max:7, big:2,pts:120, st:2,pr:2e6, ger:30000},
+ {n:'Grande',      max:11,big:3,pts:300, st:3,pr:4e6, ger:60000},
+ {n:'Muito grande',max:16,big:3,pts:600, st:3,pr:8e6, ger:100000},
+ {n:'Mega',        max:22,big:3,pts:1000,st:4,pr:15e6,ger:160000}];
+var DIST=[[1500,1],[4000,2],[9000,4],[13000,8],[1e9,12]];
+var CONT={SA:'BR AR CL PE EC VE CO BO PY UY SR GY',NA:'US CA MX PA CU JM SV CR TT',EU:'IT NO SE DE GB CH DK IE FI AT BE PL IS PT GR HU RS CZ FR ES NL RU TR',AF:'AO ET MA EG CV ZA MZ KE DZ TN MU RW SN CI TZ UG NG CD NA GA',AS:'JP AE SA IL JO LB OM KW IR CN ID PH VN IN PK LK UZ KZ SG MY TH TW KR BH QA HK',OC:'AU PF FJ NZ'};
+var CONTD={};for(var _c in CONT)CONT[_c].split(' ').forEach(function(p){CONTD[p]=_c});
+var BUY=[ // compradores: faixa sobre a referência, prazo (dias), chance de aceitar +10%
+ {n:'Pista Rápida',   lo:.7, hi:.8, d:1,up:0,  pay:0,ok:function(){return true},                  note:'Paga na hora'},
+ {n:'Velho Hangar',   lo:.8, hi:.95,d:3,up:.85,pay:0,ok:function(k){return AP[k][5]<=1},          note:'Gosta de aeroporto menor'},
+ {n:'Vértice',        lo:.9, hi:1.05,d:3,up:.5,pay:0,ok:function(k){return (G.air[k].last||0)>0}, note:'Só compra se dá lucro'},
+ {n:'Horizonte Norte',lo:1,  hi:1.2,d:3,up:.4, pay:5,ok:function(k){return AP[k][5]>=2},          note:'Paga em 5 dias'},
+ {n:'Coroa Azul',     lo:1.05,hi:1.2,d:2,up:0, pay:0,ok:function(k){return nivel(k)>=3},          note:'Só status 3 ou 4'}];
+var DIF={facil:{n:'Fácil',ini:450000,tol:60,rec:1},normal:{n:'Normal',ini:300000,tol:30,rec:1},dificil:{n:'Difícil',ini:300000,tol:20,rec:.9}};
+var SERV=['Combustível','Catering','Limpeza'],DIA=1440;
+var G=null,EV=[],FORA=false; // EV = avisos para a tela
+function ev(t,o){EV.push(Object.assign({t:t},o||{}))}
+var _km={};
+function km(a,b){var k=a<b?a+b:b+a;if(_km[k])return _km[k];var r=Math.PI/180,p=AP[a],q=AP[b];
+ return _km[k]=Math.round(12742*Math.asin(Math.min(1,Math.sqrt(Math.pow(Math.sin((q[0]-p[0])*r/2),2)+Math.cos(p[0]*r)*Math.cos(q[0]*r)*Math.pow(Math.sin((q[1]-p[1])*r/2),2)))))}
+function novo(d){G={v:1,dif:d,t:8*60,money:DIF[d].ini,neg:0,over:false,air:{GIG:{g:3,pts:0,mgr:false,paid:2e6,day:0,last:0,sale:null,pend:null}},rt:[],pp:{},hist:[],day:0,nid:1,best:1};return G}
+function donos(){return Object.keys(G.air)}
+function metas(k){var b=PORTE[AP[k][5]].pts;return [0,b,b*3,b*8]}
+function nivel(k){var p=G.air[k].pts,m=metas(k),n=1;for(var i=1;i<4;i++)if(p>=m[i])n=i+1;return n}
+function portMax(k,n){var M=PORTE[AP[k][5]].max;return Math.max(3,Math.round(M*[.36,.55,.73,1][(n||nivel(k))-1]))}
+function portNivel(k,i){for(var n=1;n<=4;n++)if(i<portMax(k,n))return n;return 4}
+function precoPortao(k){return Math.round(150000*Math.pow(1.25,G.air[k].g-3)/1000)*1000}
+function multDist(d){for(var i=0;i<DIST.length;i++)if(d<=DIST[i][0])return DIST[i][1]}
+function inter(a,b){return AP[a][4]!==AP[b][4]}
+// status que a rota exige: no Brasil começa pelos voos nacionais; fora, pelo continente
+function nivRota(o,d){var p=AP[o][4],q=AP[d][4],D=km(o,d);if(p===q)return 1;var c=CONTD[p]===CONTD[q];if(p==='BR')return c?2:D<=10500?3:4;return c?1:D<=10500?2:3}
+function cias(o,d){var p=AP[o][4],q=AP[d][4];return Object.keys(AL).filter(function(a){var c=AL[a][1];return c===p||c===q})}
+// melhor forma de o modelo fazer a rota: direta ou com conexão em aeroporto comprado
+function caminho(o,d,m){var R=MD[m][1];if(km(o,d)<=R)return {via:null,km:km(o,d)};var b=null;donos().forEach(function(v){if(v===o||v===d||PORTE[AP[v][5]].big<MD[m][0])return;var a=km(o,v),c=km(v,d);if(a<=R&&c<=R&&(!b||a+c<b.km))b={via:v,km:a+c}});return b}
+function precoRota(o,d,m){return GRP[MD[m][0]].ac*multDist(km(o,d))}
+function lucroVoo(o,d,m){var g=GRP[MD[m][0]];return g.rec*(inter(o,d)?1.6:1)*DIF[G.dif].rec-g.sv}
+function opcao(o,d,a,m){var g=MD[m][0],c=caminho(o,d,m),w='';
+ if(g>PORTE[AP[o][5]].big||g>PORTE[AP[d][5]].big)w='Não cabe em '+AP[g>PORTE[AP[d][5]].big?d:o][3];
+ else if(g===3&&nivel(o)<4)w='Libera no status 4';
+ else if(!c)w='Só com conexão';
+ return {m:m,g:g,ok:!w,why:w,via:c&&c.via,preco:precoRota(o,d,m),lucro:lucroVoo(o,d,m)}}
+function livres(o){var u={};G.rt.forEach(function(r){if(r.o===o)u[r.gt]=1});var l=[];for(var i=0;i<G.air[o].g;i++)if(!u[i])l.push(i);return l}
+function repetida(o,d,a){return G.rt.filter(function(r){return r.o===o&&r.d===d&&r.al===a}).length}
+function dur(r){return Math.round(((r.via?km(r.o,r.via)+km(r.via,r.d):km(r.o,r.d))/850*60)+30+(r.via?80:0))}
+function abrir(o,d,a,m,gt){var q=opcao(o,d,a,m),L=livres(o);
+ if(!q.ok)return q.why;if(nivel(o)<nivRota(o,d))return 'Falta status';if(!L.length)return 'Sem portão livre';if(repetida(o,d,a)>=2)return 'Limite de 2 acordos iguais';if(G.money<q.preco)return 'Falta dinheiro';
+ G.money-=q.preco;if(L.indexOf(gt)<0)gt=L[0];
+ var r={id:G.nid++,o:o,d:d,via:q.via||null,al:a,m:m,gt:gt,st:'in',arr:G.t+20,dep:0,sv:[0,0,0],out:[],n:0,late:0};G.rt.push(r);ev('rota',{r:r});return null}
+function fechar(id){G.rt=G.rt.filter(function(r){return r.id!==id})}
+function servir(r,i){if(r.st!=='gate'||r.sv[i])return false;r.sv[i]=G.t+GRP[MD[r.m][0]].sd[i];var c=GRP[MD[r.m][0]].sv/3;din(r.o,-c);return true}
+function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
+function pronto(r){return r.st==='gate'&&r.sv.every(function(s){return s&&s<=G.t})}
+function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k].pts+p);var b=nivel(k);if(b>a)ev('nivel',{k:k,n:b});if(b<a)ev('cai',{k:k,n:b})}
+ else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
+function liberar(r){if(!pronto(r))return null;var g=GRP[MD[r.m][0]],at=G.t-r.dep>DIF[G.dif].tol,v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
+ din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
+ r.out.push([G.t,G.t+dur(r)]);r.st='in';r.arr=Math.max(r.arr+DIA/g.cap,G.t+25);r.sv=[0,0,0];
+ ev('saiu',{r:r,v:v,late:at});return v}
+// quanto falta de cada serviço (0 a 1)
+function prog(r,i){var s=r.sv[i];return s?Math.min(1,Math.max(0,1-(s-G.t)/GRP[MD[r.m][0]].sd[i])):0}
+// avião que precisa do jogador agora
+function precisa(r){return r.st==='gate'&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some(function(s){return !s}))}
+// próximo momento em que o jogador terá algo a fazer
+function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='in'?r.arr:Math.max.apply(null,r.sv);if(t>G.t&&(n===null||t<n))n=t});return n}
+// tempo que passou com o jogo fechado, na velocidade normal: só os gerentes trabalham
+function fora(min){min=Math.min(3*DIA,min);if(min<2)return null;var a=G.money;FORA=true;for(var i=0;i<min;i++)passo(1);FORA=false;EV=[];G.rt.forEach(function(r){if(r.st==='gate'&&!G.air[r.o].mgr)r.dep=Math.max(r.dep,G.t+GRP[MD[r.m][0]].tat)});return {min:Math.floor(min),v:G.money-a}}
+function salario(k){var n=donos().filter(function(x){return G.air[x].mgr}).length;return Math.round(PORTE[AP[k][5]].ger*(1+.1*(Math.max(1,n)-1)))}
+function requis(k){var P=PORTE[AP[k][5]];return {P:P,rota:G.rt.some(function(r){return r.d===k}),pts:G.pp[k]||0,st:Math.max.apply(null,donos().map(nivel)),
+ get ok(){return this.rota&&this.pts>=P.pts&&this.st>=P.st&&G.money>=P.pr}}}
+function comprar(k){if(G.air[k]||!requis(k).ok)return false;var P=PORTE[AP[k][5]];G.money-=P.pr;G.air[k]={g:3,pts:0,mgr:false,paid:P.pr,day:0,last:0,sale:null,pend:null};delete G.pp[k];G.best=Math.max(G.best,donos().length);ev('comprou',{k:k});return true}
+function comprarPortao(k){var a=G.air[k],p=precoPortao(k);if(a.g>=portMax(k)||G.money<p)return false;G.money-=p;a.paid+=p;a.g++;ev('portao',{k:k});return true}
+function refVenda(k){return G.air[k].paid*(.3+.1*nivel(k))}
+function vender(k,on){if(on&&donos().length<2)return false;G.air[k].sale=on?{next:G.t+DIA*(.3+Math.random()*.5),of:[]}:null;return true}
+function pedir(k,i){var o=G.air[k].sale.of[i];if(!o||o.up)return;if(Math.random()<BUY[o.b].up){o.up=1;o.v=Math.round(o.v*1.1/1e4)*1e4;return true}G.air[k].sale.of.splice(i,1);return false}
+function aceitar(k,i){var a=G.air[k],o=a.sale.of[i];if(BUY[o.b].pay){a.pend={b:o.b,v:o.v,due:G.t+BUY[o.b].pay*DIA};a.sale=null;return 'pend'}sair(k,o.v);return 'ok'}
+function sair(k,v){G.money+=v;delete G.air[k];G.rt=G.rt.filter(function(r){return r.o!==k&&r.via!==k});ev('vendeu',{k:k,v:v})}
+function virada(){donos().forEach(function(k){var a=G.air[k];if(a.mgr)din(k,-salario(k))});
+ donos().forEach(function(k){var a=G.air[k];a.last=a.day;a.day=0});
+ G.hist.push(Math.round(G.day));if(G.hist.length>30)G.hist.shift();G.day=0;
+ if(G.money<0&&!FORA){G.neg++;ev('neg',{n:G.neg});if(G.dif==='dificil'&&G.neg>=7){G.over=true;ev('fim')}}else if(!FORA)G.neg=0;
+ ev('dia')}
+function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();
+ for(var i=0;i<G.rt.length;i++){var r=G.rt[i];
+  if(r.out.length&&r.out[0][1]<=G.t)r.out.shift();
+  if(r.st==='in'){if(G.t>=r.arr){r.st='gate';r.in=G.t;r.dep=G.t+GRP[MD[r.m][0]].tat;r.sv=[0,0,0];if(!G.air[r.o].mgr)ev('chegou',{r:r})}}
+  else if(G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(G.t>=r.dep&&pronto(r))liberar(r)}}
+ donos().forEach(function(k){var a=G.air[k],s=a.sale;
+  if(a.pend&&G.t>=a.pend.due){var p=a.pend;a.pend=null;if(Math.random()<.2)ev('desistiu',{k:k,b:p.b});else if(donos().length>1)sair(k,p.v);return}
+  if(!s)return;s.of=s.of.filter(function(o){return o.exp>G.t});
+  if(G.t>=s.next){s.next=G.t+DIA*[5,4,3,2][nivel(k)-1]*(.8+Math.random()*.4);var L=[];BUY.forEach(function(b,n){if(b.ok(k)&&!s.of.some(function(o){return o.b===n}))L.push(n)});
+   if(L.length){var n=L[Math.floor(Math.random()*L.length)],b=BUY[n];s.of.push({b:n,v:Math.round(refVenda(k)*(b.lo+Math.random()*(b.hi-b.lo))/1e4)*1e4,exp:G.t+b.d*DIA,up:0});ev('oferta',{k:k,b:n})}}})}

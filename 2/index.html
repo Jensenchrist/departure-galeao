@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Departure II</title>
+<meta name="claude:search" content="Jogo de administração de aeroportos e rotas aéreas em um mapa-múndi dourado. O jogador começa com um aeroporto, fecha acordos com companhias, cuida dos serviços de cada avião nos portões, junta pontos e dinheiro e compra outros aeroportos. Simulador de empresa aérea, estilo tycoon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<link rel="icon" type="image/png" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Departure II">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="estilo.css?v=1797947411">
+</head>
+<body>
+<canvas id="mapa" aria-label="Mapa-múndi com aeroportos, rotas e aviões"></canvas>
+<div id="ui" hidden>
+  <div id="topo" class="cx">
+    <div><small class="amb">Caixa</small><b id="cx">R$ 0</b></div>
+    <div class="dir"><small id="dia">Dia 1</small><b id="hora">08:00</b></div>
+  </div>
+  <div id="barra">
+    <div id="vel" class="seg" role="group" aria-label="Velocidade do tempo"></div>
+    <button id="bOpc" class="rd" aria-label="Opções"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </div>
+  <div id="avisos" aria-live="polite"></div>
+  <div id="voo" class="cx" hidden></div>
+  <button id="base" class="cx"></button>
+  <section id="folha" hidden></section>
+  <nav id="nav" class="cx"></nav>
+</div>
+<div id="capa">
+  <div id="fundo"></div>
+  <div id="arte">
+    <svg id="rotaC" viewBox="0 0 852 1846" aria-hidden="true"><path id="pC" d="M504 912C510 862 560 812 616 801C632 770 618 716 648 676C664 652 694 628 705 598" fill="none"/><g id="avC"><path transform="scale(1.9) translate(-12 -12)" d="M12 1c.9 0 1.5 1.2 1.5 3v5l8.5 5.2v2.2l-8.5-2.6v5l2.6 2v1.7L12 21.3l-4.1 1.2v-1.7l2.6-2v-5L2 16.4v-2.2L10.5 9V4c0-1.8.6-3 1.5-3z"/></g></svg>
+    <h1 aria-label="Departure II"><span>DEPARTURE</span><i aria-hidden="true"><u></u><u></u></i></h1>
+    <div id="menu"></div>
+  </div>
+</div>
+<div id="dlg" hidden></div>
+<script>var VER='1797947411';
+// aviso de versão nova: recarrega quando o site foi atualizado
+fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():VER}).then(function(v){v=v.trim();if(/^\d+$/.test(v)&&v!==VER&&location.search.indexOf(v)<0)location.replace('?v='+v)}).catch(function(){});</script>
+<script src="dados.js?v=1797947411"></script>
+<script src="regras.js?v=1797947411"></script>
+<script src="som.js?v=1797947411"></script>
+<script src="mapa.js?v=1797947411"></script>
+<script src="tela.js?v=1797947411"></script>
+</body>
+</html>

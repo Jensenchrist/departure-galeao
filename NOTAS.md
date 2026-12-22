@@ -305,3 +305,6 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Embaixo: código IATA em Doto amarelo, nome, cidade, duração desde o Galeão e logos das companhias que operam (`LINES`).
 - Imagens próprias: `APTIMG={JFK:1}` → `apt/JFK.jpg` (vem antes das fotos da Wikipédia; ↻ alterna entre as duas).
 - (20/12) Jeferson pediu: só as imagens que ele manda (`APTIMG`, hoje JFK e GIG). A busca na Wikipédia (`aptFetch`) ficou no código, mas desligada. Sem imagem: fundo escuro com o código.
+
+## Departure II (22/12/2026)
+- Jogo novo na pasta `2/` (mapa-múndi, compra de aeroportos). Não mexe no Departure 1. Guia em `2/LEIA-ME.md`.
