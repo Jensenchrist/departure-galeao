@@ -313,3 +313,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Acordo é do aeroporto, não do portão: até 2 por portão (`limite`). O avião só ocupa portão no chão (`st:'gate'`); sem vaga fica em `st:'fila'`, dando voltas no mapa. `escolher/pousa/prioridade/aloca` em `2/regras.js`.
 - Voltas com intervalo sorteado (72% a 128% do ciclo). Voos por dia: P 4, M 3, G 2. Aeroportos custam o dobro e pedem 1,5x os pontos.
 - Fechado, o jogo só anda com gerente; salário pago na contratação e à meia-noite. 5 jogos salvos (`departure2_jogo`, `_2`…`_5`). Mapa sem brilho no contorno.
+
+### Departure II: horários fixos (22/12/2026)
+- Substitui "2 acordos por portão": acordos sem limite, cada um é um voo com `h` (minuto da chegada) e `ds` (dias, bit 0 = segunda). `horarios(o,d,a)` dá sempre as mesmas opções; `juntos()` conta aviões no chão ao mesmo tempo; `agendaH()` desenha a agenda em Portões.
+- Preço por voo diário (P 30, M 45, G 75, GG 95 mil × distância × dias/7), +2,5% por acordo que o aeroporto já tem (`SUBE`).
+- `migra()` converte jogos antigos: cada acordo vira os voos que fazia por dia.
