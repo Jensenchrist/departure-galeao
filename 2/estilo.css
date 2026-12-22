@@ -100,3 +100,4 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .srv button{gap:7px;padding-left:6px}
 @media(max-width:380px){.pg{gap:16px}.mos{width:140px;height:140px}}
 #dlg textarea{display:block;width:100%;margin-top:12px;border-radius:14px;border:1px solid #4A4B51;background:var(--p);padding:10px 12px;font-size:16px;line-height:20px;resize:none;word-break:break-all;color:var(--t);font-family:inherit;user-select:text;-webkit-user-select:text}
+#opc2{display:flex;flex-direction:column;gap:11px}#opc2>*{flex:none;width:100%;max-width:430px;margin-inline:auto}
