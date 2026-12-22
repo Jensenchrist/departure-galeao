@@ -13,7 +13,7 @@ var MAPA=(function(){
  var suja=1;
  function minz(){return Math.max(W/WW,H*.62/HH)}
  function prende(){V.z=Math.min(ZM,Math.max(minz(),V.z));var a=W/2/V.z,b=H*.42/V.z;V.x=Math.min(WW-a,Math.max(a,V.x));V.y=Math.min(HH-b*.55,Math.max(b*.55,V.y));suja=1}
- function tam(){D=Math.min(3,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;prende()}
+ function tam(){D=Math.min(3,window.devicePixelRatio||1);W=innerWidth;H=ALT;cv.width=W*D;cv.height=H*D;prende()}
  function S(p){return [(p[0]-V.x)*V.z+W/2,(p[1]-V.y)*V.z+H*.46]}
  function U(x,y){return [(x-W/2)/V.z+V.x,(y-H*.46)/V.z+V.y]}
  // linhas de grande círculo
@@ -37,7 +37,7 @@ var MAPA=(function(){
  function perto(al){var a=U(0,0),e=U(W,H),L=[];for(var y=Math.max(0,Math.floor(a[1]/512));y<=Math.min(8,Math.floor(e[1]/512));y++)for(var x=Math.max(0,Math.floor(a[0]/512));x<=Math.min(15,Math.floor(e[0]/512));x++){var k=x+'_'+y;if(!QD[k]&&VET[k])QD[k]=VET[k].map(function(s){return new Path2D(s)});L.push([x*512,y*512,QD[k]])}
   if(!Object.keys(VET).length)return;c.save();c.globalAlpha=al;c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);var o=S([0,0]),t=textura();if(t.setTransform)t.setTransform(new DOMMatrix([.5,0,0,.5,o[0]%128,o[1]%128]));
   function cada(f){L.forEach(function(q){if(!q[2])return;var p=S([q[0],q[1]]);c.save();c.beginPath();c.rect(p[0]-.3,p[1]-.3,512*V.z+.6,512*V.z+.6);c.clip();c.translate(p[0],p[1]);c.scale(V.z/20,V.z/20);f(q[2],20/V.z);c.restore()})}
-  c.lineJoin='round';cada(function(q,u){[[22,.05],[12,.09],[5,.14]].forEach(function(w){c.globalAlpha=al*w[1];c.strokeStyle='#F0B878';c.lineWidth=w[0]*u;c.stroke(q[1])});c.globalAlpha=al});
+  c.lineJoin='round';cada(function(q,u){[[26,.022],[22,.026],[18,.03],[14,.036],[10,.045],[6.5,.06],[3.5,.08]].forEach(function(w){c.globalAlpha=al*w[1];c.strokeStyle='#F0B878';c.lineWidth=w[0]*u;c.stroke(q[1])});c.globalAlpha=al});
   // a textura fica em pixels de tela: preenche recortando pela terra
   L.forEach(function(q){if(!q[2])return;var p=S([q[0],q[1]]);c.save();c.beginPath();c.rect(p[0]-.3,p[1]-.3,512*V.z+.6,512*V.z+.6);c.clip();c.translate(p[0],p[1]);c.scale(V.z/20,V.z/20);c.clip(q[2][0]);c.scale(20/V.z,20/V.z);c.translate(-p[0],-p[1]);c.fillStyle=t;c.fillRect(Math.max(0,p[0]-1),Math.max(0,p[1]-1),W,H);c.restore()});
   cada(function(q,u){c.strokeStyle='rgba(60,38,14,.75)';c.lineWidth=1.3*u;c.stroke(q[1]);c.strokeStyle='rgba(30,24,18,.85)';c.lineWidth=1.5*u;c.stroke(q[2])});c.restore()}
@@ -63,7 +63,7 @@ var MAPA=(function(){
   var esp={};G.rt.forEach(function(r){if(r.st==='gate'&&!own[r.o].mgr)esp[r.o]=(esp[r.o]||0)+1});
   for(var k in own){var s=S(XY[k]),R=V.z<.16?13:V.z<.24?19:27;if(esp[k]&&!O.mov){var u=(ms%1900)/1900;c.globalAlpha=(1-u)*.8;bola(s,R*(.5+u*.9),null,'#F0A857',2);c.globalAlpha=1}
    var g=c.createRadialGradient(s[0],s[1],1,s[0],s[1],R);g.addColorStop(0,'rgba(255,190,110,.95)');g.addColorStop(.35,'rgba(240,168,87,.35)');g.addColorStop(1,'rgba(20,18,15,.3)');bola(s,R,g,'#F0A857',1.8);
-   c.setLineDash([1,4.4]);bola(s,R-5,null,'rgba(255,219,166,.8)',2.6);c.setLineDash([]);bola(s,Math.max(5,R*.3),'#FFCB8A');hit.push([k,s[0],s[1],3,R])}
+   c.beginPath();for(var nn=R>20?36:R>15?24:16,j=0;j<nn;j++){var an=j/nn*Math.PI*2;c.moveTo(s[0]+Math.cos(an)*(R-6.4),s[1]+Math.sin(an)*(R-6.4));c.lineTo(s[0]+Math.cos(an)*(R-3.8),s[1]+Math.sin(an)*(R-3.8))}c.strokeStyle='rgba(255,219,166,.8)';c.lineWidth=1;c.stroke();bola(s,Math.max(5,R*.3),'#FFCB8A');hit.push([k,s[0],s[1],3,R])}
   // nomes
   // prefixo (GIG) e, de perto, a cidade embaixo; nos outros aeroportos só o prefixo, bem discreto
   var cx=[];function nome(k,cor,tipo){var s=S(XY[k]);if(s[0]<-20||s[0]>W+20||s[1]<0||s[1]>H)return;var f=tipo===2?10.5:tipo?13:14.5,n=tipo!==2&&V.z>=.24?AP[k][3]:'';c.font='700 '+f+'px Roboto,Arial';var w=c.measureText(k).width,w2=0;if(n){c.font='400 11.5px Roboto,Arial';w2=c.measureText(n).width}
