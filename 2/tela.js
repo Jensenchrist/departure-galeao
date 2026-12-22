@@ -16,9 +16,11 @@ function esperas(){return G.rt.filter(precisa).sort(function(a,b){return a.dep-b
 function progN(k){var m=metas(k),n=nivel(k);return n>3?1:(G.air[k].pts-m[n-1])/(m[n]-m[n-1])}
 /* opções e jogo salvo */
 var NET=/github\.io$/.test(location.hostname);
-var O={radio:0,mus:60,fx:80,tocar:true,logo:0,av:true,mov:matchMedia('(prefers-reduced-motion:reduce)').matches};
+var O={radio:0,mus:60,fx:80,tocar:true,logo:0,av:true,mov:false};
 function le(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-Object.assign(O,le('departure2_opc')||{});if(!NET)O.radio=0;
+Object.assign(O,le('departure2_opc')||{});
+// as animações fazem parte do jogo: só param pelo botão das Opções, não pelo ajuste do aparelho
+if(!O.mv2){O.mov=false;O.mv2=1}function calma(){document.documentElement.classList.toggle('calmo',!!O.mov)}calma();if(!NET)O.radio=0;
 function salva(){if(G)G.ts=Date.now();return G&&!G.over?grava('departure2_jogo',G):false}
 var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return {G:G,vista:cap?'capa':'mapa'}});
 /* avisos */
@@ -133,7 +135,7 @@ var AC={fecha:function(){if(vista==='rota'&&arg.d&&!arg.dm)return rota(arg.o);ma
  aceita:function(d){var o=G.air[d.k].sale.of[+d.i];dlg('Vender '+AP[d.k][3]+'?','Você recebe '+fm(o.v)+(BUY[o.b].pay?' em 5 dias':'')+' e perde as rotas que saem ou fazem conexão lá.',[['Vender',function(){aceitar(d.k,+d.i);eventos();if(vista==='adm')pinta(1)},'bt'],['Manter',null,'']])},
  radio:function(d){O.radio=+d.i;O.tocar=true;SOM.liga();SOM.toca();gop()},leva:leva,traz:traz,
  logo:function(d){O.logo=+d.i;gop()},tg:function(d){O[d.i]=!O[d.i];gop()},tocar:function(){O.tocar=!O.tocar;SOM.liga();SOM.toca();gop()},prox:function(){O.tocar=true;SOM.liga();SOM.prox();gop()},salva:function(){arg.sv=salva()?'Jogo salvo':'Não deu para salvar'},capa:function(){salva();mostraCapa()},fechaO:function(){$('#opc2').remove()}};
-function gop(){grava('departure2_opc',O)}
+function gop(){calma();grava('departure2_opc',O)}
 function clica(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;SOM.liga();var f=AC[b.dataset.a];if(f){if(b.dataset.a!=='srv'&&b.dataset.a!=='lib')SOM.fx('clique',.3);f(b.dataset);if($('#opc2'))$('#opc2').innerHTML=opcoes();else pinta(1)}}
 $('#folha').addEventListener('click',clica);
 function desl(e){var t=e.target;if(t.id==='busca'){arg.q=t.value;arg.n=40;pinta()}else if(/^r_/.test(t.id)){var i=t.id.slice(2);O[i]=+t.value;t.style.setProperty('--v',t.value+'%');t.parentNode.querySelector('output').textContent=t.value+'%';SOM.vol();gop();fh=''}}
