@@ -46,7 +46,7 @@ var MAPA=(function(){
    if(r.st==='fila'){var f=[r,1,1,Infinity];f.k=1;o.push(f)}else if(r.st==='gate'&&orb[r.id]&&orb[r.id].q){var b=orb[r.id];b.f=b.f||agora;var k=1-(agora-b.f)/1500;if(k>0){var f=[r,1,1,-1];f.k=k;o.push(f)}else delete orb[r.id]}});return o}
  // espera em volta do aeroporto: sem portão, o avião chega na borda do mostrador e fica dando voltas
  var orb={},orbG=null,agora=0;function raio(r){return (V.z<.16?13:V.z<.24?19:27)+11+(r.id%3)*6}
- function vaga(r){return G.air[r.o].mgr?livres(r.o).length>0:livres(r.o).length>0&&!fila(r.o).length}
+ function vaga(r){return direto1(r)}
  function desenha(ms){
   c.setTransform(D,0,0,D,0,0);c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);c.imageSmoothingEnabled=true;
   var b=im('t/m0.jpg'),o=S([0,0]);if(b.complete&&b.ok)c.drawImage(b,o[0],o[1],WW*V.z,HH*V.z);
