@@ -43,7 +43,7 @@ h2{margin:0;font-size:25px;line-height:29px;font-weight:500;text-wrap:balance}.c
 .port{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .port button{height:54px;border-radius:14px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:13px;white-space:nowrap;overflow:hidden}
 .port b{font-weight:500;font-size:16px;line-height:19px}
-.port .esp2{background:var(--g);color:var(--k)}.port .voo{background:#4A3D2B;color:var(--c)}.port .liv,.port .ven{background:var(--p);border:1px dashed var(--a)}.port .tr{border-color:#303136;color:#97928A}
+.port .esp2{background:var(--g);color:var(--k)}.port .trab{background:linear-gradient(180deg,#D94A3D,#A3281F);color:#FFF}.port .pro{background:linear-gradient(180deg,#A6E89B,#45AD58);color:#0C1F10}.port .voo{background:#4A3D2B;color:var(--c)}.port .liv,.port .ven{background:var(--p);border:1px dashed var(--a)}.port .tr{border-color:#303136;color:#97928A}
 .port .sel{border:2px solid #FFF3DC}
 .lin{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .big{font-size:20px;line-height:24px;font-weight:500}
