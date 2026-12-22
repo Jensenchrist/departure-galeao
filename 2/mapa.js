@@ -45,7 +45,7 @@ var MAPA=(function(){
  function voos(){var o=[],t=G.t;G.rt.forEach(function(r){var d=dur(r);r.out.forEach(function(u){o.push([r,(t-u[0])/(u[1]-u[0]),0,u[1]])});if(r.st==='in'&&r.arr-t<d)o.push([r,1-(r.arr-t)/d,1,r.arr]);
    if(r.st==='fila'){var f=[r,1,1,Infinity];f.k=1;o.push(f)}else if(r.st==='gate'&&orb[r.id]&&orb[r.id].q){var b=orb[r.id];b.f=b.f||agora;var k=1-(agora-b.f)/1500;if(k>0){var f=[r,1,1,-1];f.k=k;o.push(f)}else delete orb[r.id]}});return o}
  // espera em volta do aeroporto: sem portão, o avião chega na borda do mostrador e fica dando voltas
- var orb={},orbG=null,agora=0;function raio(r){return (V.z<.16?13:V.z<.24?19:27)+11+(r.id%3)*6}
+ var orb={},orbG=null,agora=0;function raio(r){return 23+(r.id%3)*7}
  function vaga(r){return direto1(r)}
  // ---- dia e noite: a sombra segue o Sol na hora do jogo (hora de Brasília = UTC-3)
  var RD=Math.PI/180,CID=null,mN=null,mT=-1e9,spr=null;
@@ -94,13 +94,14 @@ var MAPA=(function(){
   (nt?[['#17140f',3.4,.4],['#FF9A45',5,.13],['#FFDDA8',1.2,.7]]:[['#17140f',3.4,.6],['#FFE2B4',1,.4]]).forEach(function(e){c.globalAlpha=e[2];c.strokeStyle=e[0];c.lineWidth=e[1];c.lineJoin='round';c.beginPath();for(var k in seg)traco(seg[k]);c.stroke()});c.globalAlpha=1;
   for(var k in dest)if(!own[k]){var s=S(XY[k]);if(!O.mov){var pl=(ms/2000+(k.charCodeAt(0)*7+k.charCodeAt(1)*3+k.charCodeAt(2))%20/20)%1;c.globalAlpha=(1-pl)*.6;bola(s,5+pl*11,null,'#FFE2B4',1.2);c.globalAlpha=1}bola(s,4.4,'#FFF3DC','#17140f',2);hit.push([k,s[0],s[1],2])}
   var esp={};G.rt.forEach(function(r){if(r.st==='gate'&&!own[r.o].mgr)esp[r.o]=(esp[r.o]||0)+1});
-  for(var k in own){var s=S(XY[k]),R=V.z<.16?13:V.z<.24?19:27;if(esp[k]&&!O.mov){var u=(ms%1900)/1900;c.globalAlpha=(1-u)*.8;bola(s,R*(.5+u*.9),null,'#F0A857',2);c.globalAlpha=1}
-   var g=c.createRadialGradient(s[0],s[1],1,s[0],s[1],R);g.addColorStop(0,'rgba(255,190,110,.95)');g.addColorStop(.35,'rgba(240,168,87,.35)');g.addColorStop(1,'rgba(20,18,15,.3)');bola(s,R,g,'#F0A857',1.8);
-   c.beginPath();for(var nn=R>20?36:R>15?24:16,j=0;j<nn;j++){var an=j/nn*Math.PI*2;c.moveTo(s[0]+Math.cos(an)*(R-6.4),s[1]+Math.sin(an)*(R-6.4));c.lineTo(s[0]+Math.cos(an)*(R-3.8),s[1]+Math.sin(an)*(R-3.8))}c.strokeStyle='rgba(255,219,166,.8)';c.lineWidth=1;c.stroke();bola(s,Math.max(5,R*.3),'#FFCB8A');hit.push([k,s[0],s[1],3,R])}
+  // meus aeroportos: ponto âmbar com brilho e um pulso fino; com avião esperando, pulsa mais rápido e mais forte
+  for(var k in own){var s=S(XY[k]),R=V.z<.16?4.6:V.z<.24?5.2:6,es=esp[k],g=c.createRadialGradient(s[0],s[1],R*.6,s[0],s[1],R*2.9);g.addColorStop(0,'rgba(255,176,88,.5)');g.addColorStop(1,'rgba(255,160,70,0)');bola(s,R*2.9,g,null);
+   if(!O.mov)for(var v=0;v<(es?2:1);v++){var u=(ms/(es?1500:2800)+v*.5)%1;c.globalAlpha=(1-u)*(1-u)*(es?.95:.6);bola(s,R+u*R*(es?2.6:2),null,'#FFC274',es?1.7:1.2)}c.globalAlpha=1;
+   bola(s,R,'#FFC27A','#17140f',2);hit.push([k,s[0],s[1],3,24])}
   // nomes
   // prefixo (GIG) e, de perto, a cidade embaixo; nos outros aeroportos só o prefixo, bem discreto
   var cx=[];function nome(k,cor,tipo){var s=S(XY[k]);if(s[0]<-20||s[0]>W+20||s[1]<0||s[1]>H)return;var f=tipo===2?10.5:tipo?13:14.5,n=tipo!==2&&V.z>=.24?AP[k][3]:'';c.font='700 '+f+'px Roboto,Arial';var w=c.measureText(k).width,w2=0;if(n){c.font='400 11.5px Roboto,Arial';w2=c.measureText(n).width}
-   var w0=Math.max(w,w2),h=n?15:f*.6,d=own[k]?(V.z<.16?17:V.z<.24?23:32):tipo===2?7:9,L=[[s[0]+d,s[1],0],[s[0]-d-w0,s[1],1],[s[0]-w0/2,s[1]+d+h,2]];
+   var w0=Math.max(w,w2),h=n?15:f*.6,d=own[k]?(V.z<.24?10:12):tipo===2?7:9,L=[[s[0]+d,s[1],0],[s[0]-d-w0,s[1],1],[s[0]-w0/2,s[1]+d+h,2]];
    for(var i=0;i<3;i++){var q=L[i],b=[q[0]-2,q[1]-h,q[0]+w0+2,q[1]+h];if(b[0]<2||b[2]>W-2)continue;if(cx.some(function(z){return b[0]<z[2]&&b[2]>z[0]&&b[1]<z[3]&&b[3]>z[1]}))continue;cx.push(b);c.textAlign='left';c.lineJoin='round';
     var al=function(m){return q[0]+(q[2]===1?w0-m:q[2]===2?(w0-m)/2:0)},esc=function(t,x,y,r){c.strokeStyle='rgba(8,8,8,'+(tipo===2?.55:.85)+')';c.lineWidth=tipo===2?2.4:3.4;c.strokeText(t,x,y);c.fillStyle=r;c.fillText(t,x,y)};
     c.font='700 '+f+'px Roboto,Arial';esc(k,al(w),q[1]-(n?6.5:0),cor);if(n){c.font='400 11.5px Roboto,Arial';esc(n,al(w2),q[1]+7.5,'#F6F0E6')}return}}
