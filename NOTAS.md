@@ -339,3 +339,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - 7 desenhos de avião por família (`tipo()`). O mapa continua com o avião de antes.
 - Vale para aeroportos com até 12 portões; acima disso segue a planta antiga (`PG.port`).
 - **Voltar para a versão anterior:** ramo `departure2-antes-do-aeroporto-vivo` (`git checkout origin/departure2-antes-do-aeroporto-vivo -- 2` e publicar).
+
+## Departure II: barra de ícones e respiro no topo (23/12/2026)
+- Barra de baixo com ícones em metal (`IG` em `tela.js`, estilos `#nav` no fim do `estilo.css`).
+- Aeroporto encolhido (`Y0=208,Y1=706`, aviões 8% menores) para a barra não cobrir a cabeceira 28.
+- O iPhone desfoca o alto da tela até perto de 78 px: nada de texto acima disso.
