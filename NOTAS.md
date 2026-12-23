@@ -324,3 +324,7 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - `mapa.js`: `sol()` dá a posição do Sol pela hora do jogo (Brasília = UTC-3; dia 1 = solstício de dezembro), `sombra()` multiplica o mapa por uma máscara do mundo de 256x142, `luzes()` desenha as cidades de `cidades.json` (GeoNames, CC BY 4.0; [x, y, mil habitantes] em ordem de tamanho).
 - Opções: `O.noi` (liga/desliga) e `O.luz` (0 discretas, 1 cheias, 2 sem luzes).
 - O fundo do mapa fica guardado em `Fc`, com folga de 90 px, e só é refeito quando preciso.
+
+### Departure II: planta do terminal (23/12/2026)
+- Portões viraram a planta do terminal: `terminal(T)` em `2/tela.js` desenha o SVG e põe botões invisíveis (`data-a="g"`) por cima de cada avião. `mostraCd()` rola até o cartão do avião.
+- Classe "Grande" (Galeão) agora tem 12 portões, liberados em 4/6/8/12 por status. Velocidade e Opções ficam na barra de baixo (`navv`, `#pvel`).

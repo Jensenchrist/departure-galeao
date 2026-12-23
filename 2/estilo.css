@@ -40,11 +40,7 @@ small{font-size:13px;color:var(--m)}.amb{color:var(--a)}.dir{text-align:right}
 h2{margin:0;font-size:25px;line-height:29px;font-weight:500;text-wrap:balance}.cab small{display:block;font-size:14px;line-height:18px}
 .rd.x svg{width:14px;height:14px}
 .cd{background:var(--p);border:1px solid var(--l);border-radius:24px;padding:15px 16px}
-.port{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.port button{height:54px;border-radius:14px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:13px;white-space:nowrap;overflow:hidden}
-.port b{font-weight:500;font-size:16px;line-height:19px}
-.port .esp2{background:var(--g);color:var(--k)}.port .trab{background:linear-gradient(180deg,#D94A3D,#A3281F);color:#FFF}.port .pro{background:linear-gradient(180deg,#A6E89B,#45AD58);color:#0C1F10}.port .voo{background:#4A3D2B;color:var(--c)}.port .liv,.port .ven{background:var(--p);border:1px dashed var(--a)}.port .tr{border-color:#303136;color:#97928A}
-.port .sel{border:2px solid #FFF3DC}
+.port{position:relative}.port svg{display:block;width:100%;height:auto}.port text{stroke:none;font-family:Roboto,Arial,sans-serif}.port button{position:absolute;width:43%;border-radius:16px}.port button:active{background:rgba(255,243,220,.07)}
 .lin{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .big{font-size:20px;line-height:24px;font-weight:500}
 .logo{background:var(--cr);border-radius:12px;height:42px;width:94px;display:grid;place-items:center;isolation:isolate;flex:none;color:#3A2E1C;font-weight:700;font-size:12px;line-height:13px;text-align:center;padding:3px 6px;overflow:hidden}
@@ -115,5 +111,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .avs button{flex:none;width:212px;border:1px solid var(--l)}.avs .avi{padding:12px 14px}.avs .avi.on{border-color:var(--a)}.avs .avi>.lin{display:block}.avs .avi>.lin b,.avs .avi>.lin span{display:block;text-align:left;line-height:19px}
 
 .pq{border-color:var(--a);padding:10px 12px}.pq .lin{gap:12px}.pq .tx{flex:1}.pq .tx b{display:block;font-weight:500;font-size:16px;line-height:20px}.pq .logo{width:70px;height:32px;border-radius:10px}.pq .logo img{max-width:58px;max-height:23px}.pq .rd{width:40px;height:40px}
-.port.esco .liv{border:2px solid #62C772;color:#BDF0C2;background:#1F2B21}.port :disabled{opacity:.35}
+
 #pvel small{display:block;padding:0 6px 6px}#pvel .seg#vel{border:0;background:var(--f)}#pvel .seg#vel button{min-height:42px}

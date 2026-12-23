@@ -7,7 +7,7 @@ var GRP=[
 var PORTE=[ // max = portões, big = maior grupo de avião
  {n:'Regional',    max:4, big:1,pts:90,  st:2,pr:2e6, ger:15000},
  {n:'Médio',       max:7, big:2,pts:180, st:2,pr:4e6, ger:30000},
- {n:'Grande',      max:11,big:3,pts:450, st:3,pr:8e6, ger:60000},
+ {n:'Grande',      max:12,big:3,pts:450, st:3,pr:8e6, ger:60000},
  {n:'Muito grande',max:16,big:3,pts:900, st:3,pr:16e6, ger:100000},
  {n:'Mega',        max:22,big:3,pts:1500,st:4,pr:30e6,ger:160000}];
 var DIST=[[1500,1],[4000,2],[9000,4],[13000,8],[1e9,12]];
@@ -30,7 +30,7 @@ function novo(d){G={v:1,dif:d,t:8*60,money:DIF[d].ini,neg:0,over:false,air:{GIG:
 function donos(){return Object.keys(G.air)}
 function metas(k){var b=PORTE[AP[k][5]].pts;return [0,b,b*3,b*8]}
 function nivel(k){var p=G.air[k].pts,m=metas(k),n=1;for(var i=1;i<4;i++)if(p>=m[i])n=i+1;return n}
-function portMax(k,n){var M=PORTE[AP[k][5]].max;return Math.max(3,Math.round(M*[.36,.55,.73,1][(n||nivel(k))-1]))}
+function portMax(k,n){var M=PORTE[AP[k][5]].max;if(M===12)return [4,6,8,12][(n||nivel(k))-1];return Math.max(3,Math.round(M*[.36,.55,.73,1][(n||nivel(k))-1]))}
 function portNivel(k,i){for(var n=1;n<=4;n++)if(i<portMax(k,n))return n;return 4}
 function precoPortao(k){return Math.round(150000*Math.pow(1.25,G.air[k].g-3)/1000)*1000}
 function multDist(d){for(var i=0;i<DIST.length;i++)if(d<=DIST[i][0])return DIST[i][1]}
