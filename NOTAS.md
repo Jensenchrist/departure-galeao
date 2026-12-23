@@ -344,3 +344,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Barra de baixo com ícones em metal (`IG` em `tela.js`, estilos `#nav` no fim do `estilo.css`).
 - Aeroporto encolhido (`Y0=208,Y1=706`, aviões 8% menores) para a barra não cobrir a cabeceira 28.
 - O iPhone desfoca o alto da tela até perto de 78 px: nada de texto acima disso.
+- **Regra fixa:** no aeroporto (`patio.js`), pouso, táxi, encosto e decolagem andam sempre no ritmo normal. A velocidade do jogo mexe só no relógio e nos serviços, e o serviço só começa com o avião parado no portão.

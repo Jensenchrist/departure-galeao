@@ -34,7 +34,7 @@ function acerta(){var A=G.air[K0],vivos={};MEUS=A.g;VAG=portMax(K0);VENDA=A.g<VA
   if(r.st==='gate'){var a=AVS.filter(function(x){return x.r===r&&!x.vai})[0];
    if(!a){if(portao[r.gt])return;a=G.t-r.in<Math.max(1,ritmo()*2)?chega(r,r.gt):parado(r)}
    if(a.g!==r.gt){if(a.st==='espera'||a.st==='final'){if(portao[a.g]===a)delete portao[a.g];a.g=r.gt;portao[r.gt]=a;if(a.L)descida(a,gate(a.g,a))}}
-   if(a.st!=='portao'){if(T-a.nasc>45&&a.st==='espera')encosta(a);else r.tx=G.t+.02}}
+   if(a.st!=='portao'){if(T-a.nasc>240&&a.st==='espera')encosta(a);else r.tx=G.t+ritmo()*.5}}
   else if(r.pt>=0&&r.pt<A.g)RSV[r.pt]=r});
  AVS.forEach(function(a){if(a.vai)return;var r=a.r,ok=vivos[a.id]===r;if(ok&&r.st==='gate')return;
   // pouso anunciado que o jogo ainda não confirmou
@@ -48,7 +48,7 @@ function anda(dt){T+=dt;
  AVS.forEach(function(a){var g=gate(a.g,a),r=a.r;
   if(a.st==='final'){var y=-240+a.s,toque=252;if(y<toque){a.v=190;a.sc=1+.85*Math.pow(Math.max(0,Math.min(1,(toque-y)/492)),.9);a.al=Math.max(0,Math.min(1,a.s/60))}else{if(!a.dec&&a.y>330){a.dec=1;if(g.e&&g.y<YM&&!AVS.some(function(b){return b!==a&&/taxi|push|sai|fila/.test(b.st)&&b.x<150&&b.y>YM-95})){a.meio=1;a.L=rota([[RX,-240],[RX,YM],[g.lx,YM],[g.lx,g.y],[g.x,g.y]],R);a.sx=marca(a.L,function(p){return p[1]>YM-R-2});a.fora=marca(a.L,function(p){return p[1]>YM-30&&p[0]>RX+36})}}if(!a.tq){a.tq=T;FUM.push([RX,y,T])}a.sc=a.al=1;var falta=a.sx-a.s;a.v=Math.max(52,Math.min(a.v,Math.sqrt(52*52+2*42*Math.max(0,falta-20))))}a.s+=a.v*dt;pega(a);if(a.s>=a.fora){pistaDe=null;a.st='taxi'}}
   else if(a.st==='taxi'){pega(a);var fim=a.L.tam-a.s;mover(a,Math.abs(a.y-g.y)>3&&frente(a,p[2])?0:Math.min(82,Math.max(7,fim*1.5)),dt);pega(a);if(fim<.6)encosta(a)}
-  else if(a.st==='portao'){a.pr=a.vai?1:(prog(r,0)+prog(r,1)+prog(r,2))/3;if(a.quer&&T-a.t0>.6){if(!a.pede)a.pede=T;var livre=!AVS.some(function(b){return b.st==='portao'&&b.pede&&b.pede<a.pede&&gate(b.g).e===g.e})&&!AVS.some(function(b){return b!==a&&/taxi|push|sai|fila|corre/.test(b.st)&&Math.abs(b.x-g.lx)<52&&b.y>g.y-74&&b.y<g.y+215||b!==a&&b.meio&&/final|taxi/.test(b.st)&&g.e});if(livre&&g.y>600)livre=!AVS.some(function(b){return b!==a&&(b.st==='final'||b.st==='taxi'&&b.y>Y1-94)});if(livre){a.st='push';a.L=rota([[g.x,g.y],[g.lx,g.y],[g.lx,g.y+30]],R);a.s=0;a.v=0;a.quer=0}}}
+  else if(a.st==='portao'){a.pr=a.vai?1:(prog(r,0)+prog(r,1)+prog(r,2))/3;if(a.quer&&T-a.t0>.6){if(!a.pede)a.pede=T;var livre=!AVS.some(function(b){return b.st==='portao'&&b.pede&&b.pede<a.pede&&gate(b.g).e===g.e})&&!AVS.some(function(b){return b!==a&&/taxi|push|sai|fila|corre/.test(b.st)&&Math.abs(b.x-g.lx)<52&&b.y>g.y-74&&b.y<g.y+215||b!==a&&b.meio&&/final|taxi/.test(b.st)&&g.e});if(livre)livre=!AVS.some(function(b){var q=gate(b.g);return b!==a&&b.st==='push'&&q.e===g.e&&Math.abs(q.y-g.y)<120});if(livre&&g.y>600)livre=!AVS.some(function(b){return b!==a&&(b.st==='final'||b.st==='taxi'&&b.y>Y1-94)});if(livre){a.st='push';a.L=rota([[g.x,g.y],[g.lx,g.y],[g.lx,g.y+30]],R);a.s=0;a.v=0;a.quer=0}}}
   else if(a.st==='push'){pega(a);mover(a,Math.min(30,Math.max(5,(a.L.tam-a.s)*1.6)),dt);pega(a);a.h+=Math.PI;if(a.L.tam-a.s<.5){a.st='sai';a.v=0;a.esp=T+1.1;if(portao[a.g]===a)delete portao[a.g];if(r.sg&&r.sg.g===a.g)r.sg=null;a.L=rota([[g.lx,g.y+30],[g.lx,Y0],[RX,Y0],[RX,1100]],R);a.s=0;a.hold=g.e?marca(a.L,function(q){return q[1]<=Y0+66}):marca(a.L,function(q){return q[0]<=178})}}
   else if(a.st==='sai'||a.st==='fila'){if(T>a.esp){pega(a);var f=a.hold-a.s;if(a.st==='sai'&&f<46&&filaP.indexOf(a)<0){filaP.push(a);a.st='fila'}mover(a,frente(a,p[2])?0:Math.min(82,Math.max(0,(f-.5)*1.6)),dt);pega(a)}}
   else if(a.st==='corre'){pega(a);if(!a.al2)a.al2=marca(a.L,function(q){return q[0]<RX+.6&&q[1]>Y0+R})+6;if(a.s<a.al2&&!a.par){mover(a,Math.min(50,Math.max(6,(a.al2-a.s)*1.6)),dt);if(a.al2-a.s<1){a.par=T;a.v=0;if(!G.air[K0].mgr&&!salto)SOM.ronco()}}else if(T-a.par>1.1){a.v+=(62+a.v*.28)*dt;a.s+=a.v*dt;if(a.y>560)a.sc=1+Math.min(1,(a.y-560)/330)*.85;if(a.y>450&&pistaDe===a)pistaDe=null}pega(a);if(a.y>780)a.al=Math.max(0,1-(a.y-780)/160);if(a.y>950)a.morto=1}});
@@ -204,7 +204,8 @@ function abre(k,g){var M=PORTE[AP[k][5]].max,n=Math.ceil(M/2),j;cv=el('cvp');if(
  tela()}
 function solta(){if(G)AVS.forEach(function(a){if(a.st!=='portao'&&a.r.st==='gate'&&a.r.tx>G.t)a.r.tx=0});AVS=[];portao={};filaP=[];pistaDe=null;FUM=[];CUR=null;sobe=0}
 function fecha(){if(!on)return;on=false;solta();el('patio').hidden=true;document.body.classList.remove('pt')}
-function quadro(ms,dt,corre){if(!on||!G||!G.air[K0])return;if(!tam())return;MV=corre?salto?2.2:[1,1,1,1.5,2.2][vel]:0;
+function quadro(ms,dt,corre){if(!on||!G||!G.air[K0])return;if(!tam())return;MV=corre?1:0; // regra do Jeferson: pouso, táxi e decolagem sempre no ritmo normal; a velocidade só mexe no relógio e nos serviços
+
  if(corre){acerta();anda(Math.min(.05,dt)*MV)}
  var h=el('pcd'),al=0;if(arg.cd&&!h.hidden){var a=portao[arg.g];al=Math.max(0,gate(arg.g).y+56-(h.offsetTop-el('palco').offsetTop)/ESCALA)}sobe+=(al-sobe)*Math.min(1,dt*9);if(Math.abs(al-sobe)<.3)sobe=al;
  var v=sobe>20?'on':'';if(el('pveu').className!==v)el('pveu').className=v;if(!window.SEMTELA)desenha()}

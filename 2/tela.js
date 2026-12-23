@@ -37,7 +37,7 @@ var DESCE={};
 function ritmo(){return VEL[vel||2]}
 function eventos(){EV.splice(0).forEach(function(e){var n=e.k&&AP[e.k][3],r=e.r;
  if(e.t==='fila'){if(O.av&&!(vista==='port'&&arg.k===r.o))aviso(AL[r.al][0]+' de '+AP[r.d][3]+(!semPortao(r)?' espera o '+pid(r.pt)+' liberar.':semDono(r).length?' chegou. Escolha o portão.':' está dando voltas: sem portão livre em '+AP[r.o][3]+'.'),semPortao(r)&&semDono(r).length?'bom':'ruim',function(){portoes(r.o)});SOM.fx('ding',.25)}
- else if(e.t==='chegou'&&PATIO.ve(r.o))r.tx=G.t+.02;
+ else if(e.t==='chegou'&&PATIO.ve(r.o))r.tx=G.t+ritmo()*.5;
  else if(e.t==='portao')aviso('Portão '+pid(G.air[e.k].g-1)+' comprado.','bom');
  else if(e.t==='chegou'){var p=SOM.tocou(r),g0=G,gt=r.gt;DESCE[r.id]=p.q;r.tx=G.t+(salto?3:p.fim*ritmo());setTimeout(function(){if(G!==g0||r.st!=='gate'||r.gt!==gt||!O.av||(vista==='port'&&arg.k===r.o))return;aviso(AL[r.al][0]+' no portão '+pid(r.gt)+' de '+AP[r.o][3],'',function(){portoes(r.o,r.gt)});SOM.fx('ding',.25)},salto?300:p.fim*1000)}
  else if(e.t==='saiu'){if(!G.air[r.o].mgr){aviso(AP[r.d][3]+': '+fm(e.v,1)+(e.late?', saiu atrasado':', '+GRP[MD[r.m][0]].pt+(GRP[MD[r.m][0]].pt>1?' pontos':' ponto')),e.late?'ruim':'bom');var ds=SOM.decola(PATIO.ve(r.o))*ritmo(),ou=r.out[r.out.length-1];if(ou){ou[0]+=ds;ou[1]+=ds}}}
