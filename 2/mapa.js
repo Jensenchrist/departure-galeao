@@ -42,8 +42,8 @@ var MAPA=(function(){
   L.forEach(function(q){if(!q[2])return;var p=S([q[0],q[1]]);c.save();c.beginPath();c.rect(p[0]-.3,p[1]-.3,512*V.z+.6,512*V.z+.6);c.clip();c.translate(p[0],p[1]);c.scale(V.z/20,V.z/20);c.clip(q[2][0]);c.scale(20/V.z,20/V.z);c.translate(-p[0],-p[1]);c.fillStyle=t;c.fillRect(Math.max(0,p[0]-1),Math.max(0,p[1]-1),W,H);c.restore()});
   cada(function(q,u){c.strokeStyle='rgba(30,24,18,.85)';c.lineWidth=1.5*u;c.stroke(q[2])});c.restore()}
  function bola(p,r,f,s,l){c.beginPath();c.arc(p[0],p[1],r,0,7);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=l||2;c.stroke()}}
- function voos(){var o=[],t=G.t;G.rt.forEach(function(r){var d=dur(r);r.out.forEach(function(u){o.push([r,(t-u[0])/(u[1]-u[0]),0,u[1]])});if(r.st==='in'&&r.arr-t<d)o.push([r,1-(r.arr-t)/d,1,r.arr]);
-   if(r.st==='fila'){var f=[r,1,1,Infinity];f.k=1;o.push(f)}else if(r.st==='gate'&&orb[r.id]&&orb[r.id].q){var b=orb[r.id];b.f=b.f||agora;var k=1-(agora-b.f)/1500;if(k>0){var f=[r,1,1,-1];f.k=k;o.push(f)}else delete orb[r.id]}});return o}
+ function voos(){var o=[],t=G.t;G.rt.forEach(function(r){var d=dur(r);r.out.forEach(function(u){if(t>=u[0])o.push([r,(t-u[0])/(u[1]-u[0]),0,u[1]])});if(r.st==='in'&&r.arr-t<d)o.push([r,1-(r.arr-t)/d,1,r.arr]);
+   if(r.st==='fila'){var f=[r,1,1,Infinity];f.k=1;o.push(f)}else if(r.st==='gate'&&orb[r.id]&&orb[r.id].q){var b=orb[r.id];b.f=b.f||agora+(DESCE[r.id]||0)*1000;var k=Math.min(1,1-(agora-b.f)/1500);if(k>0){var f=[r,1,1,-1];f.k=k;o.push(f)}else delete orb[r.id]}});return o}
  // espera em volta do aeroporto: sem portão, o avião chega na borda do mostrador e fica dando voltas
  var orb={},orbG=null,agora=0;function raio(r){return 23+(r.id%3)*7}
  function vaga(r){return direto1(r)}

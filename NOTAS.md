@@ -328,3 +328,7 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 ### Departure II: planta do terminal (23/12/2026)
 - Portões viraram a planta do terminal: `terminal(T)` em `2/tela.js` desenha o SVG e põe botões invisíveis (`data-a="g"`) por cima de cada avião. `mostraCd()` rola até o cartão do avião.
 - Classe "Grande" (Galeão) agora tem 12 portões, liberados em 4/6/8/12 por status. Velocidade e Opções ficam na barra de baixo (`navv`, `#pvel`).
+
+### Departure II: reserva de portão e tempos de táxi (23/12/2026)
+- `reserva(o,g)`: portão prometido (`r.pt`) aparece na planta e fica bloqueado para outros voos; `semDono(r)` = livres sem reserva.
+- Som comanda o tempo: `SOM.tocou()` e `SOM.decola()` devolvem segundos, `eventos()` converte com `ritmo()`. `r.tx` = fim do táxi até o portão; `r.sg` = portão ainda ocupado na saída (4 s); `r.out[0]` começa quando o avião decola (cerca de 15 s depois de liberar). Com gerente não há esses tempos.

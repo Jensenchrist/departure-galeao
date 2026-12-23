@@ -113,3 +113,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pq{border-color:var(--a);padding:10px 12px}.pq .lin{gap:12px}.pq .tx{flex:1}.pq .tx b{display:block;font-weight:500;font-size:16px;line-height:20px}.pq .logo{width:70px;height:32px;border-radius:10px}.pq .logo img{max-width:58px;max-height:23px}.pq .rd{width:40px;height:40px}
 
 #pvel small{display:block;padding:0 6px 6px}#pvel .seg#vel{border:0;background:var(--f)}#pvel .seg#vel button{min-height:42px}
+.port .tax{animation:enc 8s cubic-bezier(.2,.6,.3,1) both}.port .sai{animation:afa 4s ease-in both}@keyframes enc{from{transform:translateX(-36px);opacity:.15}to{transform:none;opacity:1}}@keyframes afa{from{transform:none;opacity:1}to{transform:translateX(-44px);opacity:.1}}
+.srv button:disabled{opacity:.5}

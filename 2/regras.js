@@ -72,13 +72,19 @@ function juntos(o,h,ds,g,fora){var S=7*DIA,m=1,T=GRP[g].tat,E=[];G.rt.forEach(fu
 function fila(o){return G.rt.filter(function(r){return r.o===o&&r.st==='fila'}).sort(function(a,b){return a.dep-b.dep})}
 // o jogador escolhe o portão de cada avião (r.pt), antes ou depois de ele chegar; com gerente, vai no primeiro livre
 function semPortao(r){return !(r.pt>=0)}
-function escolher(o){return !G.air[o].mgr&&livres(o).length>0&&fila(o).some(semPortao)}
-function pousa(r,gt){var L=livres(r.o);if(r.st!=='fila'||!L.length)return false;r.gt=L.indexOf(gt)<0?L[0]:gt;r.st='gate';r.in=G.t;r.sv=[0,0,0];r.pt=-1;if(!G.air[r.o].mgr)ev('chegou',{r:r});return true}
-function portaoPara(r,g){if(g<0||g>=G.air[r.o].g||r.st==='gate')return false;r.pt=r.pt===g?-1:g;aloca(r.o);return true}
+function escolher(o){return !G.air[o].mgr&&fila(o).some(function(r){return semPortao(r)&&semDono(r).length>0})}
+function pousa(r,gt){var L=livres(r.o);if(r.st!=='fila'||!L.length)return false;r.gt=L.indexOf(gt)<0?L[0]:gt;r.st='gate';r.in=G.t;r.sv=[0,0,0];r.pt=-1;r.tx=0;if(!G.air[r.o].mgr)ev('chegou',{r:r});return true}
+function portaoPara(r,g){if(g<0||g>=G.air[r.o].g||r.st==='gate'||reserva(r.o,g,r))return false;r.pt=r.pt===g?-1:g;aloca(r.o);return true}
 function aloca(o){var m=G.air[o].mgr;fila(o).forEach(function(r){var L=livres(o);if(m){if(L.length)pousa(r,r.pt>=0?r.pt:L[0])}else if(r.pt>=0&&L.indexOf(r.pt)>=0)pousa(r,r.pt)})}
 // vai descer direto, sem dar voltas?
 function direto1(r){var L=livres(r.o);return G.air[r.o].mgr?L.length>0:r.pt>=0&&L.indexOf(r.pt)>=0}
-function livres(o){var u={};G.rt.forEach(function(r){if(r.o===o&&r.st==='gate')u[r.gt]=1});var l=[];for(var i=0;i<G.air[o].g;i++)if(!u[i])l.push(i);return l}
+// r.tx: minuto em que o avião termina o táxi e encosta no portão; r.sg: portão que ele ainda ocupa ao sair
+var PUSH=0;
+function taxia(r){return r.st==='gate'&&r.tx>G.t}
+// quem já reservou este portão
+function reserva(o,g,menos){return G.rt.filter(function(x){return x.o===o&&x!==menos&&x.st!=='gate'&&x.pt===g})[0]||null}
+function semDono(r){return livres(r.o).filter(function(g){return !reserva(r.o,g,r)})}
+function livres(o){var u={};G.rt.forEach(function(r){if(r.o!==o)return;if(r.st==='gate')u[r.gt]=1;if(r.sg&&r.sg.t>G.t)u[r.sg.g]=1});var l=[];for(var i=0;i<G.air[o].g;i++)if(!u[i])l.push(i);return l}
 function dur(r){return Math.round(((r.via?km(r.o,r.via)+km(r.via,r.d):km(r.o,r.d))/850*60)+30+(r.via?80:0))}
 function abrir(o,d,a,m,h){var q=opcao(o,d,a,m),L=horarios(o,d,a).filter(function(x){return !tem(o,d,a,x.h)}),s=h===undefined?L[0]:L.filter(function(x){return x.h===h})[0];
  if(!q.ok)return q.why;if(nivel(o)<nivRota(o,d))return 'Falta status';if(!s)return 'Horário já contratado';var p=precoVoo(q.preco,s.ds,o);if(G.money<p)return 'Falta dinheiro';
@@ -87,21 +93,21 @@ function abrir(o,d,a,m,h){var q=opcao(o,d,a,m),L=horarios(o,d,a).filter(function
 function migra(){var L=G.rt.filter(function(r){return r.h===undefined});if(!L.length)return 0;var n=0;L.forEach(function(r){var g=GRP[MD[r.m][0]],b=r.st==='in'?r.arr:r.dep-g.tat,h=((Math.round(b/5)*5)%DIA+DIA)%DIA;r.h=h;r.ds=127;if(r.st==='in'){r.gt=-1;r.arr=proxima(h,127,G.t+5)}n++;
   for(var i=1;i<g.cap;i++){var y=(h+Math.round(i*DIA/g.cap/5)*5)%DIA;G.rt.push({id:G.nid++,o:r.o,d:r.d,via:r.via,al:r.al,m:r.m,h:y,ds:127,gt:-1,pt:-1,st:'in',arr:proxima(y,127,G.t+5),dep:0,sv:[0,0,0],out:[],n:0,late:0});n++}});return n}
 function fechar(id){G.rt=G.rt.filter(function(r){return r.id!==id})}
-function servir(r,i){if(r.st!=='gate'||r.sv[i])return false;r.sv[i]=G.t+GRP[MD[r.m][0]].sd[i];var c=GRP[MD[r.m][0]].sv/3;din(r.o,-c);return true}
+function servir(r,i){if(taxia(r))return false;if(r.st!=='gate'||r.sv[i])return false;r.sv[i]=G.t+GRP[MD[r.m][0]].sd[i];var c=GRP[MD[r.m][0]].sv/3;din(r.o,-c);return true}
 function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
 function pronto(r){return r.st==='gate'&&r.sv.every(function(s){return s&&s<=G.t})}
 function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k].pts+p);var b=nivel(k);if(b>a)ev('nivel',{k:k,n:b});if(b<a)ev('cai',{k:k,n:b})}
  else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
 function liberar(r){if(!pronto(r))return null;var g=GRP[MD[r.m][0]],at=G.t-r.dep>DIF[G.dif].tol,v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
  din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
- r.out.push([G.t,G.t+dur(r)]);r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
+ r.out.push([G.t,G.t+dur(r)]);r.sg=PUSH&&!G.air[r.o].mgr?{g:r.gt,t:G.t+PUSH}:null;r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
  ev('saiu',{r:r,v:v,late:at});return v}
 // quanto falta de cada serviço (0 a 1)
 function prog(r,i){var s=r.sv[i];return s?Math.min(1,Math.max(0,1-(s-G.t)/GRP[MD[r.m][0]].sd[i])):0}
 // avião que precisa do jogador agora
-function precisa(r){return r.st==='fila'?!G.air[r.o].mgr&&semPortao(r)&&livres(r.o).length>0:r.st==='gate'&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some(function(s){return !s}))}
+function precisa(r){return r.st==='fila'?!G.air[r.o].mgr&&semPortao(r)&&semDono(r).length>0:r.st==='gate'&&!taxia(r)&&!G.air[r.o].mgr&&(pronto(r)||r.sv.some(function(s){return !s}))}
 // próximo momento em que o jogador terá algo a fazer
-function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='fila'?0:r.st==='in'?(livres(r.o).length?r.arr:0):Math.max.apply(null,r.sv);if(t>G.t&&(n===null||t<n))n=t});return n}
+function proximo(){var n=null;G.rt.forEach(function(r){if(G.air[r.o].mgr)return;var t=r.st==='fila'?0:r.st==='in'?(livres(r.o).length?r.arr:0):Math.max.apply(null,r.sv.concat(r.tx||0));if(t>G.t&&(n===null||t<n))n=t});return n}
 // tempo que passou com o jogo fechado, na velocidade normal: só os gerentes trabalham
 // contratar paga o dia na hora; à meia-noite paga o seguinte. Ligar e desligar no mesmo dia não cobra de novo
 function gerente(k,on){var a=G.air[k],d=Math.floor(G.t/DIA);if(!on){a.mgr=false;return 0}a.mgr=true;if(a.pg===d)return 0;var v=salario(k);if(G.money<v){a.mgr=false;return -v}din(k,-v);a.pg=d;return v}
