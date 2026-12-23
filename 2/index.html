@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Departure II">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="estilo.css?v=1798028270">
+<link rel="stylesheet" href="estilo.css?v=1798063754">
 </head>
 <body>
 <canvas id="mapa" aria-label="Mapa-múndi com aeroportos, rotas e aviões"></canvas>
@@ -22,6 +22,7 @@
     <div><small class="amb">Caixa</small><b id="cx">R$ 0</b></div>
     <div class="dir"><small id="dia">Dia 1</small><b id="hora">08:00</b></div>
   </div>
+  <div id="patio" hidden><div id="palco"><canvas id="cvp" aria-label="Aeroporto visto de cima: pista, pistas de táxi e portões"></canvas><div id="pveu"></div><div id="phud"></div><div id="pch"></div></div><div id="pcd" class="cx" hidden></div></div>
   <div id="avisos" aria-live="polite"></div>
   <div id="voo" class="cx" hidden></div>
   <button id="base" class="cx"></button>
@@ -43,13 +44,14 @@
 var ALT=innerHeight;function altura(){var h=innerHeight;if(navigator.standalone){var a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),t=innerWidth>innerHeight?b:a;if(t>h&&t-h<130)h=t}ALT=h;document.documentElement.style.setProperty('--H',h+'px')}
 altura();addEventListener('resize',altura);addEventListener('scroll',function(){var e=document.activeElement;if((scrollX||scrollY)&&!(e&&/INPUT|TEXTAREA/.test(e.tagName)))scrollTo(0,0)});addEventListener('orientationchange',function(){setTimeout(altura,300)});addEventListener('focusout',function(){setTimeout(function(){scrollTo(0,0);altura()},60)});
 </script>
-<script>var VER='1798028270';
+<script>var VER='1798063754';
 // aviso de versão nova: recarrega quando o site foi atualizado
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():VER}).then(function(v){v=v.trim();if(/^\d+$/.test(v)&&v!==VER&&location.search.indexOf(v)<0)location.replace('?v='+v)}).catch(function(){});</script>
-<script src="dados.js?v=1798028270"></script>
-<script src="regras.js?v=1798028270"></script>
-<script src="som.js?v=1798028270"></script>
-<script src="mapa.js?v=1798028270"></script>
-<script src="tela.js?v=1798028270"></script>
+<script src="dados.js?v=1798063754"></script>
+<script src="regras.js?v=1798063754"></script>
+<script src="som.js?v=1798063754"></script>
+<script src="mapa.js?v=1798063754"></script>
+<script src="patio.js?v=1798063754"></script>
+<script src="tela.js?v=1798063754"></script>
 </body>
 </html>

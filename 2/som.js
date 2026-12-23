@@ -33,9 +33,11 @@ var SOM=(function(){var A=null,B={},gm,el=null,src=null,buf={},ped={},mus=['musi
  // enquanto alguém fala, a música abaixa
  function abaixa(t0,t1){if(!A||O.voz===0)return;var v=O.mus/100*.5;gm.gain.cancelScheduledValues(A.currentTime);gm.gain.setTargetAtTime(v*.35,t0,.2);gm.gain.setTargetAtTime(v,t1,.5);if(gr){var w=nv('rad');gr.gain.cancelScheduledValues(A.currentTime);gr.gain.setTargetAtTime(w*.35,t0,.2);gr.gain.setTargetAtTime(w,t1,.5)}}
  // decolagem: comissária, uma pausa, comandante e só então o motor. Devolve em quantos segundos o avião aparece no mapa
- function decola(){if(!A)return 6;var t=A.currentTime,em=.4,a=null,b=null;
+ function decola(vozes){if(!A)return vozes?14:6;var t=A.currentTime,em=.4,a=null,b=null;
   if(t>falaAte){a=som('cintos');if(a)em=a.fim-t+1.5;b=som('piloto',{em:em});if(b)em=b.fim-t-1.2;if(a||b){falaAte=Math.max(a?a.fim:0,b?b.fim:0);abaixa(t,falaAte)}}
-  em=Math.max(em,Math.min(14,motAte-t));som('partida',{em:em,dur:9});if(som('decolagem',{em:em}))motAte=t+em+5;return em+5}
+  if(vozes)return 14;em=Math.max(em,Math.min(14,motAte-t));som('partida',{em:em,dur:9});if(som('decolagem',{em:em}))motAte=t+em+5;return em+5}
+ // na tela do aeroporto o motor só ronca quando o avião corre na pista
+ function ronco(){if(!A)return;som('partida',{dur:9});if(som('decolagem'))motAte=A.currentTime+5}
  // pouso: o avião vem baixando uns segundos antes de tocar o chão
  function vem(r){if(vindo[r.id]===r.arr)return;vindo[r.id]=r.arr;if(!A||A.currentTime<motAte-3)return;som('pouso',{dur:11})}
  // devolve quando toca o chão e quando encosta no portão, em segundos: o tempo da freada e do táxi
@@ -60,4 +62,4 @@ var SOM=(function(){var A=null,B={},gm,el=null,src=null,buf={},ped={},mus=['musi
  function toca(){if(!el)return;if(!O.tocar){el.pause();radPara();return}if(O.radio){el.pause();radio(O.radio)}else{radPara();el.src='sons/'+mus[i]+'.mp3';var p=el.play();if(p)p.catch(function(){})}}
  function vol(){if(!A)return;['mg','voz','mot','fre','ui','amb'].forEach(function(k){B[k].gain.value=nv(k)*(k==='mg'?1.25:1)});gm.gain.cancelScheduledValues(A.currentTime);gm.gain.value=O.mus/100*.5;var v=nv('rad')*Math.min(1,nv('mg')*1.25);if(gr){gr.gain.cancelScheduledValues(A.currentTime);gr.gain.value=v}if(rn){rn.volume=v;rn.muted=v<.02}fundo()}
  function fx(n,v){if(n==='clique'){som('clique');return}if(n==='ding'){som('aviso',{em:.1});return}solta(n,'ui',{v:v})}
- return {liga:liga,vol:vol,fx:fx,decola:decola,vem:vem,tocou:tocou,ouve:ouve,para:para,troca:troca,esc:esc,volS:volS,prox:function(){i=(i+1)%3;toca()},toca:toca,dorme:function(d){if(!A)return;if(d){if(ra)ra.pause();A.suspend()}else{A.resume();if(ra){var p=ra.play();if(p)p.catch(function(){})}}}}})();
+ return {liga:liga,vol:vol,fx:fx,decola:decola,ronco:ronco,vem:vem,tocou:tocou,ouve:ouve,para:para,troca:troca,esc:esc,volS:volS,prox:function(){i=(i+1)%3;toca()},toca:toca,dorme:function(d){if(!A)return;if(d){if(ra)ra.pause();A.suspend()}else{A.resume();if(ra){var p=ra.play();if(p)p.catch(function(){})}}}}})();

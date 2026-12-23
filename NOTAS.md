@@ -332,3 +332,10 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 ### Departure II: reserva de portão e tempos de táxi (23/12/2026)
 - `reserva(o,g)`: portão prometido (`r.pt`) aparece na planta e fica bloqueado para outros voos; `semDono(r)` = livres sem reserva.
 - Som comanda o tempo: `SOM.tocou()` e `SOM.decola()` devolvem segundos, `eventos()` converte com `ritmo()`. `r.tx` = fim do táxi até o portão; `r.sg` = portão ainda ocupado na saída (4 s); `r.out[0]` começa quando o avião decola (cerca de 15 s depois de liberar). Com gerente não há esses tempos.
+
+## Departure II: aeroporto vivo (23/12/2026)
+- A tela Portões virou o aeroporto em traço (`2/patio.js`): pista, táxi, pátio e pontes, com os aviões do jogo pousando, taxiando e saindo. `regras.js` continua mandando; o `patio.js` só leva os aviões da tela até onde o jogo diz e segura `r.tx` até encostar (e compensa `r.dep`, para não gerar atraso).
+- Tocar no avião abre o cartão dos serviços; portão vazio recebe o avião que está no ar; calendário abre chegadas, agenda e gerente (`PG.ag`).
+- 7 desenhos de avião por família (`tipo()`). O mapa continua com o avião de antes.
+- Vale para aeroportos com até 12 portões; acima disso segue a planta antiga (`PG.port`).
+- **Voltar para a versão anterior:** ramo `departure2-antes-do-aeroporto-vivo` (`git checkout origin/departure2-antes-do-aeroporto-vivo -- 2` e publicar).

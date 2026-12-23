@@ -100,7 +100,7 @@ function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k
  else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
 function liberar(r){if(!pronto(r))return null;var g=GRP[MD[r.m][0]],at=G.t-r.dep>DIF[G.dif].tol,v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
  din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
- r.out.push([G.t,G.t+dur(r)]);r.sg=PUSH&&!G.air[r.o].mgr?{g:r.gt,t:G.t+PUSH}:null;r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
+ r.out.push([G.t,G.t+dur(r)]);r.sg=typeof PATIO!=='undefined'&&!FORA&&PATIO.ve(r.o)?{g:r.gt,t:G.t+8*ritmo()}:PUSH&&!G.air[r.o].mgr?{g:r.gt,t:G.t+PUSH}:null;r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
  ev('saiu',{r:r,v:v,late:at});return v}
 // quanto falta de cada serviço (0 a 1)
 function prog(r,i){var s=r.sv[i];return s?Math.min(1,Math.max(0,1-(s-G.t)/GRP[MD[r.m][0]].sd[i])):0}
