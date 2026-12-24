@@ -213,14 +213,19 @@ function quadro(ms,dt,corre){if(!on||!G||!G.air[K0])return;if(!tam())return;MV=c
 var th='',chh='',cdh='',CAL='<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>';
 function escreve(id,h,ant){h=gal(h);if(h===ant)return ant;var e=el(id);if(!e.firstChild)e.innerHTML=h;else{var n=e.cloneNode(false);n.innerHTML=h;filhos(e,n)}return h}
 function pedido(){var A=G.air[K0],pe=arg.esc?porId(arg.esc):null;if(pe&&(pe.st==='gate'||pe.o!==K0||A.mgr))pe=arg.esc=null;if(!pe&&!A.mgr&&escolher(K0))pe=fila(K0).filter(semPortao)[0];return pe}
+function chegando(){return G.rt.filter(function(r){return r.o===K0&&r.st==='in'}).sort(function(a,b){return a.arr-b.arr})[0]}
+function prox1(){var r=chegando();return r?'Próximo: '+AP[r.d][3]:'Nada para fazer agora'}
+// sem ninguém esperando portão, o aviso mostra quem está pousando ou o próximo a chegar; tocar já escolhe o portão
+function proxChega(A){var a=AVS.filter(function(a){return !a.vai&&/espera|final|taxi/.test(a.st)})[0],r=a?a.r:chegando();if(!r)return '<span></span>';var pd=!a&&!A.mgr,g=a?a.g:r.pt;
+ return '<'+(pd?'button data-a="esc" data-i="'+r.id+'"':'div')+' class="av2">'+logo(r.al)+'<span class="tx"><b>'+AP[r.d][3]+'</b><small>'+(a?(a.st==='taxi'?'Taxiando':'Pousando')+', portão '+(g+1):'Chega '+quando(r.arr).replace('hoje ','')+(g>=0?', portão '+(g+1):''))+'</small></span></'+(pd?'button':'div')+'>'}
 function tela(){if(!on||!G)return;var A=G.air[K0];if(!A)return mapa();var n=nivel(K0),oc=G.rt.filter(function(r){return r.o===K0&&r.st==='gate'}).length,pe=PEDE=pedido(),F=fila(K0),nm=AP[K0][3],P;
  th=escreve('phud','<button data-a="ag" class="nm"><b'+(nm.length>11?' class="pq"':'')+'>'+nm+(donos().length>1?'<i>▾</i>':'')+'</b><small>'+oc+' de '+A.g+' portões, status '+n+'</small></button><div class="dir"><b class="h">'+hh(G.t)+'</b><small'+(G.money<0?' class="ruim2"':'')+'>'+fm(G.money)+'</small></div>',th);
  var h='',quem=pe&&AP[pe.d][3],sm=pe&&pe.st==='fila'&&!semDono(pe).length&&!arg.esc;
  if(pe)h='<div class="av2 esc">'+logo(pe.al)+'<span class="tx"><b>'+quem+'</b><small>'+(arg.esc?'Toque no portão':'Escolha um portão')+'</small></span>'+(arg.esc?'<button class="rx" data-a="nesc" aria-label="Cancelar">'+X+'</button>':F.length>1?'<em>+'+(F.length-1)+'</em>':'')+'</div>';
  else if(!A.mgr&&F.length)h='<div class="av2">'+logo(F[0].al)+'<span class="tx"><b>'+AP[F[0].d][3]+'</b><small>'+(semPortao(F[0])?'No ar, libere um portão':'No ar, espera o '+pid(F[0].pt))+'</small></span>'+(F.length>1?'<em>+'+(F.length-1)+'</em>':'')+'</div>';
  else if(!acordos(K0))h='<button class="av2 bt2" data-a="nova"><span class="tx"><b>Abrir uma rota</b><small>Ainda não há voos aqui</small></span></button>';
- else if(!esperas().length&&!AVS.some(function(a){return a.st!=='portao'})&&(P=proximo())&&P-G.t>2*ritmo())h='<button class="av2 bt2" data-a="pul"><span class="tx"><b>Pular até '+hh(P+.99)+'</b><small>Nada para fazer agora</small></span></button>';
- else h='<span></span>';
+ else if(!esperas().length&&!AVS.some(function(a){return a.st!=='portao'})&&(P=proximo())&&P-G.t>2*ritmo())h='<button class="av2 bt2" data-a="pul"><span class="tx"><b>Pular até '+hh(P+.99)+'</b><small>'+prox1()+'</small></span></button>';
+ else h=proxChega(A);
  chh=escreve('pch',h+'<button class="cal" data-a="ag" aria-label="Agenda e gerente">'+CAL+'</button>',chh);
  var cd=el('pcd');if(arg.cd){var r=acha();if(arg.cd===2&&!r)arg.cd=0}
  if(!arg.cd){if(!cd.hidden){cd.hidden=true;cd.innerHTML='';cdh=''}}else{var novo=cd.hidden||cd._g!==arg.g;if(novo){cd.innerHTML='';cdh='';cd._g=arg.g}cd.hidden=false;cdh=escreve('pcd','<button class="alca" data-a="fcd" aria-label="Fechar"></button>'+cartao(K0,arg.g,1),cdh);cd.style.transform='';if(novo)fios()}
