@@ -137,3 +137,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #nav .pau{color:var(--c)}#nav button:active i{transform:scale(.94)}
 /* o iPhone desfoca o alto da tela até perto de 78 px */
 #topo{top:calc(12px + var(--st)*1.15)}
+/* destinos por país */
+.gp{border-top:1px solid var(--l)}.gp:first-child{border-top:0}.ps{min-height:54px;border-top:0;position:sticky;top:-16px;background:var(--p);z-index:1}.ps b{font-size:17px}.ps .sta{width:12px;height:8px;flex:none;stroke-width:1.8;color:var(--a);transition:transform .2s}.ps[aria-expanded=true] .sta{transform:rotate(180deg)}.ps[aria-expanded=true] b{color:var(--c)}.cid{margin-left:12px;width:calc(100% - 12px)}
