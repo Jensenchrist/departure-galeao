@@ -350,3 +350,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - `patio.js`: o dia é o mesmo desenho com as cores trocadas (`DC`, `Z()`); a noite tem luzes azuis na borda do táxi (`azuis()`), discretas.
 - Vira com o Sol do mapa (`MAPA.noite`), com a sombra atravessando na diagonal em 9 segundos. Opção `O.pat`: 0 dia e noite, 1 sempre noite, 2 sempre dia.
 - De dia há uma faixa escura no alto, porque a hora e a bateria do iPhone são sempre brancas.
+
+## Departure II: vento e troca de pista (26/12/2026)
+- `vento(k,t)` em `patio.js`: 100 graus (pista 10) e, na maioria das tardes, 280 (pista 28) por algumas horas. Determinístico por dia e aeroporto.
+- O tráfego é sempre calculado como pista 10 (`gc`, `vy`); com `VIR` a tela é espelhada na vertical (914 - y). A troca (`pista()`) espera pista e táxi esvaziarem.
+- Segunda saída no meio da pista (`YB`) para o atalho na 28. Biruta em (76,457); tocar mostra o vento.
