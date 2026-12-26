@@ -355,3 +355,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - `vento(k,t)` em `patio.js`: 100 graus (pista 10) e, na maioria das tardes, 280 (pista 28) por algumas horas. Determinístico por dia e aeroporto.
 - O tráfego é sempre calculado como pista 10 (`gc`, `vy`); com `VIR` a tela é espelhada na vertical (914 - y). A troca (`pista()`) espera pista e táxi esvaziarem.
 - Segunda saída no meio da pista (`YB`) para o atalho na 28. Biruta em (76,457); tocar mostra o vento.
+- 26/12: saíram todos os botões de adiantar ("Pular até", "Pular a espera"), a pedido do Jeferson. O tempo só muda pelo botão Tempo.

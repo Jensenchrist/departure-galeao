@@ -143,3 +143,4 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #patio{transition:background 3s}body.dia #patio{background:#E6DAC2}#phud b,#phud small{transition:color 1.5s}body.dia #phud b,body.dia #phud .h{color:#2E1E0C}body.dia #phud i{color:#8A5418}body.dia #phud small{color:#5E4829}body.dia #phud small.ruim2{color:#A32A16}
 body.dia #pveu{background:linear-gradient(rgba(230,218,194,.97) 62%,rgba(230,218,194,0))}#patio::after{content:'';position:absolute;left:0;right:0;top:0;height:var(--st);background:#1C1C1E;border-radius:0 0 26px 26px;opacity:0;transition:opacity 1s;pointer-events:none}body.dia #patio::after{opacity:1}
 body.dia.pt #nav,body.dia .av2,body.dia #pch .cal{box-shadow:0 8px 20px rgba(80,50,15,.32)}
+.prx{text-align:right;flex:none}.prx small{display:block;font-size:12px;line-height:15px}.prx b{font-weight:500;font-size:16px;line-height:20px;color:var(--c)}

@@ -253,7 +253,6 @@ var th='',chh='',cdh='',CAL='<svg viewBox="0 0 24 24"><rect x="4" y="5" width="1
 function escreve(id,h,ant){h=gal(h);if(h===ant)return ant;var e=el(id);if(!e.firstChild)e.innerHTML=h;else{var n=e.cloneNode(false);n.innerHTML=h;filhos(e,n)}return h}
 function pedido(){var A=G.air[K0],pe=arg.esc?porId(arg.esc):null;if(pe&&(pe.st==='gate'||pe.o!==K0||A.mgr))pe=arg.esc=null;if(!pe&&!A.mgr&&escolher(K0))pe=fila(K0).filter(semPortao)[0];return pe}
 function chegando(){return G.rt.filter(function(r){return r.o===K0&&r.st==='in'}).sort(function(a,b){return a.arr-b.arr})[0]}
-function prox1(){var r=chegando();return r?'Próximo: '+AP[r.d][3]:'Nada para fazer agora'}
 // sem ninguém esperando portão, o aviso mostra quem está pousando ou o próximo a chegar; tocar já escolhe o portão
 function proxChega(A){var a=AVS.filter(function(a){return !a.vai&&/espera|final|taxi/.test(a.st)})[0],r=a?a.r:chegando();if(!r)return '<span></span>';var pd=!a&&!A.mgr,g=a?a.g:r.pt;
  return '<'+(pd?'button data-a="esc" data-i="'+r.id+'"':'div')+' class="av2">'+logo(r.al)+'<span class="tx"><b>'+AP[r.d][3]+'</b><small>'+(a?(a.st==='taxi'?'Taxiando':'Pousando')+', portão '+(g+1):'Chega '+quando(r.arr).replace('hoje ','')+(g>=0?', portão '+(g+1):''))+'</small></span></'+(pd?'button':'div')+'>'}
@@ -263,7 +262,6 @@ function tela(){if(!on||!G)return;var A=G.air[K0];if(!A)return mapa();var n=nive
  if(pe)h='<div class="av2 esc">'+logo(pe.al)+'<span class="tx"><b>'+quem+'</b><small>'+(arg.esc?'Toque no portão':'Escolha um portão')+'</small></span>'+(arg.esc?'<button class="rx" data-a="nesc" aria-label="Cancelar">'+X+'</button>':F.length>1?'<em>+'+(F.length-1)+'</em>':'')+'</div>';
  else if(!A.mgr&&F.length)h='<div class="av2">'+logo(F[0].al)+'<span class="tx"><b>'+AP[F[0].d][3]+'</b><small>'+(semPortao(F[0])?'No ar, libere um portão':'No ar, espera o '+pid(F[0].pt))+'</small></span>'+(F.length>1?'<em>+'+(F.length-1)+'</em>':'')+'</div>';
  else if(!acordos(K0))h='<button class="av2 bt2" data-a="nova"><span class="tx"><b>Abrir uma rota</b><small>Ainda não há voos aqui</small></span></button>';
- else if(!esperas().length&&!AVS.some(function(a){return a.st!=='portao'})&&(P=proximo())&&P-G.t>2*ritmo())h='<button class="av2 bt2" data-a="pul"><span class="tx"><b>Pular até '+hh(P+.99)+'</b><small>'+prox1()+'</small></span></button>';
  else h=proxChega(A);
  chh=escreve('pch',h+'<button class="cal" data-a="ag" aria-label="Agenda e gerente">'+CAL+'</button>',chh);
  var cd=el('pcd');if(arg.cd){var r=acha();if(arg.cd===2&&!r)arg.cd=0}
