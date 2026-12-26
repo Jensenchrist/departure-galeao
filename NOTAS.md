@@ -345,3 +345,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Aeroporto encolhido (`Y0=208,Y1=706`, aviões 8% menores) para a barra não cobrir a cabeceira 28.
 - O iPhone desfoca o alto da tela até perto de 78 px: nada de texto acima disso.
 - **Regra fixa:** no aeroporto (`patio.js`), pouso, táxi, encosto e decolagem andam sempre no ritmo normal. A velocidade do jogo mexe só no relógio e nos serviços, e o serviço só começa com o avião parado no portão.
+
+## Departure II: aeroporto de dia e de noite (26/12/2026)
+- `patio.js`: o dia é o mesmo desenho com as cores trocadas (`DC`, `Z()`); a noite tem luzes azuis na borda do táxi (`azuis()`), discretas.
+- Vira com o Sol do mapa (`MAPA.noite`), com a sombra atravessando na diagonal em 9 segundos. Opção `O.pat`: 0 dia e noite, 1 sempre noite, 2 sempre dia.
+- De dia há uma faixa escura no alto, porque a hora e a bateria do iPhone são sempre brancas.

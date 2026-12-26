@@ -139,4 +139,4 @@ var jan=1.4*(window.salto?8:VEL[window.vel||2]);F.forEach(function(f){var p=f.p,
  function quadro(ms){if(alvo){var f=O.mov?1:.14;V.x+=(alvo.x-V.x)*f;V.y+=(alvo.y-V.y)*f;V.z+=(alvo.z-V.z)*f;prende();if(Math.abs(alvo.z-V.z)<.002&&Math.hypot(alvo.x-V.x,alvo.y-V.y)*V.z<1)alvo=null;if(Object.keys(pts).length)alvo=null}
   else if(!Object.keys(pts).length&&(Math.abs(vel[0])+Math.abs(vel[1])>.3)&&!O.mov){V.x-=vel[0]/V.z;V.y-=vel[1]/V.z;vel[0]*=.92;vel[1]*=.92;prende()}desenha(ms)}
  tam();var g0=P(-13,-55);V.x=g0[0];V.y=g0[1];prende();
- return {quadro:quadro,vai:vai,sel:function(f){sel=f},onde:function(k){return S(XY[k])},V:V}})();
+ return {noite:function(k){return noiteEm(XY[k][0],XY[k][1],sol())},quadro:quadro,vai:vai,sel:function(f){sel=f},onde:function(k){return S(XY[k])},V:V}})();
