@@ -131,8 +131,12 @@ var ANTIGOS='737-200|737-300|727-200|MD-80|Tu-154|DC-6|Constellation|A300|A310|L
 function migra(){var L=G.rt.filter(function(r){return r.h===undefined});if(!L.length)return 0;var n=0;L.forEach(function(r){var g=GRP[gr(r)],b=r.st==='in'?r.arr:r.dep-g.tat,h=((Math.round(b/5)*5)%DIA+DIA)%DIA;r.h=h;r.ds=127;if(r.st==='in'){r.gt=-1;r.arr=proxima(h,127,G.t+5)}n++;
   for(var i=1;i<g.cap;i++){var y=(h+Math.round(i*DIA/g.cap/5)*5)%DIA;G.rt.push({id:G.nid++,o:r.o,d:r.d,via:r.via,al:r.al,m:r.m,h:y,ds:127,gt:-1,pt:-1,st:'in',arr:proxima(y,127,G.t+5),dep:0,sv:[0,0,0],out:[],n:0,late:0});n++}});return n}
 // regionais que param se este acordo acabar: era a última rota até o principal do estado
-function presos(r){if(!r)return [];var o=r.o,k=r.d;if(G.rt.some(function(x){return x!==r&&x.o===o&&x.d===k}))return [];return G.rt.filter(function(x){return x.o===o&&x.via===k&&EST[x.d]&&EST[x.d].indexOf(k)>=0&&!(G.air[k]&&temRota(k,o))})}
-function fechar(id){var P=presos(G.rt.filter(function(r){return r.id===id})[0]);G.rt=G.rt.filter(function(r){return r.id!==id&&P.indexOf(r)<0})}
+function outroPai(x,k,fora){return EST[x.d].filter(function(p){return p!==k&&G.rt.some(function(y){return y!==fora&&y.o===x.o&&y.d===p})})[0]}
+function doPai(r){var k=r.d;if(G.rt.some(function(x){return x!==r&&x.o===r.o&&x.d===k})||G.air[k]&&temRota(k,r.o))return [];return G.rt.filter(function(x){return x.o===r.o&&x.via===k&&EST[x.d]&&EST[x.d].indexOf(k)>=0})}
+function presos(r){return r?doPai(r).filter(function(x){return !outroPai(x,r.d,r)}):[]}
+function fechar(id){var r=G.rt.filter(function(x){return x.id===id})[0],P=presos(r);if(r)doPai(r).forEach(function(x){var p=outroPai(x,r.d,r);if(p)x.via=p});G.rt=G.rt.filter(function(x){return x.id!==id&&P.indexOf(x)<0})}
+// acordos do interior fechados antes da regra: passam a voar pelo aeroporto principal do estado, com o mesmo valor
+function peloPrincipal(o){o.rt.forEach(function(r){var P=EST[r.d];if(!P||DIRETO[r.d]||P.indexOf(r.o)>=0||(EST[r.o]&&EST[r.o][0]===P[0])||P.indexOf(r.via)>=0)return;r.via=P.filter(function(p){return o.rt.some(function(x){return x.o===r.o&&x.d===p})})[0]||P[0]});return o}
 function servir(r,i){if(taxia(r))return false;if(r.st!=='gate'||r.sv[i])return false;r.sv[i]=G.t+GRP[gr(r)].sd[i];var c=GRP[gr(r)].sv/3;din(r.o,-c);return true}
 function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
 function pronto(r){return r.st==='gate'&&r.sv.every(function(s){return s&&s<=G.t})}

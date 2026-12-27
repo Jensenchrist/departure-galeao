@@ -372,3 +372,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Aviões clássicos com o porte certo; acordos antigos guardam o porte em `r.gr`.
 - Dias por toque, hora arrastando no gráfico. `freio()`: na velocidade máxima o relógio alivia quando a pista enche.
 - Volta: branch `departure2-antes-voos-reais`.
+- Acordos do interior antigos também passam pelo principal do estado (`peloPrincipal`, ao carregar o jogo), com valor e horário iguais. Fechar Guarulhos com Congonhas aberto (ou o contrário) só troca a parada (`outroPai`).
