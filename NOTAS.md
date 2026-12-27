@@ -375,3 +375,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Acordos do interior antigos também passam pelo principal do estado (`peloPrincipal`, ao carregar o jogo), com valor e horário iguais. Fechar Guarulhos com Congonhas aberto (ou o contrário) só troca a parada (`outroPai`).
 - América do Sul completa em `voos.js` (JetSMART, Flybondi, Austral, LAN Chile, Ecuatoriana, Viasa, AeroPerú e as brasileiras históricas). Sem logo ainda, em texto: JA FO AU LN EU VV. Em Companhias, "Ver mais N ainda fechadas" mostra as bloqueadas com o motivo.
 - Logos do Jeferson: JetSMART, Flybondi (caixa escura, amarelo some no creme), Austral, LAN Chile, Ecuatoriana (caixa verde-água), Viasa. Script: d2/logos6.py.
+- Dias da semana: os sete sempre livres, em qualquer companhia (pedido do Jeferson).
