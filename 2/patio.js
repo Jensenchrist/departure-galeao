@@ -1,7 +1,7 @@
 // Departure II · aeroporto vivo: pista, táxi e pátio em traço, com os aviões do jogo
 // O jogo manda: quem está em cada portão, horários e dinheiro ficam em regras.js. Aqui os aviões só andam até onde o jogo diz.
 var PATIO=(function(){
-var el=function(i){return document.getElementById(i)},on=false,K0='',cv,c,D=1,O_='#F0A857',esq=1,NP=12,MEUS=3,VAG=4,VENDA='',PEDE=null,RSV={},CUR=null,ult=0,ESCALA=1;
+var el=function(i){return document.getElementById(i)},on=false,CERTO={},K0='',cv,c,D=1,O_='#F0A857',esq=1,NP=12,MEUS=3,VAG=4,VENDA='',PEDE=null,RSV={},CUR=null,ult=0,ESCALA=1;
 // ---- medidas da planta (tela de 393 x 852)
 var RX=42,RW=40,TX=104,TW=26,X2=362,PX=210,PD=256,Y0=208,Y1=706,YB=381,YN=0,GY=[266,342,419,495,572,648],R=24,YM=533;
 // Galeão: dois terminais em meia-lua, um em cima do outro, num mundo mais alto que a tela (rola para cima e para baixo)
@@ -304,6 +304,9 @@ function forma(x,y,h,s,m,al,t){t=t||0;s*=KP;c.save();c.translate(x,y);c.rotate(h
 // ---- desenho vivo
 function cor(p){var A=[6,78,58],B=[44,92,60],C=[129,50,58],q=p<.5?p*2:p*2-1,X=p<.5?A:B,Y=p<.5?B:C;if(DIA){X=[X[0],X[1],X[2]-17];Y=[Y[0],Y[1],Y[2]-17]}return 'hsl('+(X[0]+(Y[0]-X[0])*q)+','+(X[1]+(Y[1]-X[1])*q)+'%,'+(X[2]+(Y[2]-X[2])*q)+'%)'}
 function luz(x,y,r,k,al){if(DIA&&!FORTE)return;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k+al+')');g.addColorStop(1,k+'0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+var CTP=['','#E9A04C','#2E6590'];
+// número do portão com tipo escolhido: âmbar nacional, azul internacional; com avião, o serviço vira um anel por fora
+function selo(tp,x,y,r,q,no){if(!tp)return;c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.arc(x+.8,y+1.4,r+1,0,7);c.fill();if(no){c.globalAlpha=.4;c.strokeStyle=q;c.lineWidth=2.1;c.beginPath();c.arc(x,y,r+1.6,0,7);c.stroke();c.globalAlpha=1}}
 function ponto(x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
 var CH={};function chapa(a){var K=a+(DIA?'d':'');if(CH[K])return CH[K];var b=CH[K]=document.createElement('canvas'),x=b.getContext('2d');b.width=184;b.height=84;var mc=PK['lg/'+a+'.webp']&&MARCA[a];x.fillStyle=mc||Z('#F1E3BF');rr(x,0,0,184,84,22);x.fill();var i=new Image();i.onload=function(){if(!mc)x.globalCompositeOperation='multiply';x.imageSmoothingQuality='high';var k=Math.min((mc?170:154)/i.width,58/i.height);x.drawImage(i,92-i.width*k/2,42-i.height*k/2,i.width*k,i.height*k)};if(AL[a][3]&&PK['lg/'+a+'.webp'])i.src=PK['lg/'+a+'.webp'];else{if(AL[a][3])delete CH[K];x.fillStyle=Z('#3A2E1C');x.textAlign='center';x.textBaseline='middle';var N=[AL[a][0]],tm=function(){x.font='700 44px Roboto,Arial';return Math.min(N.length>1?34:44,44*160/Math.max.apply(null,N.map(function(t){return x.measureText(t).width})))},f=tm(),e=N[0].lastIndexOf(' ');if(f<30&&e>0){N=[N[0].slice(0,e),N[0].slice(e+1)];f=tm()}x.font='700 '+f+'px Roboto,Arial';N.forEach(function(t,i){x.fillText(t,92,44+(i-(N.length-1)/2)*f*1.02)})}return b}
 // logo, prefixo ou nada; o toque mostra a logo em qualquer modo
@@ -324,7 +327,7 @@ function desenha(){var al=O.pat===1?1:O.pat===2?0:MAPA.noite(K0)>.5?1:0,ag=perfo
  c=k;c.setTransform(1,0,0,1,0,0);c.drawImage(cv2,0,0);c.globalAlpha=1;c.setTransform(D,0,0,D,0,-sobe*D)}
 function cena(){if(!VIR)return cena1();var g=AVS.map(function(a){var o=[a,a.y,a.h];a.y=MI-a.y;a.h=-a.h;return o});try{cena1()}finally{g.forEach(function(o){o[0].y=o[1];o[0].h=o[2]})}}
 // portão do Galeão: vaga em leque, ponte de embarque e número com o anel do serviço
-function portaoG(i,t){var a=portao[i],g=gate(i,a),C=Math.cos(g.h),S=Math.sin(g.h),meu=i<MEUS,no=a&&a.st==='portao',rv=meu&&!a&&RSV[i],esc=PEDE&&meu&&!a&&!rv,vem=a&&/espera|final|taxi/.test(a.st)||rv,k=KP,P=function(f,l){return g.t3?[g.x-l*S,g.N+f*S]:REG?[TNX+f,g.y-l]:[CX-(149-f)*C-l*S,g.cy-(149-f)*S+l*C]},venda=VENDA&&i===MEUS;
+function portaoG(i,t){var a=portao[i],g=gate(i,a),C=Math.cos(g.h),S=Math.sin(g.h),meu=i<MEUS,no=a&&a.st==='portao',rv=meu&&!a&&RSV[i],esc=PEDE&&meu&&!a&&!rv&&CERTO[i],vem=a&&/espera|final|taxi/.test(a.st)||rv,k=KP,P=function(f,l){return g.t3?[g.x-l*S,g.N+f*S]:REG?[TNX+f,g.y-l]:[CX-(149-f)*C-l*S,g.cy-(149-f)*S+l*C]},venda=VENDA&&i===MEUS;
  // f cresce para o terminal; l para o lado da ponte
  if(arg.cd&&arg.g===i&&meu){c.save();c.translate(g.x,g.y);c.rotate(g.h);c.fillStyle=DIA?'rgba(150,96,30,.1)':'rgba(255,243,220,.055)';REG?rr(c,g.n-g.x-79,-42,84,84,15):rr(c,-40,-38,76,76,15);c.fill();c.strokeStyle=DIA?'rgba(122,74,22,.7)':'rgba(255,243,220,.5)';c.lineWidth=.8;c.stroke();c.restore()}
  if(!no)forma(g.x,g.y,g.h,1,meu?(vem?'vem':esc?'livre':'vazio'):venda?'vazio':'nao',rv?.55:vem?.6+.3*Math.sin(t*3):esc?.7+.3*Math.sin(t*4):1,a?a.t:rv?tipo(rv.m):0);
@@ -333,9 +336,9 @@ function portaoG(i,t){var a=portao[i],g=gate(i,a),C=Math.cos(g.h),S=Math.sin(g.h
  if(meu){c.lineCap='butt';ln(c,l,Z('#0D0D0E'),6.6);ln(c,l,K1,5.4);ln(c,l,Z('#33291B'),3.9);ln(c,l,creme(.55),2.7,[.6,1.9]);c.save();c.translate(cb[0],cb[1]);c.rotate(Math.atan2(cb[1]-q0[1],cb[0]-q0[0]));rr(c,-2.4,-3.5,5,7,1.2);c.fillStyle=Z('#33291B');c.fill();c.strokeStyle=K1;c.lineWidth=.8;c.stroke();c.restore()}
  ponto(q0[0],q0[1],3.3,Z('#2A221A'));c.strokeStyle=K1;c.lineWidth=.8;c.beginPath();c.arc(q0[0],q0[1],3.3,0,7);c.stroke();
  var nx=g.nx,ny=g.ny,rn=8.2,p=no?Math.max(0,a.pr):0,q=cor(p),cham=no&&!a.quer&&precisa(a.r)&&!pronto(a.r);if(cham){q=Z('#FFC274');luz(nx,ny,18+2*Math.sin(t*5),'rgba(255,186,96,',(.45+.3*Math.sin(t*5)).toFixed(2))}
- ponto(nx,ny,rn,no?Z('#12110F'):meu?Z('#1A1713'):Z('#1A1816'));c.lineWidth=no?1:.9;c.strokeStyle=cham?Z('#FFC274'):no?creme(.18):esc?Z('#7ADB92'):meu?ouro(.9):creme(.2);c.beginPath();c.arc(nx,ny,rn,0,7);c.stroke();
- if(no&&p>0){c.strokeStyle=q;c.lineWidth=2.1;c.lineCap='round';c.beginPath();c.arc(nx,ny,rn,-Math.PI/2,-Math.PI/2+Math.max(.06,p)*Math.PI*2);c.stroke();if(p>=1)luz(nx,ny,17,'rgba(98,199,114,','.35')}
- txt(c,i+1,nx,ny+.6,'500 '+(i>8?9:10.2)+'px',no?q:esc?Z('#BDF0C2'):meu?Z('#FFE2B4'):creme(.38));
+ var tpg=meu?tipoP(K0,i):0;selo(tpg,nx,ny,rn,q,no);ponto(nx,ny,rn,tpg?CTP[tpg]:no?Z('#12110F'):meu?Z('#1A1713'):Z('#1A1816'));c.lineWidth=no?1:.9;c.strokeStyle=cham?Z('#FFC274'):no?creme(.18):esc?Z('#7ADB92'):meu?ouro(.9):creme(.2);c.beginPath();c.arc(nx,ny,rn,0,7);c.stroke();
+ if(no&&p>0){c.strokeStyle=q;c.lineWidth=2.1;c.lineCap='round';c.beginPath();c.arc(nx,ny,tpg?rn+1.6:rn,-Math.PI/2,-Math.PI/2+Math.max(.06,p)*Math.PI*2);c.stroke();if(p>=1)luz(nx,ny,17,'rgba(98,199,114,','.35')}
+ txt(c,i+1,nx,ny+.6,(tpg?'700 ':'500 ')+(i>8?9:10.2)+'px',tpg?(tpg===2?'#FFFFFF':'#1E150B'):no?q:esc?Z('#BDF0C2'):meu?Z('#FFE2B4'):creme(.38));
  var tx=rv?rv.d:!meu?(venda?VENDA:i<VAG?'compre antes':'status '+portNivel(K0,i)):'';
  if(tx){var d=TIPO[0].L*k/2+10,X=g.x-C*d,Y=g.y-S*d;c.font='500 '+(rv?10.5:9.5)+'px'+FT;var w=c.measureText(tx).width;if(REG){X=g.x;Y=g.y+44}else X-=Math.abs(C)*w*.42;txt(c,tx,X,Y,'500 '+(rv?10.5:9.5)+'px',rv?ouro(.95):venda?Z('#FFE2B4'):creme(.42))}}
 function cena1(){if(T3===1){var oq=Math.floor(obraP(K0)*14);if(oq!==OBQ){OBQ=oq;FU=[]}}if(!FU[+DIA])base();var fundo=FU[+DIA];c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle=Z('#0B0C0E');c.fillRect(0,0,cv.width,cv.height);c.drawImage(fundo,0,-sobe*D);c.setTransform(D,0,0,D,0,-sobe*D);var i,che=pistaDe&&pistaDe.st==='final',t=O.mov?1:performance.now()/1000,A=RX-RW/2;
@@ -351,16 +354,16 @@ function cena1(){if(T3===1){var oq=Math.floor(obraP(K0)*14);if(oq!==OBQ){OBQ=oq;
  c.save();c.translate(SX,SY);if(!NOVO){c.strokeStyle=ouro(.45);c.lineWidth=.6;c.beginPath();c.arc(0,0,11,0,7);c.stroke()}else{c.save();c.translate(3,5);c.rotate(SOCK);c.fillStyle=DIA?'rgba(90,58,20,.22)':'rgba(0,0,0,.4)';c.fillRect(0,-3,23,5);c.restore()}c.rotate(SOCK+(O.mov?0:Math.sin(t*2.1)*.09+Math.sin(t*5.3)*.035));for(i=0;i<5;i++){var l0=i*4.6,w0=3.7-i*.42,ba=O.mov?0:Math.sin(t*6-i*.9)*.28*i,bb=O.mov?0:Math.sin(t*6-(i+1)*.9)*.28*(i+1);c.fillStyle=i%2?'#FFF6E6':'#F07A2A';c.beginPath();c.moveTo(l0,ba-w0);c.lineTo(l0+4.6,bb-w0+.42);c.lineTo(l0+4.6,bb+w0-.42);c.lineTo(l0,ba+w0);c.closePath();c.fill();if(DIA){c.strokeStyle='rgba(120,60,14,.7)';c.lineWidth=.45;c.stroke()}}c.restore();ponto(SX,SY,1.9,Z('#FFD9A3'));
  // portões
  for(i=0;i<NP;i++){if(NOVO){portaoG(i,t);continue}var a=portao[i],g=gate(i,a),meu=i<MEUS,no=a&&a.st==='portao',bx=g.e?PX:PD,s=g.e?-1:1;
-  var rv=meu&&!a&&RSV[i],esc=PEDE&&meu&&!a&&!rv,vem=a&&/espera|final|taxi/.test(a.st)||rv;if(arg.cd&&arg.g===i&&meu){c.fillStyle=DIA?'rgba(150,96,30,.1)':'rgba(255,243,220,.055)';rr(c,g.e?136:259,g.y-36,71,72,14);c.fill();c.strokeStyle=DIA?'rgba(122,74,22,.7)':'rgba(255,243,220,.5)';c.lineWidth=.8;c.stroke()}
+  var rv=meu&&!a&&RSV[i],esc=PEDE&&meu&&!a&&!rv&&CERTO[i],vem=a&&/espera|final|taxi/.test(a.st)||rv;if(arg.cd&&arg.g===i&&meu){c.fillStyle=DIA?'rgba(150,96,30,.1)':'rgba(255,243,220,.055)';rr(c,g.e?136:259,g.y-36,71,72,14);c.fill();c.strokeStyle=DIA?'rgba(122,74,22,.7)':'rgba(255,243,220,.5)';c.lineWidth=.8;c.stroke()}
   if(!no)forma(g.x,g.y,g.h,1,meu?(vem?'vem':esc?'livre':'vazio'):VENDA&&i===MEUS?'vazio':'nao',rv?.55:vem?.6+.3*Math.sin(t*3):esc?.7+.3*Math.sin(t*4):1,a?a.t:rv?tipo(rv.m):0);
   // ponte de embarque: base giratória, túnel e cabine
   var ex=no?Math.min(1,Math.max(0,(T-a.t0)/1.6)):0;ex=ex*ex*(3-2*ex);var rx=bx+s*5.5,ry=g.y+s*17,lar=no&&a.t?1.4:0,px=rx+s*(11-ex*(a&&a.t?1:3)),py=ry-s*ex*(10.2-lar),K1=meu?Z('#FFD9A3'):creme(.2);
   if(meu){c.lineCap='butt';ln(c,[[rx,ry,px,py]],Z('#0D0D0E'),6.6);ln(c,[[rx,ry,px,py]],K1,5);ln(c,[[rx,ry,px,py]],Z('#33291B'),3.7);ln(c,[[rx,ry,px,py]],creme(.55),2.6,[.6,1.9]);c.save();c.translate(px,py);c.rotate(Math.atan2(py-ry,px-rx));rr(c,-2.4,-3.4,5,6.8,1.2);c.fillStyle=Z('#33291B');c.fill();c.strokeStyle=K1;c.lineWidth=.8;c.stroke();c.restore()}
   ln(c,[[bx,ry,rx,ry]],K1,meu?2.4:.8);ponto(rx,ry,3.3,Z('#2A221A'));c.strokeStyle=K1;c.lineWidth=.8;c.beginPath();c.arc(rx,ry,3.3,0,7);c.stroke();
   // número com o anel do serviço em volta
-  var nx=g.e?PX+10.2:PD-10.2,p=no?Math.max(0,a.pr):0,q=cor(p),cham=no&&!a.quer&&precisa(a.r)&&!pronto(a.r);if(cham){q=Z('#FFC274');luz(nx,g.y,17+2*Math.sin(t*5),'rgba(255,186,96,',(.45+.3*Math.sin(t*5)).toFixed(2))}ponto(nx,g.y,7.7,no?Z('#12110F'):meu?Z('#1A1713'):Z('#1A1816'));c.lineWidth=no?1:.8;c.strokeStyle=cham?Z('#FFC274'):no?creme(.18):esc?Z('#7ADB92'):meu?ouro(.9):creme(.2);c.beginPath();c.arc(nx,g.y,7.7,0,7);c.stroke();
-  if(no&&p>0){c.strokeStyle=q;c.lineWidth=2.1;c.lineCap='round';c.beginPath();c.arc(nx,g.y,7.7,-Math.PI/2,-Math.PI/2+Math.max(.06,p)*Math.PI*2);c.stroke();if(p>=1)luz(nx,g.y,16,'rgba(98,199,114,','.35')}
-  txt(c,i+1,nx,g.y+.6,'500 '+(i>8?8.4:9.6)+'px',no?q:esc?Z('#BDF0C2'):meu?Z('#FFE2B4'):creme(.38));
+  var nx=g.e?PX+10.2:PD-10.2,p=no?Math.max(0,a.pr):0,q=cor(p),cham=no&&!a.quer&&precisa(a.r)&&!pronto(a.r);if(cham){q=Z('#FFC274');luz(nx,g.y,17+2*Math.sin(t*5),'rgba(255,186,96,',(.45+.3*Math.sin(t*5)).toFixed(2))}var tpg=meu?tipoP(K0,i):0;selo(tpg,nx,g.y,7.7,q,no);ponto(nx,g.y,7.7,tpg?CTP[tpg]:no?Z('#12110F'):meu?Z('#1A1713'):Z('#1A1816'));c.lineWidth=no?1:.8;c.strokeStyle=cham?Z('#FFC274'):no?creme(.18):esc?Z('#7ADB92'):meu?ouro(.9):creme(.2);c.beginPath();c.arc(nx,g.y,7.7,0,7);c.stroke();
+  if(no&&p>0){c.strokeStyle=q;c.lineWidth=2.1;c.lineCap='round';c.beginPath();c.arc(nx,g.y,tpg?9.3:7.7,-Math.PI/2,-Math.PI/2+Math.max(.06,p)*Math.PI*2);c.stroke();if(p>=1)luz(nx,g.y,16,'rgba(98,199,114,','.35')}
+  txt(c,i+1,nx,g.y+.6,(tpg?'700 ':'500 ')+(i>8?8.4:9.6)+'px',tpg?(tpg===2?'#FFFFFF':'#1E150B'):no?q:esc?Z('#BDF0C2'):meu?Z('#FFE2B4'):creme(.38));
   if(rv)txt(c,rv.d,g.x,g.y+38,'500 10px',ouro(.95));else if(!meu)txt(c,VENDA&&i===MEUS?VENDA:i<VAG?'compre antes':'status '+portNivel(K0,i),g.x,g.y+38,'500 9.5px',VENDA&&i===MEUS?Z('#FFE2B4'):creme(.4))}
  if(T3===1){guindaste(196,1176,66,.7,t);guindaste(300,1322,58,3.6,t)}
  // aviões: sombras primeiro
@@ -390,6 +393,7 @@ var FR=HW;function fimR(){return HW-880}
 function rola(dt,topoC){FR=fimR();if(!DED&&Math.abs(VR)>4){ROL+=VR*dt;VR*=Math.pow(O.mov?.0001:.045,dt)}else if(!DED)VR=0;if(RALVO!==null){var d=RALVO-ROL;ROL+=d*Math.min(1,O.mov?1:dt*7);if(Math.abs(d)<.5){ROL=RALVO;RALVO=null}}
  var mx=FR;if(topoC){var g=gate(arg.g),a=portao[arg.g],m=Math.max(0,g.y+48-topoC),n=Math.max(0,g.y-236);mx=Math.max(FR,m);if(rola.g!==arg.g){rola.g=arg.g;ROL=ROL<m?m:ROL>n?Math.max(m,n):ROL}}else rola.g=-1;
  if(ROL<-16){ROL=-16;VR=0}if(ROL>mx){if(topoC||DED||ROL-mx<1)ROL=mx;else ROL+=(mx-ROL)*Math.min(1,dt*9);VR=0}return ROL}
+function gg0(i){return gate(i)}
 function terminal_(n){VR=0;RALVO=n>1?fimR():n?(T3?420:fimR()):-16}
 // a obra começou ou ficou pronta com o aeroporto na tela
 function obra3(){var q=t3(K0),y=ROL;if(q===T3)return;if(T3===1&&q===2){T3=2;NP=12+OBRA.n;FU=[];return}var k=K0,al=RALVO;solta();K0='';abre(k);sobe=ROL=y;RALVO=al===null?null:q?fimR():al}
@@ -407,7 +411,7 @@ function prox1(){var r=chegando();return r?'Próximo: '+AP[r.d][3]:'Nada para fa
 // sem ninguém esperando portão, o aviso mostra quem está pousando ou o próximo a chegar; tocar já escolhe o portão
 function proxChega(A){var a=AVS.filter(function(a){return !a.vai&&/espera|final|taxi/.test(a.st)})[0],r=a?a.r:chegando();if(!r)return '<span></span>';var pd=!a&&!A.mgr,g=a?a.g:r.pt;
  return '<'+(pd?'button data-a="esc" data-i="'+r.id+'"':'div')+' class="av2">'+logo(r.al)+'<span class="tx"><b>'+AP[r.d][3]+'</b><small>'+(a?(a.st==='taxi'?'Taxiando':'Pousando')+', portão '+(g+1):'Chega '+quando(r.arr).replace('hoje ','')+(g>=0?', portão '+(g+1):''))+'</small></span></'+(pd?'button':'div')+'>'}
-function tela(){if(!on||!G)return;var A=G.air[K0];if(!A)return mapa();var n=nivel(K0),oc=G.rt.filter(function(r){return r.o===K0&&r.st==='gate'}).length,pe=PEDE=pedido(),F=fila(K0),nm=AP[K0][3],P;
+function tela(){if(!on||!G)return;var A=G.air[K0];if(!A)return mapa();var n=nivel(K0),oc=G.rt.filter(function(r){return r.o===K0&&r.st==='gate'}).length,pe=PEDE=pedido(),F=fila(K0),nm=AP[K0][3],P;CERTO={};if(pe)certos(pe).forEach(function(g){CERTO[g]=1});
  th=escreve('phud','<button data-a="ag" class="nm"><b'+(nm.length>11?' class="pq"':'')+'>'+nm+(donos().length>1?'<i>▾</i>':'')+'</b><small>'+oc+' de '+A.g+' portões, status '+n+'</small></button><div class="dir"><b class="h">'+(vel||salto?'':'<svg class="pz" viewBox="0 0 14 14" aria-label="Pausado"><path d="M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z"/></svg>')+hh(G.t)+'</b><small'+(G.money<0?' class="ruim2"':'')+'>'+fm(G.money)+'</small></div>',th);
  var h='',quem=pe&&AP[pe.d][3],sm=pe&&pe.st==='fila'&&!semDono(pe).length&&!arg.esc;
  if(pe)h='<div class="av2 esc">'+logo(pe.al)+'<span class="tx"><b>'+quem+'</b><small>'+(arg.esc?'Toque no portão':'Escolha um portão')+'</small></span>'+(arg.esc?'<button class="rx" data-a="nesc" aria-label="Cancelar">'+X+'</button>':F.length>1?'<em>+'+(F.length-1)+'</em>':'')+'</div>';
@@ -416,20 +420,22 @@ function tela(){if(!on||!G)return;var A=G.air[K0];if(!A)return mapa();var n=nive
  else if(!esperas().length&&!AVS.some(function(a){return a.st!=='portao'})&&(P=proximo())&&P-G.t>2*ritmo())h='<button class="av2 bt2" data-a="pul"><span class="tx"><b>Pular até '+hh(P+.99)+'</b><small>'+prox1()+'</small></span></button>';
  else h=proxChega(A);
  chh=escreve('pch',h,chh);
- if(GAL){var tt=T3&&sobe>(420+fimR())/2?2:sobe>210?1:0,N=[0,0,0],V=[0,0,0],nova=podeObra(K0);esperas().forEach(function(r){if(r.o===K0&&r.st==='gate')N[r.gt/6|0]++});if(pe)semDono(pe).forEach(function(g){V[g/6|0]++});
+ if(GAL){var tt=T3&&sobe>(420+fimR())/2?2:sobe>210?1:0,N=[0,0,0],V=[0,0,0],nova=podeObra(K0);esperas().forEach(function(r){if(r.o===K0&&r.st==='gate')N[r.gt/6|0]++});if(pe)certos(pe).forEach(function(g){V[g/6|0]++});
   tth=escreve('ptm',(T3||nova?[0,1,2]:[0,1]).map(function(i){var n=pe?V[i]:N[i];if(i>1&&nova)return '<button data-a="ag" aria-label="Construir o Terminal 3">T3<em class="ob">+</em></button>';if(i>1&&T3===1)return '<button data-a="tm" data-i="2" class="'+(tt===2?'on':'')+'" aria-label="Terminal 3 em obras">T3<em class="ob">'+Math.floor(obraP(K0)*100)+'%</em></button>';return '<button data-a="tm" data-i="'+i+'" class="'+(tt===i?'on':'')+'" aria-pressed="'+(tt===i)+'" aria-label="Terminal '+(i+1)+(n?pe?', '+n+' portões livres':', '+n+' aviões esperando você':'')+'">T'+(i+1)+(n?'<em'+(pe?' class="lv"':'')+'>'+n+'</em>':'')+'</button>'}).join(''),tth)}
  document.body.classList.toggle('gcd',NOVO&&!!arg.cd);
  var cd=el('pcd');if(arg.cd){var r=acha();if(arg.cd===2&&!r)arg.cd=0}
- if(!arg.cd){if(!cd.hidden){cd.hidden=true;cd.innerHTML='';cdh=''}}else{var novo=cd.hidden||cd._g!==arg.g;if(novo){cd.innerHTML='';cdh='';cd._g=arg.g}cd.hidden=false;cdh=escreve('pcd','<button class="alca" data-a="fcd" aria-label="Fechar"></button>'+cartao(K0,arg.g,1),cdh);cd.style.transform='';if(novo)fios()}
+ if(!arg.cd){if(!cd.hidden){cd.hidden=true;cd.innerHTML='';cdh=''}}else{var novo=cd.hidden||cd._g!==arg.g+(arg.jp?'j':'');if(novo){cd.innerHTML='';cdh='';cd._g=arg.g+(arg.jp?'j':'')}cd.hidden=false;cdh=escreve('pcd','<button class="alca" data-a="fcd" aria-label="Fechar"></button>'+cartao(K0,arg.g,1),cdh);cd.style.transform='';if(novo)fios()}
  animaP()}
 function toque(e){if(Date.now()-DFIM<350)return;var b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*393,y=(e.clientY-b.top)/b.height*852+sobe,m=null,md=30,i,A=G.air[K0],pe=pedido();SOM.liga();
  var pg=Math.min(42,GY.length>1?(GY[1]-GY[0])/2:42);
  if(T3===1&&y>1088&&y<1412&&x>124){SOM.fx('clique',.3);return AC.ag()}var per=-1;if(NOVO){var dm=46;for(i=0;i<NP;i++){var gg=gate(i),dd=Math.min(Math.hypot(gg.x-x,gg.y-y),Math.hypot(gg.nx-x,gg.ny-y)+8);if(dd<dm){dm=dd;per=i}}}
  for(i=0;i<NP;i++){var g=gate(i);if(NOVO?i===per:Math.abs(y-g.y)<pg&&x>(g.e?134:233)&&x<(g.e?233:332)){var a=portao[i];SOM.fx('clique',.3);
    if(pe&&i<A.g&&(arg.esc||!a)&&!(arg.cd&&!arg.esc)){arg.esc=pe.id;AC.g({g:i});arg.g=-1;arg.cd=0;tela();return}
-   if(a&&a.st==='portao'&&!a.vai){if(arg.cd&&arg.g===i)arg.cd=0;else{arg.g=i;arg.cd=2}tela();return}
+   // no número (ou no portão vazio) abre a janela do portão; no avião, os serviços
+   var noN=NOVO?Math.hypot(gg0(i).nx-x,gg0(i).ny-y)<22:Math.abs(x-(g.e?PX+10.2:PD-10.2))<18;
+   if(i<A.g&&(noN||!a)){if(arg.cd&&arg.g===i&&arg.jp)arg.cd=0;else{arg.g=i;arg.cd=1;arg.jp=1}tela();return}arg.jp=0;
+   if(a&&a.st==='portao'&&!a.vai){if(arg.cd===2&&arg.g===i)arg.cd=0;else{arg.g=i;arg.cd=2}tela();return}
    if(a){a.ver=T+4;diz(a);if(arg.cd)arg.cd=0;tela();return}
-   if(i<A.g&&!reserva(K0,i)){if(arg.cd)arg.cd=0;else aviso(acordos(K0)?'Portão '+pid(i)+' livre. Quando um avião chegar, você escolhe aqui.':'Feche acordos para receber aviões.','bom');tela();return}
    if(arg.cd&&arg.g===i)arg.cd=0;else{arg.g=i;arg.cd=1}tela();return}}
  AVS.forEach(function(a){if(/espera|portao/.test(a.st))return;var d=Math.hypot(a.x-x,vy(a.y)-y);if(d<md){md=d;m=a}});if(m){m.ver=T+4;diz(m);return}
  if(!arg.cd&&Math.hypot(x-SX,y-SY)<24){var v=vento(K0,G.t);aviso('Vento de '+('00'+v.g).slice(-3)+' graus, '+v.kt+' nós. Pista '+(VIR?'28':'10')+' em uso.','bom');return}

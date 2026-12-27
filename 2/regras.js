@@ -109,7 +109,13 @@ function semPortao(r){return !(r.pt>=0)}
 function escolher(o){return !G.air[o].mgr&&fila(o).some(function(r){return semPortao(r)&&semDono(r).length>0})}
 function pousa(r,gt){var L=livres(r.o);if(r.st!=='fila'||!L.length)return false;r.gt=L.indexOf(gt)<0?L[0]:gt;r.st='gate';r.in=G.t;r.sv=[0,0,0];r.pt=-1;r.tx=0;if(!G.air[r.o].mgr)ev('chegou',{r:r});return true}
 function portaoPara(r,g){if(g<0||g>=G.air[r.o].g||r.st==='gate'||reserva(r.o,g,r))return false;r.pt=r.pt===g?-1:g;aloca(r.o);return true}
-function aloca(o){var m=G.air[o].mgr;fila(o).forEach(function(r){var L=livres(o);if(m){if(L.length)pousa(r,r.pt>=0?r.pt:L[0])}else if(r.pt>=0&&L.indexOf(r.pt)>=0)pousa(r,r.pt)})}
+// tipo do portão: 0 qualquer, 1 nacional, 2 internacional. É preferência: sem portão do tipo certo, o avião usa outro livre
+function tipoP(o,g){return (G.air[o].tp||[])[g]||0}
+function graup(r,g){var t=tipoP(r.o,g);return !t?1:t===(inter(r.o,r.d)?2:1)?0:2}
+function certos(r){var L=semDono(r),C=L.filter(function(g){return graup(r,g)<2});return C.length?C:L}
+function melhorP(r,L){return L.slice().sort(function(a,b){return graup(r,a)-graup(r,b)||a-b})[0]}
+function marcaP(o,g,t){var A=G.air[o];A.tp=A.tp||[];for(var i=0;i<=g;i++)A.tp[i]=A.tp[i]||0;A.tp[g]=t}
+function aloca(o){var m=G.air[o].mgr;fila(o).forEach(function(r){var L=livres(o);if(m){if(L.length)pousa(r,r.pt>=0?r.pt:melhorP(r,L))}else if(r.pt>=0&&L.indexOf(r.pt)>=0)pousa(r,r.pt)})}
 // vai descer direto, sem dar voltas?
 function direto1(r){var L=livres(r.o);return G.air[r.o].mgr?L.length>0:r.pt>=0&&L.indexOf(r.pt)>=0}
 // r.tx: minuto em que o avião termina o táxi e encosta no portão; r.sg: portão que ele ainda ocupa ao sair
