@@ -361,3 +361,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Versão anterior ("a perfeita") guardada na branch `departure2-perfeita-26-12`. Para voltar: `git checkout origin/departure2-perfeita-26-12 -- 2`, commit e push. Os jogos salvos são compatíveis nos dois sentidos.
 - Só o GIG usa a planta nova (`planta()`, `GAL`, `baseG`, `plantaG`, `portaoG`, `livreG` em `2/patio.js`): mundo de 393x1300 que rola, T1 portões 1 a 6, T2 portões 7 a 12. Qualquer voo para em qualquer portão.
 - Agenda na barra de baixo; velocidade no primeiro cartão das Opções; `O.lin` liga e desliga as linhas das rotas no mapa.
+- Rodada seguinte: botões de baixo soltos (sem barra e sem texto; ordem Mapa, Portões, Agenda, Nova rota, Gestão, Opções); no Galeão, o aviso de chegada e os recados ficam na faixa do alto, no lugar do nome; texto abaixo de 95 px por causa do borrão do iPhone; biruta em cima da torre (`SX`,`SY`).
