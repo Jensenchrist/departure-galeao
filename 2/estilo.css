@@ -144,3 +144,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 body.dia #pveu{background:linear-gradient(rgba(230,218,194,.97) 62%,rgba(230,218,194,0))}#patio::after{content:'';position:absolute;left:0;right:0;top:0;height:var(--st);background:#1C1C1E;border-radius:0 0 26px 26px;opacity:0;transition:opacity 1s;pointer-events:none}body.dia #patio::after{opacity:1}
 body.dia.pt #nav,body.dia .av2,body.dia #pch .cal{box-shadow:0 8px 20px rgba(80,50,15,.32)}
 .prx{text-align:right;flex:none}.prx small{display:block;font-size:12px;line-height:15px}.prx b{font-weight:500;font-size:16px;line-height:20px;color:var(--c)}
+
+/* Galeão: faixa escura fixa no alto, terminais ao lado, aviso perto do polegar */
+.pz{width:13px;height:13px;fill:#F0A857;margin-right:7px;vertical-align:2px}#hora.pzd{color:var(--a)}
+#ptm{display:none}.gal #cvp{touch-action:none}
+.gal #phud{top:0;left:0;right:0;height:134px;padding:78px 20px 0;z-index:3;background:linear-gradient(#1D1E21,#212225);border-radius:0 0 28px 28px;border-bottom:1px solid #3A3B40;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.gal #phud b{font-size:25px}body.dia.gal #phud b{color:#F4EDE0}body.dia.gal #phud .h{color:#FFE2B4}body.dia.gal #phud i{color:#F0A857}body.dia.gal #phud small{color:#C4BEB3}body.dia.gal #phud small.ruim2{color:#FF9C86}
+.gal #pveu,.gal #patio::after{display:none}
+.gal #ptm{position:absolute;right:12px;top:140px;z-index:2;display:flex;gap:3px;background:#212225;border:1px solid #3A3B40;border-radius:23px;padding:3px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+#ptm button{position:relative;height:36px;min-width:54px;padding:0 13px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:500;color:#C4BEB3}#ptm button::after{content:'';position:absolute;inset:-5px 0}#ptm .on{background:var(--g);color:#1B1510}#ptm em{font-style:normal;font-weight:700;font-size:11px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#E5533D;color:#fff;display:grid;place-items:center}#ptm em.lv{background:#2E8B4A}
+.gal #pch{left:12px;height:54px;z-index:2}.gal.gcd #pch{display:none}.gal #pch .av2{height:54px;border-radius:22px;padding:0 14px 0 7px;gap:11px}.gal #pch .av2.bt2{padding-left:18px}.gal #pch .logo{width:74px;height:40px}.gal #pch .logo img{max-width:60px;max-height:28px}.gal #pch b{font-size:15px;line-height:19px}.gal #pch small{font-size:13px}
+.gal #avisos.pt{top:auto;bottom:calc(88px + var(--sb));z-index:6}.gal #avisos.pt .av{min-height:54px;border-radius:22px;font-size:14px}.gal.gcd #avisos.pt{top:194px;bottom:auto}

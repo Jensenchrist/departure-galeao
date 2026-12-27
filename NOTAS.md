@@ -356,3 +356,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - O tráfego é sempre calculado como pista 10 (`gc`, `vy`); com `VIR` a tela é espelhada na vertical (914 - y). A troca (`pista()`) espera pista e táxi esvaziarem.
 - Segunda saída no meio da pista (`YB`) para o atalho na 28. Biruta em (76,457); tocar mostra o vento.
 - 26/12: os botões "Pular até" e "Pular a espera" saíram e voltaram no mesmo dia (o irmão do Jeferson sentiu falta). Ficam.
+
+## Departure II · Galeão com dois terminais (26/12/2026)
+- Versão anterior ("a perfeita") guardada na branch `departure2-perfeita-26-12`. Para voltar: `git checkout origin/departure2-perfeita-26-12 -- 2`, commit e push. Os jogos salvos são compatíveis nos dois sentidos.
+- Só o GIG usa a planta nova (`planta()`, `GAL`, `baseG`, `plantaG`, `portaoG`, `livreG` em `2/patio.js`): mundo de 393x1300 que rola, T1 portões 1 a 6, T2 portões 7 a 12. Qualquer voo para em qualquer portão.
+- Agenda na barra de baixo; velocidade no primeiro cartão das Opções; `O.lin` liga e desliga as linhas das rotas no mapa.
