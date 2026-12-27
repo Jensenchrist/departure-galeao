@@ -365,3 +365,10 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Logos com fundo próprio (Sky, Austrian, US Airways): `MARCA` em `2/tela.js` dá a cor da caixa e a logo em `logos.json` é só o nome, sem fundo. Companhia nova com logo de fundo cheio: fazer igual.
 - Regionais (4 portões): desenho oficial novo (`REG`, `bordaR`, `azuisR`, `plantaR` em `2/patio.js`), uma tela só, sem rolagem. `NOVO` = Galeão ou regional (faixa no alto, botões, torre com biruta). Médios (7) e os demais grandes (12) ainda no desenho antigo.
 - **Terminal 3 do Galeão (27/12/2026):** obra de R$ 3 mi (`OBRA` em `2/regras.js`), 3 dias de jogo, libera no status 4 com 12 portões. `air.GIG.t3` = minuto em que fica pronta; `t3(k)` 0 não tem, 1 em obras, 2 pronto. Portões 13 a 18 (`X3`, `L3`, `YP` em `2/patio.js`); mundo vai a 1640 de altura só depois de começar a obra. `livreG`/`frente`/`saida` cuidam das linhas divididas. Versão anterior: branch `departure2-antes-terminal-3`.
+
+## Departure II · 27/12 · Nova rota com voos reais
+- `2/voos.js`: quem voa para onde (do Galeão, tirado do primeiro Departure), bases das companhias e `EST` (interior → aeroporto principal do estado).
+- Interior só abre com a rota até o principal (`porta`), e o voo passa por ele na ida e na volta. Fechar a última rota ao principal encerra os do interior (`presos`).
+- Aviões clássicos com o porte certo; acordos antigos guardam o porte em `r.gr`.
+- Dias por toque, hora arrastando no gráfico. `freio()`: na velocidade máxima o relógio alivia quando a pista enche.
+- Volta: branch `departure2-antes-voos-reais`.

@@ -42,7 +42,7 @@ function TOQ(){return VIR?200:252}
 function pista(){var q=vento(K0,G.t).v;TROCA=q!==VIR;if(!TROCA||pistaDe||AVS.some(function(a){return a.st!=='portao'&&a.st!=='espera'}))return;VIR=q;TROCA=false;FUM=[];AVS.forEach(function(a){if(a.st==='portao'){a.y=MI-a.y;if(GAL)a.h=-a.h}});if(vista==='port')aviso('O vento virou. Pista '+(VIR?'28':'10')+' em uso.','bom')}
 // ---- tráfego
 var AVS=[],portao={},pistaDe=null,filaP=[],T=0,FUM=[],sobe=0,vez='',O_x=0;
-function frente(a,dir){return AVS.some(function(b){if(b===a)return false;if(GAL&&b.meio&&(b.st==='final'?b.y>b.meio-230:b.st==='taxi'&&b.x<98)&&Math.abs(a.x-TX)<8&&a.y>b.meio+90&&a.y<b.meio+132)return true; // dá a vez a quem está saindo da pista
+function frente(a,dir){return AVS.some(function(b){if(b===a)return false;if(GAL&&b.meio&&(b.st==='final'||b.st==='taxi'&&b.x<98)&&Math.abs(a.x-TX)<8&&a.y>b.meio+90&&a.y<b.meio+132)return true; // dá a vez a quem está saindo da pista
  if(!/taxi|push|sai|fila|corre/.test(b.st))return false;if(b.st==='push'&&a.st!=='push'){var gb=gc(b.g),py=a.y-gb.ly-30;if(Math.abs(a.x-gb.lx)<30&&py>-6&&py<104)return true}var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>81*KP+a.v*a.v/260||d<1)return false;var q=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-dir),Math.cos(Math.atan2(dy,dx)-dir)));return q<.85})}
 function mover(a,alvo,dt){var ac=alvo>a.v?70:130;a.v+=Math.max(-ac*dt,Math.min(ac*dt,alvo-a.v));a.s+=a.v*dt}
 function novoA(r,g){return {id:r.id,r:r,cia:r.al,t:tipo(r.m),n:voo(r),g:g,s:0,v:0,h:Math.PI/2,x:RX,y:-240,sc:1.8,al:0,pr:0,nasc:T}}
