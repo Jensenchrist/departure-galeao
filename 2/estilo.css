@@ -170,3 +170,6 @@ body.dia.pt #nav,body.dia .av2,body.dia #pch .cal{box-shadow:0 8px 20px rgba(80,
 .logo.mc{padding:3px 4px}.logo.mc img{mix-blend-mode:normal;max-width:92%!important}.logo.mc{border:1px solid rgba(255,255,255,.14)}
 
 .gal.reg #ptm{display:none}
+
+.obr{height:10px;border-radius:5px;background:#3A3B40;overflow:hidden}.obr i{display:block;height:100%;border-radius:5px;background:var(--g)}
+#ptm button{min-width:48px;padding:0 11px}#ptm em.ob{background:#F0A857;color:#1B1510}#ptm .on em.ob{background:#1B1510;color:#FFD9A3}

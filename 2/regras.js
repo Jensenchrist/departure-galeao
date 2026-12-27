@@ -30,7 +30,14 @@ function novo(d){G={v:1,dif:d,t:8*60,money:DIF[d].ini,neg:0,over:false,air:{GIG:
 function donos(){return Object.keys(G.air)}
 function metas(k){var b=PORTE[AP[k][5]].pts;return [0,b,b*3,b*8]}
 function nivel(k){var p=G.air[k].pts,m=metas(k),n=1;for(var i=1;i<4;i++)if(p>=m[i])n=i+1;return n}
-function portMax(k,n){var M=PORTE[AP[k][5]].max;if(M===12)return [4,6,8,12][(n||nivel(k))-1];return Math.max(3,Math.round(M*[.36,.55,.73,1][(n||nivel(k))-1]))}
+// Terminal 3 do Galeão: uma obra, liberada no status 4 com os 12 portões comprados. a.t3 = minuto em que fica pronta
+var OBRA={k:'GIG',n:6,pr:3e6,dias:3};
+function t3(k){var a=G.air[k];return !a||!a.t3?0:G.t>=a.t3?2:1}
+function maxP(k){return PORTE[AP[k][5]].max+(t3(k)===2?OBRA.n:0)}
+function podeObra(k){return k===OBRA.k&&!t3(k)&&nivel(k)>3&&G.air[k].g>=12}
+function obraP(k){return Math.max(0,Math.min(1,1-(G.air[k].t3-G.t)/(OBRA.dias*DIA)))}
+function obrar(k){if(!podeObra(k)||G.money<OBRA.pr)return false;var a=G.air[k];G.money-=OBRA.pr;a.paid+=OBRA.pr;a.t3=G.t+OBRA.dias*DIA;ev('obra',{k:k});return true}
+function portMax(k,n){var M=PORTE[AP[k][5]].max;if(M===12&&!n&&nivel(k)>3&&t3(k)===2)return 12+OBRA.n;if(M===12)return [4,6,8,12][(n||nivel(k))-1];return Math.max(3,Math.round(M*[.36,.55,.73,1][(n||nivel(k))-1]))}
 function portNivel(k,i){for(var n=1;n<=4;n++)if(i<portMax(k,n))return n;return 4}
 function precoPortao(k){return Math.round(150000*Math.pow(1.25,G.air[k].g-3)/1000)*1000}
 function multDist(d){for(var i=0;i<DIST.length;i++)if(d<=DIST[i][0])return DIST[i][1]}
@@ -134,7 +141,7 @@ function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Ma
   if(r.st==='in'){if(G.t>=r.arr){r.st='fila';r.gt=-1;r.fi=G.t;r.dep=r.arr+GRP[MD[r.m][0]].tat;novos.push(r)}}
   else if(r.st==='gate'&&G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(pronto(r)&&(G.t>=r.dep||fila(r.o).length))liberar(r)}}
  var fl={};G.rt.forEach(function(r){if(r.st==='fila')fl[r.o]=1});for(var fk in fl)aloca(fk);novos.forEach(function(r){if(r.st==='fila'&&!G.air[r.o].mgr)ev('fila',{r:r})});
- donos().forEach(function(k){var a=G.air[k],s=a.sale;
+ donos().forEach(function(k){var a=G.air[k],s=a.sale;if(a.t3&&!a.t3v&&!FORA&&G.t>=a.t3){a.t3v=1;ev('t3',{k:k})}
   if(a.pend&&G.t>=a.pend.due){var p=a.pend;a.pend=null;if(Math.random()<.2)ev('desistiu',{k:k,b:p.b});else if(donos().length>1)sair(k,p.v);return}
   if(!s)return;s.of=s.of.filter(function(o){return o.exp>G.t});
   if(G.t>=s.next){s.next=G.t+DIA*[5,4,3,2][nivel(k)-1]*(.8+Math.random()*.4);var L=[];BUY.forEach(function(b,n){if(b.ok(k)&&!s.of.some(function(o){return o.b===n}))L.push(n)});
