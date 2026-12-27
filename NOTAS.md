@@ -363,3 +363,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Agenda na barra de baixo; velocidade no primeiro cartão das Opções; `O.lin` liga e desliga as linhas das rotas no mapa.
 - Rodada seguinte: botões de baixo soltos (sem barra e sem texto; ordem Mapa, Portões, Agenda, Nova rota, Gestão, Opções); no Galeão, o aviso de chegada e os recados ficam na faixa do alto, no lugar do nome; texto abaixo de 95 px por causa do borrão do iPhone; biruta em cima da torre (`SX`,`SY`).
 - Logos com fundo próprio (Sky, Austrian, US Airways): `MARCA` em `2/tela.js` dá a cor da caixa e a logo em `logos.json` é só o nome, sem fundo. Companhia nova com logo de fundo cheio: fazer igual.
+- Regionais (4 portões): desenho oficial novo (`REG`, `bordaR`, `azuisR`, `plantaR` em `2/patio.js`), uma tela só, sem rolagem. `NOVO` = Galeão ou regional (faixa no alto, botões, torre com biruta). Médios (7) e os demais grandes (12) ainda no desenho antigo.

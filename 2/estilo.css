@@ -168,3 +168,5 @@ body.dia.pt #nav,body.dia .av2,body.dia #pch .cal{box-shadow:0 8px 20px rgba(80,
 .gal #avisos.pt .av{min-height:50px;font-size:13.5px}
 
 .logo.mc{padding:3px 4px}.logo.mc img{mix-blend-mode:normal;max-width:92%!important}.logo.mc{border:1px solid rgba(255,255,255,.14)}
+
+.gal.reg #ptm{display:none}
