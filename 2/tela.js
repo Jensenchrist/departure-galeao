@@ -9,7 +9,9 @@ function hh(t){t=((Math.floor(t)%DIA)+DIA)%DIA;return ('0'+Math.floor(t/60)).sli
 function kmf(n){return n.toLocaleString('pt-BR',{useGrouping:'always'})+' km'}
 function pid(i){return 'P'+('0'+(i+1)).slice(-2)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function logo(a){return '<span class="logo">'+(AL[a][3]?'<img src="'+fig('lg/'+a+'.webp')+'" alt="'+esc(AL[a][0])+'">':esc(AL[a][0]))+'</span>'}
+// marcas com fundo próprio: a caixa inteira fica da cor delas
+var MARCA={H2:'#671F75',OS:'#000000',US:'#11014C'};
+function logo(a){var m=AL[a][3]&&MARCA[a];return '<span class="logo'+(m?' mc" style="background:'+m:'')+'">'+(AL[a][3]?'<img src="'+fig('lg/'+a+'.webp')+'" alt="'+esc(AL[a][0])+'">':esc(AL[a][0]))+'</span>'}
 function foto(a,m){return fig('av/'+(PINT[a+'|'+m]||MD[m][2])+'.webp')}
 function anel(px,f,n,l){var r=50-l/2-1,C=2*Math.PI*r;return '<span class="anel" style="width:'+px+'px;height:'+px+'px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="'+r+'" stroke="#3A3B40" stroke-width="'+l+'"/><circle cx="50" cy="50" r="'+r+'" stroke="#F0A857" stroke-width="'+l+'" stroke-dasharray="'+(f>0?Math.max(.1,f*C):0)+' '+C+'" transform="rotate(-90 50 50)"'+(f>0?'':' opacity="0"')+'/></svg><b style="font-size:'+Math.round(px*.4)+'px">'+n+'</b></span>'}
 function esperas(){return G.rt.filter(precisa).sort(function(a,b){return a.dep-b.dep})}

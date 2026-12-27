@@ -27,10 +27,10 @@ var MAPA=(function(){
  // divide a rota no ponto do avião: já voado e o que falta
  function corta(r,f,volta){var T=trechos(r),A=[],p=em(r,f,volta),g=Math.max(0,Math.min(.9999,volta?1-f:f)),n;if(T.length>1){var a=km(r.o,r.via),b=km(r.via,r.d),x=a/(a+b);n=g<x?Math.floor((T[0].length-1)*g/x):T[0].length+Math.floor((T[1].length-1)*(g-x)/(1-x));A=T[0].concat(T[1])}else{A=T[0];n=Math.floor((A.length-1)*g)}
   var u=A.slice(0,n+1).concat([p]),v=[p].concat(A.slice(n+1));return volta?[v.slice().reverse(),u.slice().reverse(),p]:[u,v,p]}
- function chapa(a){var f=PK['lg/'+a+'.webp'];if(LG[a]&&(LG[a].f||!f))return LG[a];var b=document.createElement('canvas'),x=b.getContext('2d'),L=LG[a]={cv:b,w:46,h:21,f:f||!AL[a][3]};b.width=46*3;b.height=21*3;
-  function fundo(){x.globalCompositeOperation='source-over';x.fillStyle='#F1E3BF';x.beginPath();var w=138,h=63,r=18;x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.fill()}
-  fundo();x.fillStyle='#3A2E1C';x.font='700 24px Roboto,Arial';x.textAlign='center';x.textBaseline='middle';var n=AL[a][0];if(!f){while(x.measureText(n).width>124&&n.indexOf(' ')>0)n=n.slice(0,n.lastIndexOf(' '));x.fillText(n,69,33,126)}
-  else{var i=new Image();i.onload=function(){fundo();x.globalCompositeOperation='multiply';var k=Math.min(114/i.width,42/i.height);x.drawImage(i,69-i.width*k/2,31.5-i.height*k/2,i.width*k,i.height*k)};i.src=f}return L}
+ function chapa(a){var f=PK['lg/'+a+'.webp'],mc=f&&MARCA[a];if(LG[a]&&(LG[a].f||!f))return LG[a];var b=document.createElement('canvas'),x=b.getContext('2d'),L=LG[a]={cv:b,w:46,h:21,f:f||!AL[a][3]};b.width=46*3;b.height=21*3;
+  function fundo(){x.globalCompositeOperation='source-over';x.fillStyle=mc||'#F1E3BF';x.beginPath();var w=138,h=63,r=18;x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.fill()}
+  fundo();x.fillStyle='#3A2E1C';x.font='700 24px Roboto,Arial';x.textAlign='center';x.textBaseline='middle';var n=AL[a][0];if(mc)x.fillStyle='#F6F0E6';if(!f){while(x.measureText(n).width>124&&n.indexOf(' ')>0)n=n.slice(0,n.lastIndexOf(' '));x.fillText(n,69,33,126)}
+  else{var i=new Image();i.onload=function(){fundo();if(!mc)x.globalCompositeOperation='multiply';var k=Math.min((mc?126:114)/i.width,42/i.height);x.drawImage(i,69-i.width*k/2,31.5-i.height*k/2,i.width*k,i.height*k)};i.src=f}return L}
  // de perto, a terra é desenhada em vetor para continuar nítida
  var TX=null;function textura(){if(TX)return TX;var b=document.createElement('canvas'),x=b.getContext('2d'),n=256;b.width=b.height=n;var d=x.createImageData(n,n),g=[];for(var i=0;i<n*n;i++)g.push(Math.random()+Math.random()-1);
   for(var i=0;i<n*n;i++){var X=i%n,Y=(i/n)|0,v=1+.06*g[i]+.09*(g[i]+g[Y*n+(X+1)%n]+g[((Y+1)%n)*n+X]+g[((Y+1)%n)*n+(X+1)%n])/4;d.data[i*4]=202*v;d.data[i*4+1]=152*v;d.data[i*4+2]=96*v;d.data[i*4+3]=255}x.putImageData(d,0,0);return TX=c.createPattern(b,'repeat')}

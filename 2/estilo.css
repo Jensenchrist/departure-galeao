@@ -166,3 +166,5 @@ body.dia.pt #nav,body.dia .av2,body.dia #pch .cal{box-shadow:0 8px 20px rgba(80,
 .gal #pch .av2{height:48px;background:none;border:1px solid transparent;box-shadow:none!important;padding:0 6px 0 4px;border-radius:20px}.gal #pch .av2.esc{border-color:#5FA873;background:rgba(95,168,115,.14)}.gal #pch .av2.bt2{background:#303136;border-color:#46474D;padding-left:16px}
 .gal #pch .logo{width:68px;height:38px}.gal #pch .logo img{max-width:56px;max-height:27px}
 .gal #avisos.pt .av{min-height:50px;font-size:13.5px}
+
+.logo.mc{padding:3px 4px}.logo.mc img{mix-blend-mode:normal;max-width:92%!important}.logo.mc{border:1px solid rgba(255,255,255,.14)}
