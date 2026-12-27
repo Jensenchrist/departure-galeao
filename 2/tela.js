@@ -56,9 +56,11 @@ function eventos(){EV.splice(0).forEach(function(e){var n=e.k&&AP[e.k][3],r=e.r;
  else if(e.t==='neg')aviso(G.dif==='dificil'?'Caixa negativo há '+e.n+(e.n>1?' dias':' dia')+'. Com 7 dias, o jogo acaba.':'Caixa negativo. Você só volta a comprar com dinheiro.','ruim',adm);
  else if(e.t==='fim')falencia();else if(e.t==='dia')salva()})}
 /* mapa e barra */
-function topo(){var pz=!vel&&!salto;$('#hora').className=pz?'pzd':'';$('#cx').textContent=fm(G.money);$('#cx').className=G.money<0?'neg':'';$('#dia').textContent=pz?'Pausado':'Dia '+(Math.floor(G.t/DIA)+1)+', '+['segunda','terça','quarta','quinta','sexta','sábado','domingo'][Math.floor(G.t/DIA)%7];$('#hora').textContent=hh(G.t)}
+var tah='';function topo(){var pz=!vel&&!salto;$('#hora').className=pz?'pzd':'';$('#cx').textContent=fm(G.money);$('#cx').className=G.money<0?'neg':'';$('#dia').textContent=pz?'Pausado':'Dia '+(Math.floor(G.t/DIA)+1)+', '+['seg','ter','qua','qui','sex','sáb','dom'][Math.floor(G.t/DIA)%7];$('#hora').textContent=hh(G.t);
+ var k=G.air[foco]?foco:donos()[0],n=nivel(k),h=anel(54,progN(k),n,11),p=AP[k][3]+(n>3?', status máximo':', '+G.air[k].pts+' de '+metas(k)[n]);if(h!==tah)$('#ast').innerHTML=tah=h;if($('#pts').textContent!==p)$('#pts').textContent=p}
 var bh='';
-function base(){var P,E=esperas(),k=E.length?E[0].o:foco;if(!G.air[k])k=foco=donos()[0];var n=nivel(k),m=metas(k),h=anel(58,progN(k),n,11)+'<span class="tx"><b>'+AP[k][3]+'</b><small>'+(G.rt.length?n>3?'Status 4, o máximo':G.air[k].pts+' de '+m[n]+' pontos para o status '+(n+1):'Toque aqui e feche seu primeiro acordo')+'</small></span>'+(E.length?'<span class="esp">'+E.length+' à espera</span>':(P=proximo())?'<span class="esp pul">Pular até '+hh(P+.99)+'</span>':'');if(h!==bh){$('#base').innerHTML=bh=h}}
+// botão solto acima do menu: aviões à espera, pular até o próximo ou abrir a primeira rota; some quando não há nada
+function base(){var P,E=esperas(),k=E.length?E[0].o:foco;if(!G.air[k])k=donos()[0];foco=k;var c=E.length?'cheio':'',h=E.length?E.length+' à espera'+(donos().length>1?' em '+AP[k][3]:''):!G.rt.length?'Abrir a primeira rota':(P=proximo())?'Pular até '+hh(P+.99):'';if(!E.length&&!G.rt.length)c='cheio';if(!h)c='nada';else if(!E.length&&P)c='pul';if(h+c!==bh){bh=h+c;$('#base').textContent=h;$('#base').className=c}}
 // a velocidade mora no primeiro cartão das Opções
 function velSeg(){return '<div class="cd" style="display:flex;flex-direction:column;gap:10px"><small class="amb">Velocidade do jogo</small><div id="vel" class="seg" role="group" aria-label="Velocidade do jogo">'+['<svg viewBox="0 0 14 14" aria-label="Pausar"><path d="M2 1h3.6v12H2zM8.4 1H12v12H8.4z"/></svg>','Normal','1','2','3'].map(function(t,i){return '<button data-a="vl" data-i="'+i+'" class="'+(vel===i?'on':'')+'" aria-pressed="'+(vel===i)+'">'+t+'</button>'}).join('')+'</div><small>'+(vel?'Muda só o relógio e os serviços. Pouso, táxi e decolagem seguem no ritmo normal.':'O jogo está pausado. Escolha uma velocidade para continuar.')+'</small></div>'}
 function velo(){navv()}
@@ -300,6 +302,7 @@ function desl(e){var t=e.target;if(t.id==='busca'){arg.q=t.value;arg.n=40;pinta(
 $('#folha').addEventListener('input',desl);
 $('#nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;SOM.liga();SOM.fx('clique',.3);({ag:function(){if(vista==='ag')return AC.fecha();var mp=vista!=='port';abreF('ag',{k:vista==='port'?arg.k:foco,mp:mp},0,'104px')},opc:function(){mixa=0;direto=false;abreF('opc',{},1)},mapa:mapa,port:function(){portoes()},rota:function(){NR={tab:NR.tab,al:null,td:NR.td};rota(foco)},adm:adm})[b.dataset.n]()};
 // tocar fora fecha a escolha de velocidade
+$('#topo').onclick=function(){SOM.liga();if(vista==='mapa'){SOM.fx('clique',.3);portoes(foco)}};
 $('#base').onclick=function(ev){SOM.liga();if(ev.target.closest('.pul'))return pular();var e=esperas()[0];if(e)portoes(e.o);else if(!G.rt.length)rota(foco);else portoes(foco)};
 addEventListener('keydown',function(e){if(cap||e.target.tagName==='INPUT')return;if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else mapa()}else if(e.key===' '&&e.target===document.body){vel=vel?0:2;velo()}});
 /* toques no mapa */
