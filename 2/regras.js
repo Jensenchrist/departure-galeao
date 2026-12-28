@@ -149,7 +149,7 @@ function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
 function pronto(r){return r.st==='gate'&&r.sv.every(function(s){return s&&s<=G.t})}
 function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k].pts+p);var b=nivel(k);if(b>a)ev('nivel',{k:k,n:b});if(b<a)ev('cai',{k:k,n:b})}
  else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
-function liberar(r){if(!pronto(r)||CLIMA.fechada(r.o))return null;var g=GRP[gr(r)],at=G.t-r.dep>DIF[G.dif].tol,v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
+function liberar(r){if(!pronto(r)||CLIMA.fechada(r.o))return null;var g=GRP[gr(r)],at=atrasado(r),v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
  din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
  r.out.push([G.t,G.t+dur(r)]);r.sg=typeof PATIO!=='undefined'&&!FORA&&PATIO.ve(r.o)?{g:r.gt,t:G.t+8*ritmo()}:PUSH&&!G.air[r.o].mgr?{g:r.gt,t:G.t+PUSH}:null;r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
  ev('saiu',{r:r,v:v,late:at});return v}
@@ -179,9 +179,12 @@ function virada(){donos().forEach(function(k){var a=G.air[k];if(a.mgr){din(k,-sa
  G.hist.push(Math.round(G.day));if(G.hist.length>30)G.hist.shift();G.day=0;
  if(G.money<0&&!FORA){G.neg++;ev('neg',{n:G.neg});if(G.dif==='dificil'&&G.neg>=7){G.over=true;ev('fim')}}else if(!FORA)G.neg=0;
  ev('dia')}
-function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();var novos=[],pd={};if(!FORA)for(var ko in G.air)pd[ko]=CLIMA.perdoa(ko);
+// atraso de temporal não conta: vale enquanto chove forte, logo depois e até a fila que ele deixou acabar (no máximo 16 horas)
+var TEMP={};function atrasado(r){return G.t-r.dep>DIF[G.dif].tol&&!perdao(r.o)}
+function perdao(k){if(FORA)return 0;var x=TEMP[k];if(CLIMA.perdoa(k)){TEMP[k]={g:G.cl,t:G.t};return 1}if(!x||x.g!==G.cl||G.t<x.t||G.t-x.t>960)return 0;if(G.rt.some(function(r){return r.o===k&&(r.st==='fila'||r.st==='gate'&&(taxia(r)||G.t>r.dep-5))}))return 1;delete TEMP[k];return 0}
+function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();var novos=[];if(!FORA)for(var ko in G.air)perdao(ko);
  for(var i=0;i<G.rt.length;i++){var r=G.rt[i];
-  if(r.out.length&&r.out[0][1]<=G.t)r.out.shift();if(pd[r.o]&&r.st!=='in')r.dep+=dt;
+  if(r.out.length&&r.out[0][1]<=G.t)r.out.shift();
   if(r.st==='in'){if(G.t>=r.arr){r.st='fila';r.gt=-1;r.fi=G.t;r.dep=r.arr+GRP[gr(r)].tat;novos.push(r)}}
   else if(r.st==='gate'&&G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(pronto(r)&&(G.t>=r.dep||fila(r.o).length))liberar(r)}}
  var fl={};G.rt.forEach(function(r){if(r.st==='fila')fl[r.o]=1});for(var fk in fl)aloca(fk);novos.forEach(function(r){if(r.st==='fila'&&!G.air[r.o].mgr)ev('fila',{r:r})});
