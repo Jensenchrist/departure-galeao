@@ -378,3 +378,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Dias da semana: os sete sempre livres, em qualquer companhia (pedido do Jeferson).
 - Portão com tipo (`air[k].tp`, 0 qualquer, 1 nacional, 2 internacional): tocar no número abre `janelaP`, no avião abre os serviços. É preferência (`certos`, `melhorP`), nunca trava. Volta: branch `departure2-antes-portao-tipo`.
 - Mapa com barra única em cima (`#topo`: anel do status, caixa, pontos, hora; tocar abre os portões). `#base` virou botão solto embaixo à direita (à espera / pular até / primeira rota). Volta: branch `departure2-antes-barra-unica`. Aviões pintados no pátio: testado, ele preferiu dourados.
+- Caribbean: caixa na cor do logo, logo branco e maior (`ALTA` em tela.js = logo em pé).
