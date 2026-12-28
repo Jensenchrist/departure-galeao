@@ -379,3 +379,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Portão com tipo (`air[k].tp`, 0 qualquer, 1 nacional, 2 internacional): tocar no número abre `janelaP`, no avião abre os serviços. É preferência (`certos`, `melhorP`), nunca trava. Volta: branch `departure2-antes-portao-tipo`.
 - Mapa com barra única em cima (`#topo`: anel do status, caixa, pontos, hora; tocar abre os portões). `#base` virou botão solto embaixo à direita (à espera / pular até / primeira rota). Volta: branch `departure2-antes-barra-unica`. Aviões pintados no pátio: testado, ele preferiu dourados.
 - Caribbean: caixa na cor do logo, logo branco e maior (`ALTA` em tela.js = logo em pé).
+
+## Departure II · 28/12 · Chuva e pushback
+- `2/clima.js`: nuvens com posição, rumo (vento) e miolo, tudo pela semente `G.cl` e o relógio. `forca(k,t)` no aeroporto, `nivel` 0 a 4, `fechada`/`abre`. Mapa (`nuvens`) e pátio (`ceu`, `cinza`, `chove`) usam a mesma conta. `perdoa`: atraso por chuva não conta. Com o app fechado não há fechamento.
+- Pushback articulado: `reboque`, `engate`, `voltaT` em `patio.js`. O avião só empurra depois do engate (`a.te`).
+- Volta: branch `departure2-antes-da-chuva`.

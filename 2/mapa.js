@@ -79,6 +79,12 @@ var MAPA=(function(){
  // fundo pronto (mapa, noite, luzes e nomes de países) numa imagem com folga em volta: ao arrastar ela só desliza,
  // e é refeita quando a folga acaba, o zoom muda bastante, o Sol anda ou o mapa para
  var Fc=null,Fr={},Fv='',FG=90;
+ // chuva: cada nuvem é pintada numa folha própria, com as cores do radar, e a folha anda no mapa. A forma muda aos poucos
+ var PAL=[[.32,100,180,255,0],[.38,84,164,255,165],[.52,56,118,250,222],[.68,108,92,240,218],[.85,186,84,216,230],[1.02,246,176,84,240],[1.12,255,234,104,246],[1.32,255,253,228,250]],QN=0;
+ function folha(n,t){var q=Math.floor((t-n.t0)/(n.a>400?24:14)),e=CLIMA.env(n,t)*n.p;if(n.f&&(n.fq===q||QN>0))return n.f;QN++;n.fq=q;var w=n.a>400?190:120,h=Math.max(24,Math.round(w*n.b/n.a)),b=n.f||(n.f=document.createElement('canvas'));b.width=w;b.height=h;var x=b.getContext('2d'),I=x.createImageData(w,h),d=I.data,i,j,hr=(t-n.t0)/60;
+  for(j=0;j<h;j++)for(i=0;i<w;i++){var f=e*CLIMA.ponto(n,((i+.5)/w-.5)*n.a*3.7,((j+.5)/h-.5)*n.b*3.7,hr);if(f<PAL[0][0])continue;var p=0;while(p<PAL.length-2&&f>PAL[p+1][0])p++;var u=Math.min(1,(f-PAL[p][0])/(PAL[p+1][0]-PAL[p][0])),o=(j*w+i)*4;for(var z=0;z<4;z++)d[o+z]=PAL[p][z+1]+(PAL[p+1][z+1]-PAL[p][z+1])*u}x.putImageData(I,0,0);return b}
+ function nuvens(){QN=0;var t=G.t;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';CLIMA.ativas(t).forEach(function(n){if(CLIMA.env(n,t)*n.p<.3)return;var o=CLIMA.onde(n,t),s=S(P(o[1]===undefined?0:o[0],o[1])),s1=S(P(o[0]+1,o[1]+1)),kx=(s1[0]-s[0])/(111.3*Math.cos(o[0]*Math.PI/180)),ky=(s[1]-s1[1])/111.3,R=n.a*2*Math.max(kx,ky);if(s[0]<-R||s[0]>W+R||s[1]<-R||s[1]>H+R)return;
+   var f=folha(n,t);c.save();c.globalAlpha=.9;c.translate(s[0],s[1]);c.scale(kx,ky);c.rotate(Math.atan2(-n.ly,n.lx));c.drawImage(f,-n.a*1.85,-n.b*1.85,n.a*3.7,n.b*3.7);c.restore()});c.restore()}
  function desenha(ms){
   var nt=G&&O.noi?sol():null,n=0,q;for(q in ims)if(ims[q].ok)n++;var k=[W,H,D,nt?Math.floor(G.t/(window.salto?15:2))+'/'+O.luz+'/'+G.rt.length:'',n,VET?1:0,CID?1:0].join(),v=V.x+','+V.y+','+V.z,z,x,y,w,h;
   function pos(){z=V.z/Fr.z;w=(W+2*FG)*z;h=(H+2*FG)*z;x=(Fr.x-V.x)*V.z+W/2-w/2;y=(Fr.y-V.y)*V.z+H*.46-h*.46}
@@ -87,6 +93,7 @@ var MAPA=(function(){
   Fv=v;c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.drawImage(Fc,x,y,w,h);c.textAlign='center';c.textBaseline='middle';
   if(!G)return;hit=[];agora=ms;if(orbG!==G){orb={};orbG=G}
   var dest={},own=G.air;G.rt.forEach(function(r){dest[r.d]=1;if(r.via)dest[r.via]=1});
+  nuvens();
   // aeroportos comuns
   var rr=V.z>3?5:V.z>.6?3.2:V.z>.25?2.4:1.6;for(var k in XY){if(own[k]||dest[k])continue;var s=S(XY[k]);if(s[0]<0||s[0]>W||s[1]<0||s[1]>H)continue;if(V.z<.4&&AP[k][5]<1)continue;bola(s,rr+(AP[k][5]>=3?.8:0),nt&&noiteEm(XY[k][0],XY[k][1],nt)>.45?'rgba(120,120,120,.55)':'rgba(64,64,64,.7)',null);if(V.z>.2)hit.push([k,s[0],s[1],1])}
   // rotas
