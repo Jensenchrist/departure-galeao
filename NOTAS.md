@@ -384,3 +384,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - `2/clima.js`: nuvens com posição, rumo (vento) e miolo, tudo pela semente `G.cl` e o relógio. `forca(k,t)` no aeroporto, `nivel` 0 a 4, `fechada`/`abre`. Mapa (`nuvens`) e pátio (`ceu`, `cinza`, `chove`) usam a mesma conta. `perdoa`: atraso por chuva não conta. Com o app fechado não há fechamento.
 - Pushback articulado: `reboque`, `engate`, `voltaT` em `patio.js`. O avião só empurra depois do engate (`a.te`).
 - Volta: branch `departure2-antes-da-chuva`.
+- 28/12: `atualiza(g)` em tela.js roda em TODO jogo que abre (via `comeca`). `confere` só roda ao colar código, então migração nova vai em `atualiza`. Escala: `escala`/`PARA` em mapa.js (pousa 25 min no principal). Trator cortado na beirada do prédio (`beira`, `sobPredio`).
