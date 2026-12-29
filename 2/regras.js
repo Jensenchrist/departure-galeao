@@ -115,6 +115,16 @@ function graup(r,g){var t=tipoP(r.o,g);return !t?1:t===(inter(r.o,r.d)?2:1)?0:2}
 function certos(r){var L=semDono(r),C=L.filter(function(g){return graup(r,g)<2});return C.length?C:L}
 function melhorP(r,L){return L.slice().sort(function(a,b){return graup(r,a)-graup(r,b)||a-b})[0]}
 function marcaP(o,g,t){var A=G.air[o];A.tp=A.tp||[];for(var i=0;i<=g;i++)A.tp[i]=A.tp[i]||0;A.tp[g]=t}
+// temporal fechou a pista por mais de meia hora: quem está chegando pousa no aeroporto grande aberto mais próximo, espera lá e volta quando abrir.
+// r.dv: k aeroporto; a, b saída e pouso no desvio; c decolagem de volta. O voo desviado paga metade; a outra metade fica com o aeroporto que ajudou
+function vooKm(a,b){return Math.round(km(a,b)/850*60)+15}
+function alterna(o){var t=G.t,L=Object.keys(AP).filter(function(k){return k!==o&&AP[k][5]>=1&&km(o,k)>=60&&km(o,k)<=1300}).map(function(k){return [k,km(o,k)]}).sort(function(a,b){return a[1]-b[1]});
+ function serve(q){return !CLIMA.fechada(q[0],t+vooKm(o,q[0]))}return (L.filter(function(q){return AP[q[0]][5]>=2&&q[1]<=750}).filter(serve)[0]||L.filter(serve)[0]||[null])[0]}
+function desvia(r){if(FORA||r.dv||!CLIMA.fechada(r.o)||CLIMA.abre(r.o)-G.t<=30||typeof PATIO!=='undefined'&&PATIO.desce(r))return false;var k=alterna(r.o);if(!k)return false;var v=vooKm(r.o,k),b=G.t+v,c=Math.ceil(b+25),i=0;
+ while(i++<500&&(CLIMA.fechada(r.o,c)||CLIMA.fechada(r.o,c+v)||G.rt.some(function(x){return x!==r&&x.dv&&x.o===r.o&&Math.abs(x.arr-c-v)<4})))c+=2;
+ r.dv={k:k,a:G.t,b:b,c:c};r.st='in';r.gt=-1;r.arr=c+v;ev('desvio',{r:r});return true}
+// o que o voo paga ao sair
+function valor(r,at){return GRP[gr(r)].rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1)*(r.dv?.5:1)}
 // pista fechada pelo temporal: ninguém pousa nem sai até abrir
 function aloca(o){if(CLIMA.fechada(o))return;var m=G.air[o].mgr;fila(o).forEach(function(r){var L=livres(o);if(m){if(L.length)pousa(r,r.pt>=0?r.pt:melhorP(r,L))}else if(r.pt>=0&&L.indexOf(r.pt)>=0)pousa(r,r.pt)})}
 // vai descer direto, sem dar voltas?
@@ -149,10 +159,10 @@ function din(k,v){G.money+=v;G.day+=v;if(G.air[k])G.air[k].day+=v}
 function pronto(r){return r.st==='gate'&&r.sv.every(function(s){return s&&s<=G.t})}
 function pontos(k,p){if(G.air[k]){var a=nivel(k);G.air[k].pts=Math.max(0,G.air[k].pts+p);var b=nivel(k);if(b>a)ev('nivel',{k:k,n:b});if(b<a)ev('cai',{k:k,n:b})}
  else if(p>0){var n=PORTE[AP[k][5]].pts,x=G.pp[k]||0;G.pp[k]=x+p;if(x<n&&x+p>=n)ev('pontos',{k:k})}}
-function liberar(r){if(!pronto(r)||CLIMA.fechada(r.o))return null;var g=GRP[gr(r)],at=atrasado(r),v=g.rec*(inter(r.o,r.d)?1.6:1)*DIF[G.dif].rec*(at?.8:1);
- din(r.o,v);r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
+function liberar(r){if(!pronto(r)||CLIMA.fechada(r.o))return null;var g=GRP[gr(r)],at=atrasado(r),v=valor(r,at),dv=r.dv;
+ din(r.o,v);if(dv&&G.air[dv.k])din(dv.k,v);r.dv=null;r.n++;if(at){r.late++;pontos(r.o,-g.pt)}else{pontos(r.o,g.pt);pontos(r.d,g.pt)}
  r.out.push([G.t,G.t+dur(r)]);r.sg=typeof PATIO!=='undefined'&&!FORA&&PATIO.ve(r.o)?{g:r.gt,t:G.t+8*ritmo()}:PUSH&&!G.air[r.o].mgr?{g:r.gt,t:G.t+PUSH}:null;r.st='in';r.gt=-1;r.arr=proxima(r.h,r.ds,Math.max(r.arr,G.t));r.sv=[0,0,0];
- ev('saiu',{r:r,v:v,late:at});return v}
+ ev('saiu',{r:r,v:v,late:at,dv:dv});return v}
 // quanto falta de cada serviço (0 a 1)
 function prog(r,i){var s=r.sv[i];return s?Math.min(1,Math.max(0,1-(s-G.t)/GRP[gr(r)].sd[i])):0}
 // avião que precisa do jogador agora
@@ -185,7 +195,8 @@ function perdao(k){if(FORA)return 0;var x=TEMP[k];if(CLIMA.perdoa(k)){TEMP[k]={g
 function passo(dt){if(!G||G.over)return;var d0=Math.floor(G.t/DIA);G.t+=dt;if(Math.floor(G.t/DIA)>d0)virada();var novos=[];if(!FORA)for(var ko in G.air)perdao(ko);
  for(var i=0;i<G.rt.length;i++){var r=G.rt[i];
   if(r.out.length&&r.out[0][1]<=G.t)r.out.shift();
-  if(r.st==='in'){if(G.t>=r.arr){r.st='fila';r.gt=-1;r.fi=G.t;r.dep=r.arr+GRP[gr(r)].tat;novos.push(r)}}
+  if(r.st==='fila'&&!r.dv&&desvia(r))continue;
+  if(r.st==='in'){if(G.t>=r.arr){if(desvia(r))continue;r.st='fila';r.gt=-1;r.fi=G.t;r.dep=r.arr+GRP[gr(r)].tat;novos.push(r)}}
   else if(r.st==='gate'&&G.air[r.o].mgr){for(var j=0;j<3;j++)if(!r.sv[j]&&G.t>=r.in+3+j*2)servir(r,j);if(pronto(r)&&(G.t>=r.dep||fila(r.o).length))liberar(r)}}
  var fl={};G.rt.forEach(function(r){if(r.st==='fila')fl[r.o]=1});for(var fk in fl)aloca(fk);novos.forEach(function(r){if(r.st==='fila'&&!G.air[r.o].mgr)ev('fila',{r:r})});
  donos().forEach(function(k){var a=G.air[k],s=a.sale;if(a.t3&&!a.t3v&&!FORA&&G.t>=a.t3){a.t3v=1;ev('t3',{k:k})}
