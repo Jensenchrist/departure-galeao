@@ -385,3 +385,8 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Pushback articulado: `reboque`, `engate`, `voltaT` em `patio.js`. O avião só empurra depois do engate (`a.te`).
 - Volta: branch `departure2-antes-da-chuva`.
 - 28/12: `atualiza(g)` em tela.js roda em TODO jogo que abre (via `comeca`). `confere` só roda ao colar código, então migração nova vai em `atualiza`. Escala: `escala`/`PARA` em mapa.js (pousa 25 min no principal). Trator cortado na beirada do prédio (`beira`, `sobPredio`).
+
+## 29/12 (tarde) · Departure II
+- Pátio: ao trocar de tela a cena é guardada (`CENA`, `fecha`) e retomada na volta (`retoma`, `adianta`, até 75 s): quem recuava, taxiava ou decolava continua no lugar certo. Antes sumia e ficava só o som.
+- Chuva: sem os círculos no chão; três profundidades de gotas (`chove`), com mais gotas, mais longas e mais inclinadas a cada nível.
+- Em desenho: aviões do pátio por modelo (aguardando OK).
