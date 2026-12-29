@@ -19,8 +19,8 @@ function gate(i,a){var e=i%2===0,L=TIPO[a?a.t:0].L;
  if(REG)return {e:true,b:Math.PI,h:0,x:TNX-L*KP/2,y:GY[i],ly:GY[i],lx:TX,nx:251.5,ny:GY[i],n:TNX};
  return {e:e,y:GY[i>>1],x:e?204-L/2:262+L/2,n:e?204:262,h:e?0:Math.PI,lx:e?TX:X2}}
 // 0 um corredor, 1 dois corredores, 2 três motores, 3 quatro motores, 4 motores na cauda, 5 hélice, 6 quatro motores antigo
-var TIPO=[{L:50.6},{L:58.0},{L:59.3},{L:61.6},{L:49.7},{L:43.2},{L:53.4}];
-function tipo(m){return /^(747|A340|A380|Il-86)/.test(m)?3:/^(DC-10|MD-11|L-1011)/.test(m)?2:/^(707|DC-8|DC-6|Constellation)/.test(m)?6:/^(ATR|Convair|Fokker 50|Dash)/.test(m)?5:/^(CRJ|Caravelle|Tu-|Fokker 100|727|MD-80|Il-62)/.test(m)?4:/^(A300|A310|A330|A350|767|777|787)/.test(m)?1:0}
+
+
 function rota(P,r){var L=[],i,ult=null;function pt(x,y){if(ult&&Math.hypot(x-ult[0],y-ult[1])<.01)return;L.push([x,y,ult?L[L.length-1][2]+Math.hypot(x-ult[0],y-ult[1]):0]);ult=[x,y]}
  function reta(a,b){var d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/2));for(var k=0;k<=n;k++)pt(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n)}
  var de=P[0];for(i=1;i<P.length;i++){var a=P[i-1],b=P[i],n=P[i+1];if(!n){reta(de,b);break}var d1=Math.hypot(b[0]-a[0],b[1]-a[1]),d2=Math.hypot(n[0]-b[0],n[1]-b[1]),q=Math.min(r,d1/2,i+2<P.length?d2/2:d2),A=[b[0]-(b[0]-a[0])/d1*q,b[1]-(b[1]-a[1])/d1*q],B=[b[0]+(n[0]-b[0])/d2*q,b[1]+(n[1]-b[1])/d2*q];reta(de,A);
@@ -264,44 +264,98 @@ function terminal(x){var t0=238,t1=678,w=PD-PX,cx=(PX+PD)/2,i,k,L,g;
  // fachada de vidro: linha dupla com montantes
  rr(x,PX+3,t0+3,w-6,t1-t0-6,20);x.strokeStyle=ouro(.55);x.lineWidth=.6;x.stroke();L=[];for(i=t0+28;i<=t1-28;i+=3.565)L.push([PX,i,PX+3,i],[PD-3,i,PD,i]);ln(x,L,creme(.4),.5);
  rr(x,PX,t0,w,t1-t0,23);x.strokeStyle=Z('#FFD9A3');x.lineWidth=1.3;x.stroke()}
-// ---- aviões em traço: 100 unidades de comprimento, nariz à direita. Um molde para cada família
-function molde(o){var lados=function(f){return [f(1),f(-1)]},w=o.w,n=function(v){return v.toFixed(2)},P=function(d){return new Path2D(d)},dx=o.r-o.tl,M={ponta:[o.tt+2,o.s]};
- function le(y){return o.r-(y-4)*dx/(o.s-4)}
- M.fus=P('M100 0C99.6 '+-w*.45+' 95.5 '+-w*.98+' 87 '+-w+'L31 '+-w+'C19 '+-w*.96+' 8 '+-w*.47+' .6-.7L.6.7C8 '+w*.47+' 19 '+w*.96+' 31 '+w+'L87 '+w+'C95.5 '+w*.98+' 99.6 '+w*.45+' 100 0Z');
- M.asa=lados(function(s){return P('M'+n(o.r+1.5)+' '+w*.8*s+'L'+n(o.r-3)+' '+(w+3.6)*s+'L'+n(o.tl+1)+' '+(o.s-2.6)*s+'C'+n(o.tl)+' '+(o.s-.8)*s+' '+n(o.tl-1.4)+' '+o.s*s+' '+n(o.tt+1.8)+' '+(o.s+.2)*s+'L'+n(o.tt)+' '+(o.s+.2)*s+'C'+n(o.tt-.4)+' '+(o.s-1)*s+' '+n(o.tt)+' '+(o.s-2)*s+' '+n(o.tt+.5)+' '+(o.s-3)*s+'L'+n(o.kx)+' '+o.k*s+'L'+n(o.te)+' '+w*.8*s+'Z')});
- M.est=lados(function(s){return P('M17 '+w*.5*s+'L6.4 '+(o.e-1.3)*s+'C5.6 '+(o.e-.3)*s+' 4.4 '+o.e*s+' 3 '+o.e*s+'L1.6 '+o.e*s+'L5.2 '+w*.3*s+'Z')});
- M.mot=[];var det='';o.m.forEach(function(m){var y=m[0],l=m[1],h=m[2]/2,x=le(y)+m[3];lados(function(s){M.mot.push(P('M'+n(x)+' '+(y-h*.9)*s+'C'+n(x+.6)+' '+(y-h*.4)*s+' '+n(x+.6)+' '+(y+h*.4)*s+' '+n(x)+' '+(y+h*.9)*s+'L'+n(x-l*.55)+' '+(y+h)*s+'L'+n(x-l)+' '+(y+h*.6)*s+'L'+n(x-l)+' '+(y-h*.6)*s+'L'+n(x-l*.55)+' '+(y-h)*s+'Z'));det+='M'+n(x-1.8)+' '+(y-h*.9)*s+'L'+n(x-1.8)+' '+(y+h*.9)*s})});
- lados(function(s){var a=n(o.te+2),b=n(o.kx+1.8);det+='M'+a+' '+(w+1.6)*s+'L'+b+' '+o.k*s+'L'+n(o.tt+2.6)+' '+(o.s-4)*s+'M'+n(le(w+6)-1.8)+' '+(w+6)*s+'L'+n(o.tl+1)+' '+(o.s-3.4)*s+'M8.4 '+o.e*.52*s+'L5 '+(o.e-2)*s});
- (o.tr||[]).forEach(function(m){var x=m[0],y=m[1],l=m[2],h=m[3]/2;lados(function(s){M.mot.push(P('M'+x+' '+(y-h*.8)*s+'L'+(x+.6)+' '+y*s+'L'+x+' '+(y+h*.8)*s+'L'+(x-l*.5)+' '+(y+h)*s+'L'+(x-l)+' '+(y+h*.5)*s+'L'+(x-l)+' '+(y-h*.6)*s+'Z'))})});
- if(o.he)o.m.forEach(function(m){var x=n(le(m[0])+m[3]+1.4);lados(function(s){det+='M'+x+' '+(m[0]-o.he)*s+'L'+x+' '+(m[0]+o.he)*s})});
- M.det=P(det);M.jan=P(lados(function(s){return 'M30 '+w*.66*s+'L'+(o.hump?74:86)+' '+w*.66*s}).join(''));
- M.cab=P(o.hump?'M95.6-1.9C94.6-2.6 93.4-2.9 92.2-3L92.5-1.2L94.6-.9L94.6.9L92.5 1.2L92.2 3C93.4 2.9 94.6 2.6 95.6 1.9C96.2.8 96.2-.8 95.6-1.9Z':'M95.4-2.2C94.2-3 93-3.4 91.6-3.5L91.9-1.4L94.1-1.1L94.1 1.1L91.9 1.4L91.6 3.5C93 3.4 94.2 3 95.4 2.2C96.1.9 96.1-.9 95.4-2.2Z');
+// ---- aviões em traço, um molde por modelo: 100 unidades de comprimento, nariz à direita, medidos na vista de cima de cada avião.
+// w meia fuselagem · r/te raiz da asa (frente/trás) · k,kx quebra · tl/tt ponta · s meia envergadura · er/el/eb/ec cauda (raiz, ponta, trás da ponta, trás da raiz) · e meia cauda
+// m motores na asa [y, frente, comprimento, largura] · c motores na cauda · tri 1 motor em cima da cauda, 2 duto em S · T cauda em T · wl aleta (1 curva, 2 dupla) · he hélice · hump/deck andar de cima · pod trem na asa · tres três lemes
+function molde(o){var w=o.w,n=function(v){return v.toFixed(2)},P=function(d){return new Path2D(d)},lados=function(f){return [f(1),f(-1)]},M={ponta:[o.tt+1.5,o.s],o:o},eb=o.eb===undefined?o.el-4:o.eb,ec=o.ec===undefined?5.5:o.ec;
+ function le(y){return o.r-(y-w)*(o.r-o.tl)/(o.s-w)}
+ M.fus=P(o.he?'M100 0C99.8 '+-w*.5+' 97 '+-w*.95+' 88 '+-w+'L34 '+-w+'C20 '+-w*.92+' 8 '+-w*.4+' .6-.7L.6.7C8 '+w*.4+' 20 '+w*.92+' 34 '+w+'L88 '+w+'C97 '+w*.95+' 99.8 '+w*.5+' 100 0Z':'M100 0C99.6 '+-w*.45+' 95.5 '+-w*.98+' 87 '+-w+'L31 '+-w+'C19 '+-w*.96+' 8 '+-w*.47+' .6-.7L.6.7C8 '+w*.47+' 19 '+w*.96+' 31 '+w+'L87 '+w+'C95.5 '+w*.98+' 99.6 '+w*.45+' 100 0Z');
+ M.asa=lados(function(s){return P('M'+n(o.r+4)+' '+w*.7*s+'L'+n(o.r)+' '+w*1.25*s+'L'+n(le(o.s*.55)+.3)+' '+o.s*.55*s+'L'+n(o.tl+(o.r-o.tl)*.07)+' '+o.s*.94*s+'C'+n(o.tl+.4)+' '+o.s*.985*s+' '+n(o.tl-(o.tl-o.tt)*.35)+' '+o.s*s+' '+n(o.tt+(o.tl-o.tt)*.3)+' '+(o.s+.2)*s+'L'+n(o.tt)+' '+(o.s+.1)*s+'C'+n(o.tt-.3)+' '+(o.s-1)*s+' '+n(o.tt)+' '+(o.s-2)*s+' '+n(o.tt+(o.kx-o.tt)*.08)+' '+(o.s-(o.s-o.k)*.08)*s+'L'+n(o.kx)+' '+o.k*s+'L'+n(o.te)+' '+w*.75*s+'Z')});
+ M.est=lados(function(s){return P('M'+n(o.er)+' '+w*(o.T?.05:.42)*s+'L'+n(o.el+.8)+' '+(o.e-1.2)*s+'C'+n(o.el-.2)+' '+(o.e-.2)*s+' '+n(o.el-1)+' '+o.e*s+' '+n(eb+1)+' '+o.e*s+'L'+n(eb)+' '+o.e*s+'L'+n(ec)+' '+w*(o.T?.05:.25)*s+'Z')});
+ M.mot=[];var det='',nac=function(x,y,l,h,s){return 'M'+n(x)+' '+n((y-h*.86)*s)+'C'+n(x+.7)+' '+n((y-h*.4)*s)+' '+n(x+.7)+' '+n((y+h*.4)*s)+' '+n(x)+' '+n((y+h*.86)*s)+'C'+n(x-l*.18)+' '+n((y+h*1.06)*s)+' '+n(x-l*.45)+' '+n((y+h)*s)+' '+n(x-l*.62)+' '+n((y+h*.86)*s)+'L'+n(x-l)+' '+n((y+h*.45)*s)+'L'+n(x-l)+' '+n((y-h*.45)*s)+'L'+n(x-l*.62)+' '+n((y-h*.86)*s)+'C'+n(x-l*.45)+' '+n((y-h)*s)+' '+n(x-l*.18)+' '+n((y-h*1.06)*s)+' '+n(x)+' '+n((y-h*.86)*s)+'Z'};
+ (o.m||[]).forEach(function(m){lados(function(s){M.mot.push(P(nac(m[1],m[0],m[2],m[3]/2,s)));det+='M'+n(m[1]-1.7)+' '+n((m[0]-m[3]*.44)*s)+'L'+n(m[1]-1.7)+' '+n((m[0]+m[3]*.44)*s)})});
+ M.cau=[];(o.c||[]).slice().reverse().forEach(function(m){lados(function(s){M.cau.push(P(nac(m[1],m[0],m[2],m[3]/2,s)));det+='M'+n(m[1]-1.7)+' '+n((m[0]-m[3]*.44)*s)+'L'+n(m[1]-1.7)+' '+n((m[0]+m[3]*.44)*s)})});
+ if(o.pod)lados(function(s){M.cau.push(P('M'+n(o.pod[1])+' '+(o.pod[0]-.4)*s+'C'+n(o.pod[1]-1)+' '+(o.pod[0]+1.7)*s+' '+n(o.pod[1]-5)+' '+(o.pod[0]+1.7)*s+' '+n(o.pod[2])+' '+o.pod[0]*s+'C'+n(o.pod[1]-5)+' '+(o.pod[0]-1.7)*s+' '+n(o.pod[1]-1)+' '+(o.pod[0]-1.7)*s+' '+n(o.pod[1])+' '+(o.pod[0]-.4)*s+'Z'))});
+ lados(function(s){var f=o.te+(o.r-o.te)*.13,g=o.kx+(le(o.k)-o.kx)*.16,h=o.tt+(o.tl-o.tt)*.45,y=o.s*.93,L=le(w*1.7)-(o.r-o.te)*.09;det+='M'+n(f)+' '+w*1.3*s+'L'+n(g)+' '+o.k*s+'L'+n(h)+' '+y*s+'M'+n(L)+' '+w*1.7*s+'L'+n(o.tl+(o.r-o.tl)*.07-(o.tl-o.tt)*.12)+' '+y*s;if(!o.he&&o.s>38&&!o.c)[.36,.52,.68].forEach(function(q){var Y=o.s*q,X=Y<o.k?o.te+(o.kx-o.te)*(Y-w)/(o.k-w):o.kx+(o.tt-o.kx)*(Y-o.k)/(o.s-o.k);det+='M'+n(X+4)+' '+n(Y*s)+'L'+n(X-1)+' '+n(Y*s)});det+='M'+n(ec+(o.er-ec)*.28)+' '+o.e*.24*s+'L'+n(eb+(o.el-eb)*.4)+' '+(o.e-2)*s});
+ if(o.he)M.heli=P((o.m||[]).map(function(m){var x=n(m[1]+1.2);return lados(function(s){return 'M'+x+' '+n((m[0]-o.he)*s)+'L'+x+' '+n((m[0]+o.he)*s)}).join('')}).join(''));
+ if(o.wl)M.ale=P(lados(function(s){var a=o.tl+(o.r-o.tl)*.05,b=o.tt+.3;return 'M'+n(a)+' '+(o.s*.95)*s+'C'+n(a-1.5)+' '+(o.s+.2)*s+' '+n(b+2)+' '+(o.s+.7)*s+' '+n(b-(o.wl===2?0:1.6))+' '+(o.s+.7)*s}).join(''));
+ M.det=P(det);var jx=o.r>90?90:86;M.jan=P(lados(function(s){return 'M30 '+w*.66*s+'L'+(o.hump?o.hump+2:jx)+' '+w*.66*s+(o.deck?'M34 '+w*.38*s+'L88 '+w*.38*s:'')}).join(''));
+ var q=w/5.1;M.cab=P(o.hump?'M95.6-1.9C94.6-2.6 93.4-2.9 92.2-3L92.5-1.2L94.6-.9L94.6.9L92.5 1.2L92.2 3C93.4 2.9 94.6 2.6 95.6 1.9C96.2.8 96.2-.8 95.6-1.9Z':['M95.4',-2.2*q,'C94.2',-3*q,'93',-3.4*q,'91.6',-3.5*q,'L91.9',-1.4*q,'L94.1',-1.1*q,'L94.1',1.1*q,'L91.9',1.4*q,'L91.6',3.5*q,'C93',3.4*q,'94.2',3*q,'95.4',2.2*q,'C96.1',.9*q,'96.1',-.9*q,'95.4',-2.2*q,'Z'].join(' '));
  if(o.hump)M.hump=P('M97 0C96-2.6 92-3.3 88-3.3L'+o.hump+'-3.1C'+(o.hump-4)+'-2.6 '+(o.hump-7)+'-1 '+(o.hump-8)+' 0C'+(o.hump-7)+' 1 '+(o.hump-4)+' 2.6 '+o.hump+' 3.1L88 3.3C92 3.3 96 2.6 97 0Z');
- if(o.tri)M.tri=P('M23-1.9C23.8-.9 23.8.9 23 1.9L12 2.5L2 1.5L2-1.5L12-2.5Z');
- M.todo=new Path2D();[M.fus].concat(M.asa,M.est,M.mot).forEach(function(p){M.todo.addPath(p)});return M}
-var MOLDE=[
- molde({w:5.1,r:66,te:45,kx:44.6,k:18,tl:43,tt:37.6,s:47.6,e:17.5,m:[[15.9,15,5.8,9]]}),
- molde({w:4.7,r:67,te:43,kx:41,k:17,tl:36,tt:31,s:46.5,e:16.6,m:[[15.6,16,6.4,9]]}),
- molde({w:4.8,r:65,te:42,kx:40,k:17,tl:36,tt:30.5,s:45.5,e:17,m:[[16,15,5.6,9]],tri:1}),
- molde({w:4.8,r:70,te:43,kx:39,k:17,tl:32.5,tt:27,s:45,e:16.4,m:[[17,13,5,8],[30.6,12,4.8,7.5]],hump:72}),
- molde({w:4.7,r:59,te:38,kx:37.6,k:16,tl:36,tt:30.5,s:43,e:17,m:[],tr:[[27,7.6,16,4.6]]}),
- molde({w:5.2,r:63,te:49,kx:49,k:17,tl:59.5,tt:53.5,s:49,e:17.5,m:[[16.5,17,4.4,8]],he:7}),
- molde({w:4.8,r:69,te:45,kx:43.6,k:16,tl:39,tt:33.5,s:46,e:16.4,m:[[16,12,4.4,8],[28.6,11.5,4.2,7.5]]})];
-function pinta(x,m,M){x.lineJoin=x.lineCap='round';var g,todos=[].concat(M.mot,M.asa,M.est);
+ // motor de cima: no DC-10 e no MD-11 é um tubo inteiro com a boca na frente; no TriStar, 727 e Tu-154 só a boca aparece e o escape fica na ponta
+ if(o.tri===1){M.tri=P('M24.5-2.9C25.4-1.2 25.4 1.2 24.5 2.9C20 3.5 11 3.4 6 2.8L-1.8 1.9L-1.8-1.9L6-2.8C11-3.4 20-3.5 24.5-2.9Z');M.boca=P('M24.6-2.7C25.6-1.1 25.6 1.1 24.6 2.7C22.9 1.7 22.9-1.7 24.6-2.7ZM.4-1.9L-1.8-1.7L-1.8 1.7L.4 1.9Z')}
+ if(o.tri===2){M.tri=P('M29.5-2.7C30.4-1 30.4 1 29.5 2.7C25 2.9 21 1.6 16 1.1L16-1.1C21-1.6 25-2.9 29.5-2.7ZM3.5-2L-1.6-1.7L-1.6 1.7L3.5 2Z');M.boca=P('M29.6-2.5C30.5-1 30.5 1 29.6 2.5C28 1.6 28-1.6 29.6-2.5ZM0-1.8L-1.6-1.7L-1.6 1.7L0 1.8Z')}
+ M.lem=o.tres?'M1.5 0L15 0M3 '+o.tres+'L15 '+o.tres+'M3 '+-o.tres+'L15 '+-o.tres:o.T?'M'+n(o.el-3)+' 0L'+n(Math.max(18,o.er+7))+' 0':'M'+(o.tri===1?-1:1.5)+' 0L'+(o.tri===1?20:19)+' 0';M.lem=P(M.lem);
+ M.todo=new Path2D();[M.fus].concat(M.asa,M.est,M.mot,M.cau,M.tri||[],M.ale||[]).forEach(function(p){M.todo.addPath(p)});return M}
+// mesma asa num corpo mais comprido (f>1) ou mais curto
+function estica(b,f,u){var o={},k,X={r:1,te:1,kx:1,tl:1,tt:1},Y={w:1,k:1,s:1,e:1,he:1};for(k in b)o[k]=X[k]?50+(b[k]-50)/f:Y[k]?b[k]/f:b[k];['er','el','eb','ec'].forEach(function(q){if(b[q]!==undefined)o[q]=b[q]/f});if(b.eb===undefined)o.eb=(b.el-4)/f;if(b.m)o.m=b.m.map(function(m){return [m[0]/f,50+(m[1]-50)/f,m[2]/f,m[3]/f]});for(k in u||{})o[k]=u[k];return o}
+var FORMA=(function(){var F={},b;
+ F['DC-10-30']=[55.5,{w:5.4,r:62,te:38,k:16,kx:36.5,tl:29,tt:23.5,s:45.3,er:21,el:9,e:19,eb:2.8,ec:7.5,m:[[16.3,67,15,5.4]],tri:1}];
+ F['MD-11']=[61.6,{w:4.9,r:61.5,te:40,k:15,kx:38.5,tl:29.5,tt:26,s:42,er:17,el:5,e:15.5,eb:1.6,ec:6.5,m:[[14.3,66,13,5.2]],tri:1,wl:1}];
+ F['L-1011 TriStar']=[54.2,{w:5.6,r:61.5,te:38,k:16,kx:36,tl:27.5,tt:22.3,s:43.8,er:21,el:8,e:19.5,eb:2.4,ec:7,m:[[16.8,64,13,5.2]],tri:2}];
+ F['727-200']=[46.7,{w:4.6,r:60,te:42,k:13,kx:40.5,tl:36.5,tt:31,s:35.2,er:15,el:4,e:14.5,eb:.2,ec:6,c:[[6.9,35.5,16,4]],tri:2,T:1}];
+ F['Tu-154']=[48,{w:4.4,r:59,te:39,k:13,kx:37,tl:27.5,tt:22.8,s:39.2,er:15.5,el:2.5,e:17,eb:-1,ec:6,c:[[6.7,35.5,16,3.9]],tri:2,T:1,pod:[13.4,43,30]}];
+ b={w:4.9,r:66.5,te:43,k:16,kx:40.5,tl:32.5,tt:27,s:42.2,er:20.5,el:6,e:16.5,eb:1.2,ec:6,m:[[16.3,67,11,4.5],[28.6,55.5,11,4.5]],hump:74};
+ F['747-200']=[70.6,b];F['747-300']=[70.6,estica(b,1,{hump:63})];F['747-400']=[70.6,estica(b,1,{hump:63,s:45.5,tl:31.8,tt:27.8,wl:1})];
+ F['747SP']=[56.3,{w:6.1,r:71,te:40,k:19,kx:38.5,tl:30.5,tt:23.6,s:52.5,er:25,el:9,e:22,eb:2.4,ec:7,m:[[19.8,70,13.5,5.6],[36.6,57.5,13.5,5.6]],hump:70}];
+ F['747-8']=[76.3,{w:4.5,r:69.5,te:45,k:16.5,kx:43.8,tl:33,tt:30,s:45,er:19,el:6,e:17,eb:2,ec:6,m:[[16.4,69,11,4.8],[29.2,58.5,11,4.8]],hump:58}];
+ F['A380-800']=[72.7,{w:5.1,r:72.5,te:45,k:18,kx:42.8,tl:34,tt:28,s:52,er:20,el:3.5,e:20.5,eb:-.6,ec:6,m:[[18.6,71.5,12,5.1],[34,60.5,12,5.1]],deck:1,wl:2}];
+ F['A340-300']=[63.7,{w:4.4,r:62,te:44,k:15,kx:43,tl:36,tt:32,s:46.6,er:15,el:5,e:15.8,eb:1.2,ec:5,m:[[14.9,66,10,3.9],[29.8,57,10,3.9]],wl:1}];
+ F['A340-600']=[75.3,{w:3.8,r:60.5,te:44,k:14,kx:43,tl:34,tt:30.8,s:42.1,er:12,el:3,e:14.6,eb:.4,ec:4.5,m:[[13.4,63,10,4.2],[27.9,54.5,10,4.2]],wl:1}];
+ F['Il-86']=[59.5,{w:5.1,r:62.5,te:42,k:14,kx:39.5,tl:33,tt:28,s:40.2,er:17,el:5,e:16.8,eb:.6,ec:6,m:[[15.1,67,12,4.4],[26.8,57,12,4.4]]}];
+ F['707-320B']=[46.6,{w:4.2,r:64,te:42,k:14,kx:40,tl:33,tt:27.2,s:47.3,er:19,el:8,e:16.8,eb:2,ec:6.5,m:[[18,68.5,13,3.7],[31.6,59.5,13,3.7]]}];
+ F['DC-8']=[45.9,{w:4.1,r:62.5,te:41,k:14,kx:39.5,tl:33,tt:27.2,s:47.3,er:17.5,el:7.5,e:16.6,eb:2.2,ec:6.5,m:[[16.6,66.5,12,3.7],[28.4,59.5,12,3.7]]}];
+ F['Il-62']=[53.1,{w:4,r:59,te:39,k:14,kx:37.3,tl:30.5,tt:25.5,s:40.6,er:14,el:4.5,e:13.6,eb:.8,ec:5,c:[[6.2,32.5,14,3.2],[9.5,32.5,14,3.2]],T:1}];
+ F['Caravelle']=[32,{w:5,r:62,te:44,k:15,kx:41.8,tl:37,tt:32,s:53.4,er:17.5,el:8,e:19.6,eb:3,ec:7,c:[[8.3,37.5,17,4.4]]}];
+ F['Tu-134']=[37,{w:4.3,r:61,te:41.5,k:14,kx:38,tl:32,tt:26.8,s:39.1,er:14,el:4,e:16,eb:-.2,ec:5.5,c:[[6.8,34.5,14,3.8]],T:1,pod:[14.2,45,31]}];
+ F['Fokker 100']=[35.5,{w:4.7,r:52,te:37,k:13,kx:36,tl:35.5,tt:31,s:39.5,er:10.5,el:4.5,e:16.7,eb:-.3,ec:3.5,c:[[7.6,31.5,15,3.9]],T:1}];
+ F['MD-80']=[45.1,{w:4,r:55.5,te:40,k:12,kx:39,tl:35.8,tt:32,s:36.4,er:11,el:3.8,e:14.6,eb:.1,ec:4,c:[[6.7,30.5,15,3.7]],T:1}];
+ F['CRJ-200']=[26.8,{w:4.8,r:60.5,te:45,k:13,kx:44.5,tl:44,tt:40.2,s:41,er:10,el:5,e:13.8,eb:1,ec:3,c:[[8.2,34,12.5,4.4]],T:1,wl:1}];
+ F['CRJ-900']=[36.4,{w:3.8,r:52,te:39.2,k:12,kx:38.4,tl:36,tt:33,s:34.6,er:8.5,el:4,e:12,eb:.7,ec:2.6,c:[[6.7,27.5,10.5,3.8]],T:1,wl:1}];
+ F['Constellation']=[35.5,{w:4.8,r:62.5,te:44,k:15,kx:44.6,tl:57.6,tt:52,s:53.8,er:14.5,el:13.2,e:21.5,eb:4.6,ec:4,m:[[13.5,70,24,3.4],[28.5,69,21,3.4]],he:5.8,tres:20.6}];
+ F['DC-6']=[32,{w:4.9,r:63,te:43,k:15,kx:44,tl:58,tt:51,s:55.8,er:15.5,el:11,e:25,eb:5.5,ec:3.5,m:[[14.2,70.5,25,3.4],[29.6,70.5,22,3.4]],he:6.2}];
+ F['ATR 72-600']=[27.2,{w:5,r:62,te:49.8,k:18,kx:50.2,tl:59,tt:53,s:49.5,er:10.4,el:8.6,e:17.6,eb:2.2,ec:2,m:[[16,70.5,22,4]],he:7.2,T:1}];
+ F['Fokker 50']=[25.3,{w:5.3,r:61.5,te:47,k:18,kx:47.5,tl:58,tt:51.5,s:57.4,er:19,el:15,e:27,eb:9,ec:8,m:[[17.2,69,27,4]],he:7.2}];
+ F['Dash 8-400']=[32.8,{w:4,r:58,te:47.4,k:17,kx:47.6,tl:55,tt:50,s:43.2,er:9.5,el:7.2,e:14.4,eb:2,ec:2,m:[[15.2,67.5,28,4]],he:6.2,T:1}];
+ F['Convair 340']=[24.1,{w:6.3,r:63.5,te:41.5,k:19,kx:43,tl:58.5,tt:51.5,s:64,er:17,el:11.5,e:29,eb:5.5,ec:3.5,m:[[19.4,73,30,4.8]],he:8}];
+ F['737-200']=[30.5,{w:5.7,r:60.5,te:40,k:13,kx:38,tl:37.2,tt:30.5,s:46.7,er:19.5,el:7.5,e:19.4,eb:1.8,ec:6,m:[[14.9,65.5,37,3.8]]}];
+ F['737-300']=[33.4,{w:5.2,r:60,te:38.5,k:15,kx:36.8,tl:35,tt:29,s:43.2,er:18.5,el:6.8,e:18.8,eb:1.8,ec:6,m:[[14.8,67,13,5.2]]}];
+ b={w:4.7,r:65,te:47,k:14,kx:46,tl:41,tt:37.6,s:44.6,er:16.8,el:7,e:17.6,eb:3.2,ec:6,m:[[13.4,68.5,11,4.8]],wl:1};
+ F['737-800']=[39.5,b];F['737 MAX 8']=[39.5,estica(b,1,{m:[[13.4,70,12,5.4]],wl:2})];F['737-700']=[33.6,estica(b,.85)];F['737 MAX 9']=[42.2,estica(b,1.07,{m:[[12.6,68.5,11.2,5]],wl:2})];
+ b={w:5,r:64.5,te:45,k:15,kx:44.6,tl:41,tt:36.8,s:45.2,er:16.5,el:6,e:16.2,eb:2.4,ec:6,m:[[15.3,68.5,11,4.8]],wl:2};
+ F['A320']=[37.6,b];F['A319']=[33.8,estica(b,.9)];F['A320neo']=[37.6,estica(b,1,{m:[[15.3,69.5,12,5.6]],wl:1})];F['A321']=[44.5,estica(b,1.18)];F['A321neo']=[44.5,estica(b,1.18,{m:[[13,66.5,10.2,4.8]],wl:1})];
+ F['E190']=[36.2,{w:4.3,r:61.5,te:44.5,k:13,kx:44,tl:38,tt:35,s:39.2,er:15,el:6,e:16.2,eb:2.4,ec:5.5,m:[[12.6,66.5,11,4.5]],wl:1}];
+ F['E195-E2']=[41.5,{w:3.7,r:61,te:45,k:12.5,kx:45,tl:38,tt:35.3,s:42.2,er:12.5,el:4.5,e:14.2,eb:1.6,ec:4.5,m:[[11,67.5,11,5]]}];
+ F['A300']=[54.1,{w:5.4,r:62.5,te:40,k:14,kx:40,tl:36.5,tt:31,s:41.8,er:18,el:5.5,e:16.4,eb:1.4,ec:6.5,m:[[15.1,70,13,5.4]]}];
+ F['A310']=[46.7,{w:6,r:63.5,te:41,k:16,kx:40,tl:35,tt:29.6,s:46.8,er:20,el:7,e:18.6,eb:2.2,ec:7,m:[[17.4,68,13.5,6]],wl:2}];
+ F['767-300ER']=[54.9,{w:4.7,r:65,te:44.5,k:15,kx:44.6,tl:39,tt:34.6,s:44.4,er:16.5,el:5.5,e:17,eb:1.8,ec:6,m:[[15.6,66.8,11.5,5]]}];
+ b={w:4.7,r:64,te:43,k:16,kx:42.8,tl:32,tt:29,s:48.6,er:14.5,el:5,e:15.8,eb:1.6,ec:5,m:[[16.3,68,12,5.6]]};
+ F['787-9']=[62.8,b];F['787-8']=[56.7,estica(b,.905)];F['787-10']=[68.3,estica(b,1.087)];
+ b={w:4.5,r:62.5,te:42,k:15.5,kx:42,tl:35,tt:31.4,s:47.4,er:16.5,el:5,e:15.8,eb:1.6,ec:5.5,m:[[15.4,65.5,12,5]],wl:1};
+ F['A330-300']=[63.7,b];F['A330-200']=[58.8,estica(b,.923)];F['A330-900']=[63.7,estica(b,1,{r:63.5,tl:34,tt:30.6,s:50,m:[[15.6,67.5,12.5,5.7]]})];
+ b={w:4.3,r:65.5,te:45,k:15.5,kx:45.4,tl:37,tt:34,s:43.9,er:16,el:5,e:14.6,eb:1.8,ec:5.5,m:[[14.4,69.5,11.5,5.6]]};
+ F['777-300ER']=[73.9,b];F['777-200ER']=[63.7,estica(b,.862,{s:47.8,tl:36.5,tt:32.4})];
+ b={w:4.6,r:66.5,te:44,k:17,kx:44,tl:33.5,tt:29.8,s:48.5,er:16.5,el:5,e:14.8,eb:1.6,ec:5.5,m:[[16.2,69.5,12,5.4]],wl:1};
+ F['A350-900']=[66.8,b];F['A350-1000']=[73.8,estica(b,1.105)];
+ return F})();
+// no pátio os tamanhos são aproximados, para o ATR não sumir e o A380 caber na vaga
+var MODELOS=['A320'].concat(Object.keys(FORMA).filter(function(k){return k!=='A320'})),MOLDE=[],TIPO=MODELOS.map(function(k){var L=Math.min(34+.385*FORMA[k][0],62,2770/FORMA[k][1].s);return {L:L,Q:L*Math.max(1,FORMA[k][1].s/50)}});MODELOS.forEach(function(k,i){var v;Object.defineProperty(MOLDE,i,{get:function(){return v||(v=molde(FORMA[k][1]))}})});
+function tipo(m){var i=MODELOS.indexOf(m);return i<0?0:i}
+function pinta(x,m,M){x.lineJoin=x.lineCap='round';var g,todos=[].concat(M.mot,M.asa,M.cau,M.est);
  if(m==='vazio'||m==='nao'||m==='livre'){x.strokeStyle=m==='vazio'?ouro(.62):m==='livre'?Z('#7ADB92'):creme(.15);x.lineWidth=m==='vazio'?1:m==='livre'?1.5:.9;if(m==='nao')x.setLineDash([3,2.6]);x.fillStyle=m==='livre'?Z('#1C2620'):Z('#1E1C1A');todos.concat([M.fus]).forEach(function(p){x.fill(p);x.stroke(p)});x.setLineDash([]);return}
  if(m==='vem'){x.fillStyle=Z('#4A3A25');x.strokeStyle=Z('#FFD9A3');x.lineWidth=1.1;todos.concat([M.fus]).forEach(function(p){x.fill(p);x.stroke(p)});return}
  x.strokeStyle=DIA?'rgba(251,246,234,.95)':'rgba(8,8,9,.9)';x.lineWidth=4.6;x.stroke(M.todo);
  g=x.createLinearGradient(0,-48,0,48);g.addColorStop(0,Z('#FFE0B0'));g.addColorStop(.42,Z('#D08F48'));g.addColorStop(.58,Z('#B5763A'));g.addColorStop(1,Z('#EDAE66'));
- x.strokeStyle=Z('#FFF0D8');x.lineWidth=.95;M.mot.forEach(function(p){x.fillStyle=Z('#8A6036');x.fill(p);x.stroke(p)});M.asa.concat(M.est).forEach(function(p){x.fillStyle=g;x.fill(p);x.stroke(p)});
+ x.strokeStyle=Z('#FFF0D8');x.lineWidth=.95;M.mot.forEach(function(p){x.fillStyle=Z('#8A6036');x.fill(p);x.stroke(p)});if(M.heli){x.strokeStyle=DIA?'rgba(110,74,34,.75)':'rgba(255,240,216,.8)';x.lineWidth=.9;x.stroke(M.heli);x.strokeStyle=Z('#FFF0D8');x.lineWidth=.95}var asa=g;M.asa.concat(M.o.T?[]:M.est).forEach(function(p){x.fillStyle=g;x.fill(p);x.stroke(p)});M.cau.forEach(function(p){x.fillStyle=Z('#A87440');x.fill(p);x.stroke(p)});if(M.ale){x.strokeStyle=Z('#FFF6E6');x.lineWidth=1.7;x.stroke(M.ale)}
  x.strokeStyle=DIA?'rgba(236,196,136,.7)':'rgba(50,30,12,.62)';x.lineWidth=.8;x.stroke(M.det);
  g=x.createLinearGradient(0,-5.1,0,5.1);g.addColorStop(0,Z('#C98B4B'));g.addColorStop(.36,Z('#FFF3DF'));g.addColorStop(.6,Z('#FFDCA8'));g.addColorStop(1,Z('#B87B3E'));x.fillStyle=g;x.fill(M.fus);x.strokeStyle=Z('#FFF4E2');x.lineWidth=.9;x.stroke(M.fus);
  if(M.hump){x.fillStyle='rgba(255,250,240,.55)';x.fill(M.hump);x.strokeStyle='rgba(120,78,36,.7)';x.lineWidth=.6;x.stroke(M.hump)}
  x.strokeStyle=DIA?'rgba(30,20,10,.8)':'rgba(60,38,16,.75)';x.lineWidth=.8;x.lineCap='butt';x.setLineDash([.9,1.5]);x.stroke(M.jan);x.setLineDash([]);x.lineCap='round';
- if(M.tri){x.fillStyle=Z('#C98B4B');x.fill(M.tri);x.strokeStyle=Z('#FFF0D8');x.lineWidth=.8;x.stroke(M.tri)}
- x.lineWidth=1.5;x.strokeStyle=Z('#8F5E2D');x.stroke(new Path2D('M1.5 0L19 0'));x.fillStyle=Z('#1B1712');x.fill(M.cab)}
+ if(M.tri){x.fillStyle=Z('#A06C38');x.fill(M.tri);x.strokeStyle=Z('#FFF0D8');x.lineWidth=.8;x.stroke(M.tri);x.fillStyle=Z('#1B1712');x.fill(M.boca)}
+ x.lineWidth=1.5;x.strokeStyle=Z('#8F5E2D');x.stroke(M.lem);if(M.o.T){x.strokeStyle=Z('#FFF0D8');x.lineWidth=.95;M.est.forEach(function(p){x.fillStyle=asa;x.fill(p);x.stroke(p)});x.lineWidth=1.2;x.strokeStyle=Z('#8F5E2D');x.stroke(new Path2D('M'+(M.o.eb+1)+' 0L'+(M.o.er-1)+' 0'))}x.fillStyle=Z('#1B1712');x.fill(M.cab)}
 // cada estilo é desenhado uma vez em alta e reaproveitado
-var SP={};function figura(m,t){var k=D*2,id=m+t+(DIA?'d':''),L=TIPO[t].L;if(SP[id]&&SP[id].k===k)return SP[id].cv;var b=document.createElement('canvas'),n=Math.ceil((L+10)*k);b.width=b.height=n;var x=b.getContext('2d');x.translate(n/2,n/2);x.scale(L/100*k,L/100*k);x.translate(-50,0);if(m==='sombra'){x.fillStyle='#000';x.fill(MOLDE[t].todo)}else pinta(x,m,MOLDE[t]);SP[id]={k:k,cv:b};return b}
-function forma(x,y,h,s,m,al,t){t=t||0;s*=KP;c.save();c.translate(x,y);c.rotate(h);c.globalAlpha=al;c.imageSmoothingQuality='high';var n=(TIPO[t].L+10)*s;c.drawImage(figura(m,t),-n/2,-n/2,n,n);c.restore()}
+var SP={};function figura(m,t){var k=D*2,id=m+t+(DIA?'d':''),L=TIPO[t].L;if(SP[id]&&SP[id].k===k)return SP[id].cv;var b=document.createElement('canvas'),n=Math.ceil((TIPO[t].Q+10)*k);b.width=b.height=n;var x=b.getContext('2d');x.translate(n/2,n/2);x.scale(L/100*k,L/100*k);x.translate(-50,0);if(m==='sombra'){x.fillStyle='#000';x.fill(MOLDE[t].todo)}else pinta(x,m,MOLDE[t]);SP[id]={k:k,cv:b};return b}
+function forma(x,y,h,s,m,al,t){t=t||0;s*=KP;c.save();c.translate(x,y);c.rotate(h);c.globalAlpha=al;c.imageSmoothingQuality='high';var n=(TIPO[t].Q+10)*s;c.drawImage(figura(m,t),-n/2,-n/2,n,n);c.restore()}
 // ---- desenho vivo
 function cor(p){var A=[6,78,58],B=[44,92,60],C=[129,50,58],q=p<.5?p*2:p*2-1,X=p<.5?A:B,Y=p<.5?B:C;if(DIA){X=[X[0],X[1],X[2]-17];Y=[Y[0],Y[1],Y[2]-17]}return 'hsl('+(X[0]+(Y[0]-X[0])*q)+','+(X[1]+(Y[1]-X[1])*q)+'%,'+(X[2]+(Y[2]-X[2])*q)+'%)'}
 function luz(x,y,r,k,al){if(DIA&&!FORTE)return;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k+al+')');g.addColorStop(1,k+'0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
@@ -511,4 +565,4 @@ var DFIM=0;(function(){var e=el('cvp'),y0=0,r0=0,an=0,at=0,mv=false,id=null;
 el('cvp').addEventListener('click',toque);el('patio').addEventListener('click',function(e){if(e.target!==el('cvp'))clica.call(this,e)});
 // puxar o cartão para baixo fecha
 (function(){var y0=null,d=0,e=el('pcd');e.addEventListener('touchstart',function(v){y0=v.touches[0].clientY;d=0},{passive:true});e.addEventListener('touchmove',function(v){if(y0===null)return;d=Math.max(0,v.touches[0].clientY-y0);e.style.transform=d>8?'translateY('+d+'px)':''},{passive:true});e.addEventListener('touchend',function(){if(d>70){arg.cd=0;tela()}e.style.transform='';y0=null})})();
-return {terminal:terminal_,vento:vento,vira:function(){return VIR},troca:function(){return TROCA},abre:abre,fecha:fecha,quadro:quadro,tela:tela,ve:function(k){return on&&k===K0},vem:function(r){if(!AVS.some(function(a){return a.r===r&&!a.vai})&&r.pt>=0&&!portao[r.pt]){var a=chega(r,r.pt);a.pre=1}},cabe:function(k){return PORTE[AP[k][5]].max<=12},_:function(){return {AVS:AVS,portao:portao,gate:gate,gc:gc,sobe:sobe,GAL:GAL,REG:REG,KP:KP,T:T,MOLDE:MOLDE,TIPO:TIPO,filaP:filaP,pistaDe:pistaDe,desenha:desenha,forma:forma}}}})();
+return {terminal:terminal_,vento:vento,vira:function(){return VIR},troca:function(){return TROCA},abre:abre,fecha:fecha,quadro:quadro,tela:tela,ve:function(k){return on&&k===K0},vem:function(r){if(!AVS.some(function(a){return a.r===r&&!a.vai})&&r.pt>=0&&!portao[r.pt]){var a=chega(r,r.pt);a.pre=1}},cabe:function(k){return PORTE[AP[k][5]].max<=12},_:function(){return {AVS:AVS,portao:portao,gate:gate,gc:gc,sobe:sobe,GAL:GAL,REG:REG,KP:KP,T:T,MOLDE:MOLDE,TIPO:TIPO,tipo:tipo,MODELOS:MODELOS,figura:figura,filaP:filaP,pistaDe:pistaDe,desenha:desenha,forma:forma}}}})();

@@ -390,3 +390,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Pátio: ao trocar de tela a cena é guardada (`CENA`, `fecha`) e retomada na volta (`retoma`, `adianta`, até 75 s): quem recuava, taxiava ou decolava continua no lugar certo. Antes sumia e ficava só o som.
 - Chuva: sem os círculos no chão; três profundidades de gotas (`chove`), com mais gotas, mais longas e mais inclinadas a cada nível.
 - Em desenho: aviões do pátio por modelo (aguardando OK).
+- Aviões do pátio por modelo (aprovado): `FORMA` em `patio.js` tem [comprimento real, medidas] dos 55 modelos; `molde(o)` desenha, `estica` faz as versões mais longas/curtas, `tipo(m)` devolve o índice em `MODELOS` (0 = A320, padrão dos portões vazios), `TIPO[i].L` é o tamanho no pátio (meia envergadura limitada a 27,7 para não tocar entre pista e táxi). Modelo novo em `MD` precisa de entrada em `FORMA`. Versão anterior: branch `departure2-antes-avioes-modelo`.
