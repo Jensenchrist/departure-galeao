@@ -492,8 +492,6 @@ function chove(t){var n,i;if(O.mov)t=0;if(!GO){var R=semd(31);GO=[];for(n=0;n<64
  var N=Math.round(nv([0,130,260,430,640])),l=nv([9,12,19,29,40]),inc=nv([.08,.1,.16,.24,.36])*(VIR?1:-1),al=nv([0,.5,.58,.64,.7]);c.lineCap='round';
  // três profundidades: fundo fino e lento, frente comprida e forte
  for(var k=0;k<3;k++){var z=[.62,1,1.5][k];c.strokeStyle=DIA?(k===1?'rgba(255,255,255,':'rgba(84,100,120,')+al*[.55,1,.8][k]+')':'rgba(206,222,240,'+al*[.42,.66,.85][k]+')';c.lineWidth=[.7,1.05,1.5][k];c.beginPath();for(i=0;i<N;i++){if((i%8<3?0:i%8<6?1:2)!==k)continue;var g=GO[i],h=l*z*(.7+g[2]*.6),v=(g[1]+t*(.7+z*.45+g[2]*.35))%1,Y=60+v*840,X=(g[0]*520-60+(v-.5)*840*inc);c.moveTo(X,Y);c.lineTo(X+h*inc,Y+h)}c.stroke()}
- // pista fechada
- if(ceu.x>.01){c.setTransform(D,0,0,D,0,-sobe*D);c.globalAlpha=ceu.x;(HW>1100?[300,HW/2,HW-300]:[300,560]).forEach(function(y){[['rgba(120,10,10,.35)',11],['#E2473A',6.5]].forEach(function(e){c.strokeStyle=e[0];c.lineWidth=e[1];c.beginPath();c.moveTo(RX-13,y-20);c.lineTo(RX+13,y+20);c.moveTo(RX+13,y-20);c.lineTo(RX-13,y+20);c.stroke()})})}
  c.restore()}
 var tph='';function tempo(){var f=CLIMA.fechada(K0),n=CLIMA.nivel(K0,G.t),v=!f&&!n?CLIMA.vem(K0):0,h=f?'<i style="--n:23px"></i><span>Fechado<small>até '+hh(CLIMA.abre(K0))+'</small></span>':n?'<i style="--n:'+Math.round(1+Math.min(1,CLIMA.forca(K0,G.t)/1.25)*22)+'px"></i><span>'+CLIMA.NOMES[n]+'</span>':v?'<i style="--n:1px"></i><span>Chuva<small>em '+v+' min</small></span>':'';if(h===tph)return;var e=el('tpo');e.hidden=!h;e.className=f?'f':'';if(h)e.innerHTML=h;tph=h}
 // ---- tela
