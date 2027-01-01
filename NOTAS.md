@@ -395,3 +395,4 @@ Pinturas do Jeferson (fundo transparente) em `k_703_TW`, `k_722_TW`, `k_742_TW`,
 - Finger em L (aprovado): `finger(P,fb,k,a,no,meu,K1)` em `patio.js`, usado por todos os terminais. Corredor e cotovelo fixos; só a sanfona anda, até a lateral do modelo (`MOLDE[t].o.w`). Encosta depois de `a.t0` e recolhe com `a.te`, antes do pushback. Versão anterior: branch `departure2-antes-finger-l`.
 - Mapa: avião parado (escala ou desvio) usa `lado(id,q)` para achar um lugar livre junto do ponto, sem cobrir nome; vários desviados no mesmo aeroporto viram um avião com contador (`JUNTO`, `f.qt`); parado não acende a rota.
 - Pista fechada: sem os X vermelhos (pedido dele); quem avisa é o quadro "Fechado até".
+- 01/01: Eastern (EA) ligada com logo; GIG-Miami com DC-10-30 (real, fim dos anos 80), bases MIA ATL JFK MCO. Companhia com `AL[k][3]=0` fica fora do jogo até ter logo.
