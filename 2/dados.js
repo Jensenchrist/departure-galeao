@@ -254,7 +254,7 @@ var AL={"JJ":["TAM","BR",["A319","A320","A320neo","A321","A321neo","E195-E2","76
 "HA":["Hawaiian","US",["A320neo","A330-900"],0,"#5C2D91"],
 "NK":["Spirit","US",["A320neo","A330-900"],0,"#FFE600"],
 "BN":["Braniff International","US",["727-200","DC-8","DC-10-30","747SP"],0,"#F26522"],
-"EA":["Eastern Air Lines","US",["727-200","DC-8","A300","DC-10-30","L-1011 TriStar"],1,"#0000A0"],
+"EA":["Eastern Air Lines","US",["727-200","A300","DC-10-30","L-1011 TriStar","DC-8"],1,"#0000A0"],
 "NW":["Northwest Orient","US",["727-200","DC-10-30","747-200"],0,"#E31837"],
 "NA":["National Airlines","US",["727-200","DC-10-30"],0,"#FF6600"],
 "PI":["Piedmont","US",["737-200","737-300"],0,"#003DA5"],
